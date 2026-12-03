@@ -914,3 +914,50 @@ button.script.copied .copy-hint { background: var(--ok-soft); color: var(--ok); 
   .lb-icon, .xp-bar > span::after { animation: none !important; }
   .badge-tile, .bt-icon { transition: none; }
 }
+
+/* ==========================================================================
+   What's new: release cards instead of one long page
+   ========================================================================== */
+
+.release-jump { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; position: sticky; top: 64px; z-index: 4; padding: 8px 0; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 92%, transparent); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.release-jump a { flex: none;
+  padding: 5px 12px; border-radius: 999px; font: 600 .82rem var(--sans); text-decoration: none; color: var(--ink-soft);
+  background: var(--surface); border: 1px solid var(--border); transition: transform .2s, border-color .2s, color .2s;
+}
+.release-jump a:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+.release-jump a.latest { border-color: var(--accent); color: var(--accent); }
+.release-toggle { margin-left: auto; font: 600 .82rem var(--sans); padding: 5px 12px; border-radius: 999px; border: 1px dashed var(--border); background: none; color: var(--ink-soft); cursor: pointer; }
+.release-toggle:hover { color: var(--ink); border-color: var(--ink-soft); }
+
+.release-list { display: grid; gap: 14px; }
+.release { padding: 0; overflow: hidden; scroll-margin-top: 130px; }
+.release[open] { box-shadow: var(--shadow-lg); }
+.release > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 16px 20px; user-select: none;
+  transition: background .2s;
+}
+.release > summary::-webkit-details-marker { display: none; }
+.release > summary:hover { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.release > summary:focus-visible { outline-offset: -3px; }
+.rel-version { font: 700 1.25rem var(--serif); }
+.rel-date { color: var(--muted); font-size: .85rem; }
+.rel-counts { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.rel-count { font: 700 .72rem var(--sans); text-transform: uppercase; letter-spacing: .05em; padding: 3px 9px; border-radius: 999px; }
+.rel-count.added { background: var(--ok-soft); color: var(--ok); }
+.rel-count.changed { background: #e8eefb; color: #2f5f9e; }
+.rel-count.fixed { background: var(--accent-soft); color: var(--accent); }
+.rel-count.removed, .rel-count.deprecated, .rel-count.security { background: var(--bg); color: var(--ink-soft); }
+:root[data-theme="dark"] .rel-count.changed { background: #1d2c47; color: #9fc0f0; }
+.rel-chevron { font-size: 1.1rem; color: var(--muted); transition: transform .35s cubic-bezier(.2, .9, .3, 1.2); }
+.release[open] .rel-chevron { transform: rotate(180deg); }
+
+.release-body { padding: 0 22px 18px; border-top: 1px solid var(--border); padding-top: 14px; animation: rise .45s cubic-bezier(.2, .7, .2, 1) both; }
+.release-body h3 { margin-top: 14px; }
+.release-body li::marker { color: var(--accent); }
+.release-body ul { padding-left: 1.3em; }
+
+@media (max-width: 760px) {
+  .release > summary { padding: 14px 16px; }
+  .rel-counts { margin-left: 0; width: 100%; }
+  .release-toggle { margin-left: 0; }
+}

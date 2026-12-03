@@ -1,12 +1,12 @@
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, withPlaceholders } from './html.js?v=1.26.0';
-import { renderMarkdown } from './markdown.js?v=1.26.0';
-import { compareVersions } from './semver.js?v=1.26.0';
-import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.26.0';
-import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES, themeNames } from './illustrations.js?v=1.26.0';
-import { enhance, transition, confetti, initGlobalMotion, motionOK, toast } from './motion.js?v=1.26.0';
-import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.26.0';
-import { XP_PER_LESSON, XP_PER_SCENARIO, BADGES, earnedBadges, levelInfo, maxXP, xpFor } from './game.js?v=1.26.0';
+import { html, raw, render, withPlaceholders } from './html.js?v=1.27.0';
+import { renderMarkdown } from './markdown.js?v=1.27.0';
+import { compareVersions } from './semver.js?v=1.27.0';
+import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.27.0';
+import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES, themeNames } from './illustrations.js?v=1.27.0';
+import { enhance, transition, confetti, initGlobalMotion, motionOK, toast } from './motion.js?v=1.27.0';
+import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.27.0';
+import { XP_PER_LESSON, XP_PER_SCENARIO, BADGES, earnedBadges, levelInfo, maxXP, xpFor } from './game.js?v=1.27.0';
 
 const STORAGE_KEY = 'ascendant';
 const main = document.getElementById('main');
@@ -718,17 +718,59 @@ async function viewChangelog() {
     .replace(/^## \[Unreleased\]\s*(?=^## )/m, ''); // hide the section while it's empty
   // Visiting the changelog counts as "I've seen what's new".
   acknowledgeVersion();
-  const releases = (text.match(/^## \[\d/gm) || []).length;
+  const releases = parseReleases(text);
+  const counts = releases.reduce((n, r) => n + r.total, 0);
   return html`
     <div class="stack">
       ${pageHero({
         eyebrow: `✨ v${state.version} · released ${state.released}`,
         title: 'What\u2019s new',
-        lead: `${releases} releases so far. Here's everything that changed, newest first.`,
+        lead: `${releases.length} releases, ${counts} changes. Newest first. Tap a release to open it.`,
         art: artCanvas('module:owning-growth', 160, 'page-hero-art'),
       })}
-      <div class="markdown timeline">${raw(renderMarkdown(text.replace(/^# .*$/m, '').replace(/^All notable[\s\S]*?(?=^## )/m, '')))}</div>
+      <nav class="release-jump" aria-label="Jump to a release">
+        ${releases.map((r, i) => html`<a href="#/changelog" data-jump="v-${r.version}" class="${i === 0 ? 'latest' : ''}">v${r.version}</a>`)}
+        <button type="button" class="release-toggle" data-action="changelog-toggle">Expand all</button>
+      </nav>
+      <div class="release-list">
+        ${releases.map((r, i) => html`
+          <details class="card release" id="v-${r.version}" ${raw(i === 0 ? 'open' : '')}>
+            <summary>
+              <span class="rel-version">v${r.version}</span>
+              <span class="rel-date">${r.date || ''}</span>
+              ${i === 0 ? html`<span class="badge badge-new">Latest</span>` : ''}
+              <span class="rel-counts">${r.groups.map(g => html`<span class="rel-count ${g.kind}">${g.label} ${g.items}</span>`)}</span>
+              <span class="rel-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="markdown release-body">${raw(renderMarkdown(r.body))}</div>
+          </details>`)}
+      </div>
     </div>`;
+}
+
+// Splits CHANGELOG.md into releases, each with a count of bullets per section (Added, Changed, ...).
+function parseReleases(text) {
+  const releases = [];
+  for (const block of text.split(/^(?=## \[)/m).slice(1)) {
+    const head = /^## \[([^\]]+)\](?:\s*-\s*(\S+))?/.exec(block);
+    if (!head || head[1] === 'Unreleased') continue;
+    const body = block.slice(head[0].length).trim();
+    const groups = [];
+    let current = null;
+    for (const line of body.split('\n')) {
+      const h = /^### (\w+)/.exec(line);
+      if (h) { current = { label: h[1], kind: h[1].toLowerCase(), items: 0 }; groups.push(current); }
+      else if (current && /^\s*[-*]\s+\S/.test(line)) current.items++;
+    }
+    releases.push({
+      version: head[1],
+      date: head[2] || '',
+      body,
+      groups: groups.filter(g => g.items),
+      total: groups.reduce((n, g) => n + g.items, 0),
+    });
+  }
+  return releases;
 }
 
 function siteUrl() {
@@ -1031,6 +1073,17 @@ async function route({ keepScroll = false } = {}) {
 // ---------- Events ----------
 
 main.addEventListener('click', event => {
+  const jump = event.target.closest('a[data-jump]');
+  if (jump) {
+    // Jump bar: open that release and scroll to it, without changing the page.
+    event.preventDefault();
+    const target = document.getElementById(jump.dataset.jump);
+    if (target) {
+      target.open = true;
+      target.scrollIntoView({ behavior: motionOK() ? 'smooth' : 'auto', block: 'start' });
+    }
+    return;
+  }
   if (event.target.matches('canvas.infographic.full')) {
     const lessonId = hitTest(event.target, event);
     if (lessonId) location.hash = `#/lesson/${lessonId}`;
@@ -1061,6 +1114,11 @@ main.addEventListener('click', event => {
     saveStore();
     if (isPracticed(id)) celebrateProgress(levelBefore);
     route({ keepScroll: true });
+  } else if (action === 'changelog-toggle') {
+    const releases = [...main.querySelectorAll('details.release')];
+    const open = releases.some(d => !d.open);
+    releases.forEach(d => { d.open = open; });
+    el.textContent = open ? 'Collapse all' : 'Expand all';
   } else if (action === 'surprise') {
     const pick = surpriseLesson();
     toast(`Here's one to try: ${pick.title}`, '🎲');

@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.27.0] - 2026-12-03
+
+### Changed
+- **What's new is easier to browse.** Each release is now a collapsible card showing its version, date and a count of Added, Changed and Fixed items. The newest release opens by default, and "Expand all" opens or folds the rest. A sticky jump bar lists every version and scrolls you straight to one.
+
 ## [1.26.0] - 2026-12-03
 
 ### Added
