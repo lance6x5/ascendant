@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-03
+
+### Added
+- Module **Tell Stories That Stick** (5 lessons, 1 practice scenario): start with a person, use a simple arc, choose one concrete detail, end with the ask, and practice out loud.
+
 ## [1.22.0] - 2026-12-03
 
 ### Added

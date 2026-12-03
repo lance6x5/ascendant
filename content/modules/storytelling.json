@@ -1,0 +1,108 @@
+{
+  "id": "storytelling",
+  "title": "Tell Stories That Stick",
+  "icon": "📖",
+  "description": "Turn facts into stories people remember and repeat, so your ideas move people to act.",
+  "infographic": {
+    "title": "How to Tell Stories That Stick",
+    "highlight": "Stick",
+    "subtitle": "5 habits that make your ideas memorable",
+    "scene": "personal-brand"
+  },
+  "since": "1.23.0",
+  "lessons": [
+    {
+      "id": "sto-start-with-the-person",
+      "title": "Start with a person, not a number",
+      "highlight": "person",
+      "summary": "People remember who a story is about. Open with someone facing a real situation.",
+      "why": "Data informs, but stories persuade. A single customer's struggle makes a statistic feel real. Starting with a person gives the audience something to care about before you ask them to think about the numbers.",
+      "try": [
+        "Last month, a customer told us [situation]. That's what got me looking at [data].",
+        "Picture a team member who [problem]. Here's what they needed."
+      ],
+      "action": "Open your next update or pitch with one specific person affected, before any figures.",
+      "tags": ["storytelling", "communication", "influence"],
+      "since": "1.23.0"
+    },
+    {
+      "id": "sto-simple-arc",
+      "title": "Use a simple arc: problem, turn, result",
+      "highlight": "arc",
+      "summary": "Most memorable stories have a clear problem, a turning point and an outcome.",
+      "why": "Audiences follow a story when there's tension and a resolution. Naming the problem creates stakes, the turn shows what you did, and the result proves it worked. The structure is simple enough to use in a two-minute update.",
+      "try": [
+        "We were stuck on [problem]. Then we [turn]. Now [result].",
+        "The problem was [issue]. What changed was [action], and it led to [outcome]."
+      ],
+      "action": "Rewrite one recent project update as problem, turn and result in three sentences.",
+      "tags": ["storytelling", "communication", "writing"],
+      "since": "1.23.0"
+    },
+    {
+      "id": "sto-concrete-detail",
+      "title": "Choose one concrete detail",
+      "highlight": "concrete",
+      "summary": "One specific, vivid detail beats a list of general claims.",
+      "why": "\"We improved service\" is forgettable. \"A customer waited 40 minutes on hold, and now it's under 2\" sticks. A single concrete detail gives the audience a picture to hold onto and makes the rest of your message believable.",
+      "try": [
+        "Here's the moment that made it real: [detail].",
+        "Instead of [general claim], think of [specific example]."
+      ],
+      "action": "Find the most specific example behind your next key point and use it in place of a general claim.",
+      "tags": ["storytelling", "communication", "clarity"],
+      "since": "1.23.0"
+    },
+    {
+      "id": "sto-end-with-the-ask",
+      "title": "End with the ask",
+      "highlight": "ask",
+      "summary": "A story should lead somewhere. Close by saying what you want the listener to do.",
+      "why": "A moving story without a call to action leaves people impressed but unsure what to do. Ending with one clear ask turns attention into action and shows the story had a purpose.",
+      "try": [
+        "So here's what I'd like from you: [decision or action] by [date].",
+        "That's why I'm asking for [resource]. Can we agree on it today?"
+      ],
+      "action": "Before you tell your next story, write down the one action you want the listener to take.",
+      "tags": ["storytelling", "influence", "decisions"],
+      "since": "1.23.0"
+    },
+    {
+      "id": "sto-practice-aloud",
+      "title": "Practice out loud, then trim",
+      "highlight": "out loud",
+      "summary": "A story written well can still fall flat spoken. Say it aloud and cut what doesn't land.",
+      "why": "Spoken stories have rhythm and pauses that writing doesn't. Saying a story out loud shows where you lose your listener, and trimming to the strongest parts makes it easier to tell naturally, without rehearsed-sounding polish.",
+      "try": [
+        "Let me tell you what happened. [pause] It started with [situation].",
+        "The short version is [one sentence]. Want the details?"
+      ],
+      "action": "Tell your next story out loud once to a friend or to yourself, then cut the weakest sentence.",
+      "tags": ["storytelling", "speaking", "practice"],
+      "since": "1.23.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sto-sc-data-deck",
+      "prompt": "You have to convince leaders to fund a tool. Your slide is ten metrics with no context.",
+      "options": [
+        {
+          "text": "Keep all ten metrics and add more charts.",
+          "correct": false,
+          "feedback": "More data without a story doesn't persuade. The audience will remember none of it."
+        },
+        {
+          "text": "Lead with one customer's problem, show the turn the tool makes, then the two metrics that prove it.",
+          "correct": true,
+          "feedback": "A person, a change and proof. That's a story leaders remember and can repeat."
+        },
+        {
+          "text": "Skip the data and tell a personal anecdote.",
+          "correct": false,
+          "feedback": "Stories need evidence too. Pair the story with the key numbers."
+        }
+      ]
+    }
+  ]
+}
