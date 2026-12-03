@@ -7,6 +7,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-02
+
+### Added
+- **Hero section** on the home page: a large illustration with floating chips, a "Start learning" / "Continue learning" button that jumps to your next unpracticed lesson, a shortcut to the infographics, and module, lesson and scenario counts.
+- **Illustrated thumbnails** everywhere: module cards, lesson rows (with a number badge), search results, the tip of the day, and the headers of module and lesson pages.
+- Richer footer with the logo and quick links.
+
+### Changed
+- Module cards each have their own accent color, a progress bar and a hover animation.
+- Module and lesson headers are now color-tinted cards with the illustration on the side.
+- Tabs are now a pill-shaped segmented control. Buttons have gradients and lift on hover.
+- Glass-effect header, soft colored page background, ornament section headings, and entrance animations (turned off if your system asks for reduced motion).
+
 ## [1.6.0] - 2026-12-02
 
 ### Added

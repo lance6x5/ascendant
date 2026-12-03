@@ -8,9 +8,9 @@
   <meta property="og:title" content="Ascendant: Lead before you're asked">
   <meta property="og:description" content="Short, practical lessons with exact words to try and one small action for this week.">
   <meta name="theme-color" content="#1d2a44">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1.6.0">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1.7.0">
   <!-- ?v= is rewritten by scripts/release.mjs so browsers fetch fresh assets after each release -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=1.6.0">
+  <link rel="stylesheet" href="assets/css/styles.css?v=1.7.0">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,11 +38,24 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span><strong>Ascendant</strong> · <em>Lead before you're asked.</em> <a href="#/changelog" class="version-badge" id="footer-version">v…</a></span>
+      <span class="footer-brand">
+        <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+          <path d="M7 24 16 15l9 9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10.5 13.5 16 8l5.5 5.5" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <strong>Ascendant</strong> · <em>Lead before you're asked.</em>
+        <a href="#/changelog" class="version-badge" id="footer-version">v…</a>
+      </span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#/">Learn</a>
+        <a href="#/infographics">Infographics</a>
+        <a href="#/saved">My lessons</a>
+        <a href="#/changelog">Changelog</a>
+      </nav>
       <span class="muted">Progress is saved in this browser only.</span>
     </div>
   </footer>
 
-  <script type="module" src="assets/js/app.js?v=1.6.0"></script>
+  <script type="module" src="assets/js/app.js?v=1.7.0"></script>
 </body>
 </html>

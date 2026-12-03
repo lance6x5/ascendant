@@ -787,9 +787,9 @@ function hexToRgb(hex) {
 
 /**
  * Draws `paint(ctx)` (a 400×400 scene) clipped to a circle of diameter d at (cx, cy).
- * opts: { ring, shadow, edge (hex of the surrounding paper), ringColor }
+ * opts: { ring, shadow, vignette, edge (hex of the surrounding paper), ringColor }
  */
-function medallion(ctx, cx, cy, d, paint, { ring = true, shadow = true, edge = '#f7f1e6', ringColor = 'rgba(200,50,43,.35)' } = {}) {
+function medallion(ctx, cx, cy, d, paint, { ring = true, shadow = true, vignette = true, edge = '#f7f1e6', ringColor = 'rgba(200,50,43,.35)' } = {}) {
   if (shadow) {
     ctx.save();
     ctx.shadowColor = 'rgba(29,42,68,.18)';
@@ -808,11 +808,13 @@ function medallion(ctx, cx, cy, d, paint, { ring = true, shadow = true, edge = '
   ctx.restore();
 
   // fade the edge into the paper, like a vignette photo
-  const rgb = hexToRgb(edge);
-  const g = ctx.createRadialGradient(cx, cy, d * 0.36, cx, cy, d / 2);
-  g.addColorStop(0, `rgba(${rgb},0)`);
-  g.addColorStop(1, `rgba(${rgb},.5)`);
-  circle(ctx, cx, cy, d / 2, g);
+  if (vignette) {
+    const rgb = hexToRgb(edge);
+    const g = ctx.createRadialGradient(cx, cy, d * 0.36, cx, cy, d / 2);
+    g.addColorStop(0, `rgba(${rgb},0)`);
+    g.addColorStop(1, `rgba(${rgb},.5)`);
+    circle(ctx, cx, cy, d / 2, g);
+  }
   if (ring) {
     ctx.beginPath();
     ctx.arc(cx, cy, d / 2 + 8, 0, Math.PI * 2);

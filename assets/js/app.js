@@ -1,8 +1,9 @@
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, withPlaceholders } from './html.js?v=1.6.0';
-import { renderMarkdown } from './markdown.js?v=1.6.0';
-import { compareVersions } from './semver.js?v=1.6.0';
-import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.6.0';
+import { html, raw, render, withPlaceholders } from './html.js?v=1.7.0';
+import { renderMarkdown } from './markdown.js?v=1.7.0';
+import { compareVersions } from './semver.js?v=1.7.0';
+import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.7.0';
+import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES, themeNames } from './illustrations.js?v=1.7.0';
 
 const STORAGE_KEY = 'ascendant';
 const main = document.getElementById('main');
@@ -93,13 +94,47 @@ function progressBar(done, total) {
     <div class="progress-label">${done} of ${total} lessons practiced</div>`;
 }
 
+// Small illustrated medallion; painted after render by renderArt().
+function artCanvas(key, size, className = '') {
+  return html`<canvas class="art ${className}" data-art="${key}" data-size="${size}" style="width:${size}px;height:${size}px" aria-hidden="true"></canvas>`;
+}
+
+function renderArt(canvas) {
+  const [kind, id] = canvas.dataset.art.split(':');
+  const d = Number(canvas.dataset.size) * 2;
+  canvas.width = canvas.height = d;
+  const ctx = canvas.getContext('2d');
+  const opts = { ring: false, shadow: false, vignette: false };
+  if (kind === 'lesson') {
+    const lesson = state.lessonById.get(id);
+    drawLessonScene(ctx, lesson, state.lessons.indexOf(lesson), d / 2, d / 2, d, opts);
+  } else {
+    drawScene(ctx, moduleSceneName(state.moduleById.get(id)), d / 2, d / 2, d, opts);
+  }
+}
+
+const moduleAccent = mod => THEMES[themeNames[state.modules.indexOf(mod) % themeNames.length]].accent;
+const lessonAccent = lesson => THEMES[lessonArt(lesson, state.lessons.indexOf(lesson)).theme].accent;
+
+function sectionHead(title, id, extra = '') {
+  return html`<div class="section-head"><h2 id="${id}">${title}</h2><span class="ornament" aria-hidden="true"></span>${extra}</div>`;
+}
+
+// The first lesson not yet practiced (in order), for "Continue learning".
+function nextLesson() {
+  return state.lessons.find(l => !isPracticed(l.id)) || state.lessons[0];
+}
+
 function lessonRow(lesson, { showModule = false } = {}) {
   const mod = state.moduleById.get(lesson.moduleId);
   const done = isPracticed(lesson.id);
   return html`
     <li>
-      <a class="card" href="#/lesson/${lesson.id}">
-        <span class="lesson-num ${done ? 'done' : ''}" aria-hidden="true">${done ? '✓' : lesson.index + 1}</span>
+      <a class="card lesson-row" href="#/lesson/${lesson.id}" style="--accent-local:${lessonAccent(lesson)}">
+        <span class="lesson-art">
+          ${artCanvas(`lesson:${lesson.id}`, 64)}
+          <span class="lesson-num ${done ? 'done' : ''}" aria-hidden="true">${done ? '✓' : lesson.index + 1}</span>
+        </span>
         <div>
           ${showModule ? html`<span class="module-name">${mod.icon} ${mod.title}</span>` : ''}
           <h3>${lesson.title} ${isNew(lesson) ? html`<span class="badge badge-new">New</span>` : ''}
@@ -141,42 +176,76 @@ function viewHome() {
   const tip = tipOfTheDay();
   const tipModule = state.moduleById.get(tip.moduleId);
   const practicedCount = state.lessons.filter(l => isPracticed(l.id)).length;
+  const next = nextLesson();
+  const heroModule = state.moduleById.get(tip.moduleId);
+  const scenarioCount = state.modules.reduce((n, m) => n + (m.scenarios?.length || 0), 0);
 
   return html`
     ${updateBanner()}
     <div class="stack">
-      <section class="hero">
-        <p class="eyebrow">Ascendant · Practical career growth</p>
-        <h1>Lead <span class="accent">before</span> you're asked.</h1>
-        <p class="lead">Short, practical lessons with exact words to try and one small action for this week.</p>
-        ${progressBar(practicedCount, state.lessons.length)}
+      <section class="hero-band rise">
+        <div class="hero-copy">
+          <p class="eyebrow">Ascendant · Practical career growth</p>
+          <h1>Lead <span class="swash">before</span> you're asked.</h1>
+          <p class="lead">Short, practical lessons with the exact words to try, one small action for this week, and a shareable infographic for every idea.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-lg" href="#/lesson/${next.id}">${practicedCount ? 'Continue learning' : 'Start learning'} →</a>
+            <a class="btn btn-ghost btn-lg" href="#/infographics">🖼️ Browse infographics</a>
+          </div>
+          <ul class="stats" aria-label="What's inside">
+            <li><strong>${state.modules.length}</strong> modules</li>
+            <li><strong>${state.lessons.length}</strong> lessons</li>
+            <li><strong>${scenarioCount}</strong> practice scenarios</li>
+          </ul>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-ring"></span>
+          ${artCanvas(`module:${heroModule.id}`, 300, 'hero-medallion')}
+          <span class="float-chip c1">💬 Try saying…</span>
+          <span class="float-chip c2">✅ Do this week</span>
+          <span class="float-chip c3">⭐ Get noticed</span>
+        </div>
       </section>
 
-      <section class="card tip" aria-labelledby="tip-title">
-        <p class="eyebrow">Tip of the day · ${tipModule.icon} ${tipModule.title}</p>
-        <h2 id="tip-title">${tip.title}</h2>
-        <p class="lead">${tip.summary}</p>
-        ${scripts(tip.try.slice(0, 1))}
-        <p style="margin-top:16px"><a class="btn btn-primary" href="#/lesson/${tip.id}">Open lesson →</a></p>
+      <section class="card progress-card rise" style="--d:1" aria-label="Your progress">
+        <div>
+          <p class="eyebrow">Your progress</p>
+          ${progressBar(practicedCount, state.lessons.length)}
+        </div>
+        <a class="btn" href="#/saved">My lessons →</a>
       </section>
 
-      <section class="search" aria-label="Search lessons">
-        <input type="search" id="search" placeholder="Search lessons, e.g. feedback, presenting, bad news…" autocomplete="off">
+      <section class="card tip rise" style="--d:2;--accent-local:${lessonAccent(tip)}" aria-labelledby="tip-title">
+        <a class="tip-art" href="#/lesson/${tip.id}" tabindex="-1">${artCanvas(`lesson:${tip.id}`, 150)}</a>
+        <div>
+          <p class="eyebrow">☀️ Tip of the day · ${tipModule.icon} ${tipModule.title}</p>
+          <h2 id="tip-title">${tip.title}</h2>
+          <p class="lead">${tip.summary}</p>
+          ${scripts(tip.try.slice(0, 1))}
+          <p style="margin-top:16px"><a class="btn btn-primary" href="#/lesson/${tip.id}">Open lesson →</a></p>
+        </div>
+      </section>
+
+      <section class="search rise" style="--d:3" aria-label="Search lessons">
+        <input type="search" id="search" placeholder="🔍  Search lessons, e.g. feedback, presenting, bad news…" autocomplete="off">
         <ul class="lesson-list" id="search-results" style="margin-top:12px"></ul>
       </section>
 
       <section aria-labelledby="modules-title">
-        <h2 id="modules-title">Modules</h2>
-        <div class="grid">
-          ${state.modules.map(mod => {
+        ${sectionHead('Modules', 'modules-title')}
+        <div class="grid module-grid">
+          ${state.modules.map((mod, i) => {
             const done = mod.lessons.filter(l => isPracticed(l.id)).length;
+            const pct = Math.round((done / mod.lessons.length) * 100);
             const hasNew = mod.lessons.some(isNew);
             return html`
-              <a class="card module-card" href="#/module/${mod.id}">
-                <span class="icon" aria-hidden="true">${mod.icon}</span>
+              <a class="card module-card rise" style="--d:${4 + i};--accent-local:${moduleAccent(mod)}" href="#/module/${mod.id}">
+                <span class="module-card-art">${artCanvas(`module:${mod.id}`, 116)}</span>
+                <span class="module-kicker">Module ${i + 1} · ${mod.icon}</span>
                 <h3>${mod.title} ${hasNew ? html`<span class="badge badge-new">New</span>` : ''}</h3>
                 <p>${mod.description}</p>
-                <span class="meta">${mod.lessons.length} lessons · ${done} practiced</span>
+                <span class="mini-progress" aria-hidden="true"><span style="width:${pct}%"></span></span>
+                <span class="meta">${mod.lessons.length} lessons · ${mod.scenarios?.length || 0} scenarios · ${done} practiced</span>
               </a>`;
           })}
         </div>
@@ -205,6 +274,7 @@ function bindSearch() {
     render(results, found.length
       ? html`${found.map(l => lessonRow(l, { showModule: true }))}`
       : html`<li class="muted">No lessons match “${q}”.</li>`);
+    results.querySelectorAll('canvas[data-art]').forEach(renderArt);
   });
 }
 
@@ -224,7 +294,8 @@ function viewModule(id, tab = 'infographic') {
   return html`
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Learn</a> / ${mod.title}</nav>
     <div class="stack">
-      <header>
+      <header class="page-hero rise" style="--accent-local:${moduleAccent(mod)}">
+        <div class="page-hero-copy">
         <p class="eyebrow">${mod.icon} Module ${state.modules.indexOf(mod) + 1} of ${state.modules.length}
           ${mod.lessons.some(isNew) ? html`<span class="badge badge-new">New</span>` : ''}</p>
         <h1>${mod.title}</h1>
@@ -233,9 +304,11 @@ function viewModule(id, tab = 'infographic') {
           ? html`<a href="${mod.credit.url}" target="_blank" rel="noopener">${mod.credit.text}</a>`
           : mod.credit.text}</small></p>` : ''}
         ${progressBar(done, mod.lessons.length)}
+        </div>
+        ${artCanvas(`module:${mod.id}`, 180, 'page-hero-art')}
       </header>
 
-      <nav class="tabs" aria-label="Module views">
+      <nav class="tabs rise" style="--d:1" aria-label="Module views">
         ${tabs.map(([key, label]) => html`
           <a href="#/module/${mod.id}${key === 'infographic' ? '' : '/' + key}" ${raw(key === tab ? 'aria-current="page"' : '')}>
             ${label}${count[key] ? html` <span class="tab-count">${count[key]}</span>` : ''}
@@ -356,15 +429,18 @@ function viewLesson(id, tab = 'infographic') {
       <a href="#/">Learn</a> / <a href="#/module/${mod.id}/lessons">${mod.title}</a>
     </nav>
     <article class="stack">
-      <header>
+      <header class="page-hero rise" style="--accent-local:${lessonAccent(lesson)}">
+        <div class="page-hero-copy">
         <p class="eyebrow">${mod.icon} Lesson ${lesson.index + 1} of ${mod.lessons.length}
           ${isNew(lesson) ? html`<span class="badge badge-new">New</span>` : ''}
           ${practiced ? html`<span class="badge badge-done">Practiced</span>` : ''}</p>
         <h1>${lesson.title}</h1>
         <p class="lead">${lesson.summary}</p>
+        </div>
+        ${artCanvas(`lesson:${id}`, 150, 'page-hero-art')}
       </header>
 
-      <nav class="tabs" aria-label="Lesson views">
+      <nav class="tabs rise" style="--d:1" aria-label="Lesson views">
         <a href="${base}" ${raw(tab === 'infographic' ? 'aria-current="page"' : '')}>🖼️ Infographic</a>
         <a href="${base}/read" ${raw(tab === 'read' ? 'aria-current="page"' : '')}>📖 Read</a>
       </nav>
@@ -512,7 +588,9 @@ async function route({ keepScroll = false } = {}) {
   const params = re ? path.match(re).slice(1) : [];
 
   render(main, await view(...params));
+  main.classList.toggle('no-anim', keepScroll);
   main.querySelectorAll('canvas[data-poster]').forEach(renderPoster);
+  main.querySelectorAll('canvas[data-art]').forEach(renderArt);
 
   document.querySelectorAll('[data-nav]').forEach(a => {
     if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page');
