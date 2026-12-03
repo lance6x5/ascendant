@@ -1,10 +1,11 @@
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, withPlaceholders } from './html.js?v=1.12.0';
-import { renderMarkdown } from './markdown.js?v=1.12.0';
-import { compareVersions } from './semver.js?v=1.12.0';
-import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.12.0';
-import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES, themeNames } from './illustrations.js?v=1.12.0';
-import { enhance, transition, confetti, initGlobalMotion, motionOK, toast } from './motion.js?v=1.12.0';
+import { html, raw, render, withPlaceholders } from './html.js?v=1.13.0';
+import { renderMarkdown } from './markdown.js?v=1.13.0';
+import { compareVersions } from './semver.js?v=1.13.0';
+import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.13.0';
+import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES, themeNames } from './illustrations.js?v=1.13.0';
+import { enhance, transition, confetti, initGlobalMotion, motionOK, toast } from './motion.js?v=1.13.0';
+import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.13.0';
 
 const STORAGE_KEY = 'ascendant';
 const main = document.getElementById('main');
@@ -33,6 +34,17 @@ function loadStore() {
 
 function saveStore() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state.store));
+}
+
+// Consecutive days (ending today or yesterday) on which at least one lesson was practiced.
+function learningStreak() {
+  const days = new Set(Object.values(state.store.practiced)
+    .map(v => new Date(v)).filter(d => !isNaN(d)).map(d => d.toLocaleDateString('en-CA')));
+  const day = new Date();
+  if (!days.has(day.toLocaleDateString('en-CA'))) day.setDate(day.getDate() - 1);   // today isn't over yet
+  let streak = 0;
+  while (days.has(day.toLocaleDateString('en-CA'))) { streak++; day.setDate(day.getDate() - 1); }
+  return streak;
 }
 
 const isPracticed = id => Boolean(state.store.practiced[id]);
@@ -202,6 +214,15 @@ function tipOfTheDay() {
 
 // ---------- Views ----------
 
+function streakChip() {
+  const n = learningStreak();
+  return html`
+    <div class="streak ${n ? 'on' : ''}" title="${n ? 'Days in a row with a practiced lesson' : 'Practice a lesson today to start a streak'}">
+      <span class="flame" aria-hidden="true">🔥</span>
+      <span><strong data-count="${n}">${n}</strong> day streak</span>
+    </div>`;
+}
+
 function viewHome() {
   const tip = tipOfTheDay();
   const tipModule = state.moduleById.get(tip.moduleId);
@@ -250,6 +271,7 @@ function viewHome() {
           <p class="eyebrow">Your progress</p>
           ${progressBar(practicedCount, state.lessons.length)}
         </div>
+        ${streakChip()}
         <a class="btn" href="#/saved">My lessons →</a>
       </section>
 
@@ -680,6 +702,36 @@ function viewNotFound() {
     </div>`;
 }
 
+// ---------- Quick search (Ctrl+K) ----------
+
+function paletteItems() {
+  const pages = [
+    ['Home', '#/', '🏠', 'Learn'],
+    ['Infographics', '#/infographics', '🖼️', 'Browse every poster'],
+    ['My lessons', '#/saved', '📌', 'Saved and practiced'],
+    ["What's new", '#/changelog', '✨', 'Changelog'],
+  ].map(([title, href, icon, sub]) => ({ title, href, icon, sub: `Page · ${sub}`, featured: true }));
+  const modules = state.modules.map(m => ({
+    title: m.title, href: `#/module/${m.id}`, icon: m.icon, sub: `Module · ${m.lessons.length} lessons`, featured: true,
+  }));
+  const lessons = state.lessons.map(l => {
+    const m = state.moduleById.get(l.moduleId);
+    return { title: l.title, href: `#/lesson/${l.id}`, icon: m.icon, sub: `Lesson · ${m.title} · ${l.summary}` };
+  });
+  return [...modules, ...pages, ...lessons];
+}
+
+const showPalette = () => openPalette(paletteItems);
+
+document.addEventListener('keydown', event => {
+  const typing = event.target.closest?.('input, textarea, select');
+  const combo = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k';
+  if (combo || (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey)) {
+    event.preventDefault();
+    if (!paletteIsOpen()) showPalette();
+  }
+});
+
 // ---------- Hero illustration carousel ----------
 
 let heroTimer = null;
@@ -832,7 +884,7 @@ main.addEventListener('mousemove', event => {
 });
 
 document.addEventListener('keydown', event => {
-  if (event.target.closest?.('input, textarea, select') || event.metaKey || event.ctrlKey || event.altKey) return;
+  if (paletteIsOpen() || event.target.closest?.('input, textarea, select') || event.metaKey || event.ctrlKey || event.altKey) return;
   const dir = { ArrowLeft: 'prev', ArrowRight: 'next' }[event.key];
   const link = dir && main.querySelector(`[data-pager="${dir}"]`);
   if (link) location.hash = link.getAttribute('href');
@@ -845,6 +897,8 @@ window.addEventListener('hashchange', () => transition(() => route()));
 (async function boot() {
   try {
     initGlobalMotion();
+    initTheme(document.getElementById('theme-toggle'));
+    document.getElementById('open-palette').addEventListener('click', showPalette);
     await loadContent();
     document.getElementById('footer-version').textContent = `v${state.version}`;
     await route();

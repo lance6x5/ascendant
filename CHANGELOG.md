@@ -7,6 +7,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-03
+
+### Added
+- **Light/dark toggle** in the header. The new theme grows out of the button as a circle. Your choice is remembered and applied before the page paints, so there's no flash. Without a choice, the site still follows your system setting.
+- **Quick search palette**: press `Ctrl+K` (or `Cmd+K`, or `/`) or click Search to jump to any lesson, module or page. Results are ranked as you type, with arrow keys, Enter and Esc. It opens with the modules and pages listed.
+- **Learning streak**: a flame on the home progress card counts consecutive days with at least one practiced lesson. It flickers when you have a streak going.
+
+### Changed
+- Dark mode is more polished: softer shadows, a dimmer background glow, and accent-colored labels that stay readable.
+- The preview setup no longer fails when another program is already using port 8080.
+
 ## [1.12.0] - 2026-12-03
 
 ### Added

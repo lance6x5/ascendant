@@ -8,9 +8,13 @@
   <meta property="og:title" content="Ascendant: Lead before you're asked">
   <meta property="og:description" content="Short, practical lessons with exact words to try and one small action for this week.">
   <meta name="theme-color" content="#1d2a44">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1.12.0">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1.13.0">
   <!-- ?v= is rewritten by scripts/release.mjs so browsers fetch fresh assets after each release -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=1.12.0">
+  <link rel="stylesheet" href="assets/css/styles.css?v=1.13.0">
+  <script>
+    // Apply a saved light/dark choice before first paint so the page never flashes the wrong theme.
+    try { var t = localStorage.getItem('ascendant-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
 </head>
 <body>
   <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -30,6 +34,15 @@
         <a href="#/saved" data-nav="saved">My lessons</a>
         <a href="#/changelog" data-nav="changelog">What's new</a>
       </nav>
+      <div class="header-tools">
+        <button type="button" class="tool-btn search-btn" id="open-palette" aria-label="Quick search (Ctrl+K)">
+          <span aria-hidden="true">🔍</span><span class="tool-label">Search</span><kbd aria-hidden="true">Ctrl K</kbd>
+        </button>
+        <button type="button" class="tool-btn theme-btn" id="theme-toggle" aria-label="Switch theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" fill="currentColor"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -57,6 +70,6 @@
     </div>
   </footer>
 
-  <script type="module" src="assets/js/app.js?v=1.12.0"></script>
+  <script type="module" src="assets/js/app.js?v=1.13.0"></script>
 </body>
 </html>
