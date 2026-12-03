@@ -1,8 +1,8 @@
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, withPlaceholders } from './html.js?v=1.4.0';
-import { renderMarkdown } from './markdown.js?v=1.4.0';
-import { compareVersions } from './semver.js?v=1.4.0';
-import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.4.0';
+import { html, raw, render, withPlaceholders } from './html.js?v=1.5.0';
+import { renderMarkdown } from './markdown.js?v=1.5.0';
+import { compareVersions } from './semver.js?v=1.5.0';
+import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.5.0';
 
 const STORAGE_KEY = 'ascendant';
 const main = document.getElementById('main');
@@ -225,7 +225,8 @@ function viewModule(id, tab = 'infographic') {
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Learn</a> / ${mod.title}</nav>
     <div class="stack">
       <header>
-        <p class="eyebrow">${mod.icon} Module ${mod.lessons.some(isNew) ? html`<span class="badge badge-new">New</span>` : ''}</p>
+        <p class="eyebrow">${mod.icon} Module ${state.modules.indexOf(mod) + 1} of ${state.modules.length}
+          ${mod.lessons.some(isNew) ? html`<span class="badge badge-new">New</span>` : ''}</p>
         <h1>${mod.title}</h1>
         <p class="lead">${mod.description}</p>
         ${mod.credit ? html`<p class="muted"><small>${mod.credit.url
@@ -248,7 +249,41 @@ function viewModule(id, tab = 'infographic') {
           <div class="stack">${(mod.scenarios || []).map(scenarioCard)}</div>
         </section>` : ''}
       ${tab === 'infographic' ? infographicPanel(mod) : ''}
+
+      ${moduleNav(mod)}
+      <p class="kbd-hint">Tip: use ← and → keys to move between modules.</p>
     </div>`;
+}
+
+function moduleNeighbors(mod) {
+  const i = state.modules.indexOf(mod);
+  return { prev: state.modules[i - 1], next: state.modules[i + 1] };
+}
+
+function moduleNavCard(mod, dir) {
+  const done = mod.lessons.filter(l => isPracticed(l.id)).length;
+  return html`
+    <a class="card module-nav-card ${dir}" href="#/module/${mod.id}" data-pager="${dir}">
+      <span class="eyebrow">${dir === 'prev' ? '← Previous module' : 'Next module →'}</span>
+      <span class="module-nav-title">${mod.icon} ${mod.title}
+        ${mod.lessons.some(isNew) ? html`<span class="badge badge-new">New</span>` : ''}</span>
+      <span class="meta">${mod.lessons.length} lessons · ${done} practiced</span>
+    </a>`;
+}
+
+function moduleNav(mod) {
+  const { prev, next } = moduleNeighbors(mod);
+  return html`
+    <nav class="module-nav" aria-label="Module navigation">
+      ${prev ? moduleNavCard(prev, 'prev') : html`<span></span>`}
+      ${next
+        ? moduleNavCard(next, 'next')
+        : html`<a class="card module-nav-card next" href="#/" data-pager="next">
+            <span class="eyebrow">You've reached the last module 🎉</span>
+            <span class="module-nav-title">Back to all modules →</span>
+            <span class="meta">Pick a module to review, or check your progress in My lessons.</span>
+          </a>`}
+    </nav>`;
 }
 
 function posterToolbar(key, hint) {
@@ -371,6 +406,9 @@ function viewLesson(id, tab = 'infographic') {
           ? html`<a class="btn btn-primary" href="#/lesson/${next.id}${suffix}" data-pager="next">${next.title} →</a>`
           : html`<a class="btn btn-primary" href="#/module/${mod.id}/practice" data-pager="next">Practice what you learned →</a>`}
       </nav>
+      ${!next && moduleNeighbors(mod).next ? html`
+        <p class="up-next">Finished this module? Up next:
+          <a href="#/module/${moduleNeighbors(mod).next.id}">${moduleNeighbors(mod).next.icon} ${moduleNeighbors(mod).next.title} →</a></p>` : ''}
       <p class="kbd-hint">Tip: use ← and → keys to move between lessons.</p>
     </article>`;
 }

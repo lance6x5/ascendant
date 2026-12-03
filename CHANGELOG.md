@@ -7,6 +7,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-02
+
+### Added
+- **Module-to-module navigation**: previous and next module cards at the bottom of every module page (on all tabs), showing lesson counts and your progress.
+- ← / → keyboard shortcuts move between modules on module pages.
+- The last lesson of each module links to the next module ("Up next").
+- Module pages show their position, e.g. "Module 3 of 7".
+
 ## [1.4.0] - 2026-12-02
 
 ### Added
