@@ -7,6 +7,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-03
+
+### Added
+- Module **Build Executive Presence** (6 lessons, 2 practice scenarios): own the room before you speak, use pauses instead of filler words, show calm under pressure, show up like the role you want, be concise, and build a signature point of view.
+- Module illustration of someone commanding the room from a podium, and a new `crown` icon.
+- Each lesson in the module has its own illustration and highlighted headline word.
+
 ## [1.11.0] - 2026-12-02
 
 ### Added

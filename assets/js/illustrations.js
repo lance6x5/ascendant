@@ -388,6 +388,19 @@ const SCENES = {
     plant(ctx, 360, 330, 0.7);
   },
 
+  'executive-presence'(ctx) {
+    wall(ctx);
+    floor(ctx, 336);
+    windowView(ctx, 36, 58, 100, 88);
+    bubble(ctx, 262, 56, 96, 62, { tail: 'left', icon: 'crown' });
+    sparkle(ctx, 232, 86, 8, P.mustard);
+    sparkle(ctx, 372, 150, 6, P.red);
+    person(ctx, { x: 200, y: 140, s: 0.92, skin: 2, hair: 2, style: 'short', shirt: P.navy, standing: true, arms: 'point-left' });
+    podium(ctx, 200, 252, P.teal);
+    person(ctx, { x: 72, y: 372, s: 0.78, skin: 0, hair: 1, style: 'bun', shirt: P.red, back: true, arms: 'none' });
+    person(ctx, { x: 330, y: 372, s: 0.78, skin: 3, hair: 3, style: 'curly', shirt: P.mustard, back: true, arms: 'none' });
+  },
+
   feedback(ctx) {
     wall(ctx);
     windowView(ctx, 140, 36, 120, 100);
@@ -492,6 +505,11 @@ const ICONS = {
     [[0, 2, 12], [-11, 6, 9], [11, 6, 9], [3, -5, 10]].forEach(([dx, dy, r]) => circle(ctx, x + dx - 3, y + dy, r, P.metalDark));
     rr(ctx, x - 23, y + 4, 40, 12, 6, P.metalDark);
     line(ctx, [[x - 6, y + 16], [x - 10, y + 24], [x - 3, y + 24], [x - 7, y + 32]], P.mustard, 2.5);
+  },
+  crown: (ctx, x, y) => {
+    poly(ctx, [[x - 18, y + 12], [x - 20, y - 10], [x - 9, y], [x, y - 14], [x + 9, y], [x + 20, y - 10], [x + 18, y + 12]], P.mustard);
+    rr(ctx, x - 18, y + 12, 36, 6, 2, '#b8862a');
+    [[-20, -10], [0, -14], [20, -10]].forEach(([dx, dy]) => circle(ctx, x + dx, y + dy, 3.5, P.red));
   },
   flag: (ctx, x, y) => {
     line(ctx, [[x - 8, y + 16], [x - 8, y - 16]], P.navy, 3);

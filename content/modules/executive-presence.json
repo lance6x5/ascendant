@@ -1,0 +1,149 @@
+{
+  "id": "executive-presence",
+  "title": "Build Executive Presence",
+  "icon": "👑",
+  "description": "Come across as calm, credible and commanding in any room, through how you carry yourself, how you speak, and how you hold your ground.",
+  "infographic": {
+    "title": "How to Build Executive Presence",
+    "highlight": "Presence",
+    "subtitle": "6 habits that make people listen when you speak",
+    "scene": "executive-presence"
+  },
+  "since": "1.12.0",
+  "lessons": [
+    {
+      "id": "ep-own-the-room",
+      "title": "Own the room before you speak",
+      "highlight": "room",
+      "summary": "Presence starts with how you enter, where you sit and how you take up space, not with your first word.",
+      "why": "People form an impression in the first few seconds, long before you say anything useful. Arriving a minute early, choosing a seat near the decision-makers, standing tall and making eye contact all signal that you belong in the conversation. It also settles your own nerves, because you've claimed your place.",
+      "try": [
+        "Good to see everyone. I'm looking forward to this one.",
+        "Mind if I sit here? I'd like to be close to the screen for [topic]."
+      ],
+      "action": "At your next meeting, arrive two minutes early, pick a seat at the table, and greet at least two people by name.",
+      "tags": ["presence", "confidence", "meetings"],
+      "art": { "scene": "meeting", "icon": "star" },
+      "since": "1.12.0"
+    },
+    {
+      "id": "ep-pauses-not-fillers",
+      "title": "Use pauses, not filler words",
+      "highlight": "pauses",
+      "summary": "A silent beat sounds confident. \"Um\" and \"like\" sound unsure.",
+      "why": "Filler words are the sound of thinking out loud. A deliberate pause does the same job, and it makes you sound in control. Pauses also give listeners a moment to absorb your point and make the next one land harder. Slowing down by just 10% usually removes most fillers on its own.",
+      "try": [
+        "[pause] The main risk is [risk]. [pause] Here is what I recommend.",
+        "That's a good question. [pause] Let me think about how to answer it well."
+      ],
+      "action": "Record yourself giving a 60-second update, count the fillers, then redo it replacing each one with a silent pause.",
+      "tags": ["presence", "communication", "speaking"],
+      "art": { "scene": "spotlight", "icon": "dots" },
+      "since": "1.12.0"
+    },
+    {
+      "id": "ep-calm-under-pressure",
+      "title": "Show calm under pressure",
+      "highlight": "calm",
+      "summary": "When things go wrong, the person who stays steady becomes the person everyone looks to.",
+      "why": "Leaders watch how you behave when a project slips, a client pushes back or someone challenges you in public. Panic spreads, and so does calm. Slowing your breathing, lowering your voice and asking one clarifying question buys you time to respond instead of react, and it signals you can be trusted with bigger problems.",
+      "try": [
+        "Let me make sure I understand what's happening before we decide anything.",
+        "Here's what we know, here's what we don't, and here's what we do next."
+      ],
+      "action": "Next time you feel your pulse rise in a meeting, take one slow breath and ask a clarifying question before you answer.",
+      "tags": ["presence", "emotions", "leadership"],
+      "art": { "scene": "one-on-one", "icon": "cloud", "icon2": "check" },
+      "since": "1.12.0"
+    },
+    {
+      "id": "ep-show-up-like-the-role",
+      "title": "Show up like the role you want",
+      "highlight": "show up",
+      "summary": "People promote those who already look and sound like the next level.",
+      "why": "Appearance, preparation and tone shape how seniority is perceived. That doesn't mean expensive clothes. It means being well prepared, dressed for the room you're in, and communicating at the level of the people you want to join. Matching the standard of the next role makes it easy for others to picture you in it.",
+      "try": [
+        "I've prepared a one-page summary so we can use the time well.",
+        "From the company's point of view, the priority is [priority]."
+      ],
+      "action": "Choose one senior person you admire and note three things they do differently in meetings. Try one this week.",
+      "tags": ["presence", "career", "visibility"],
+      "art": { "scene": "stairs", "icon": "up" },
+      "since": "1.12.0"
+    },
+    {
+      "id": "ep-be-concise",
+      "title": "Be concise: say less, land more",
+      "highlight": "concise",
+      "summary": "Senior people reward the answer first and the detail on request.",
+      "why": "Executives have minutes, not hours. A concise answer shows you understand what matters, and it respects their time. Lead with the conclusion, give two supporting points, then stop. If they want more, they'll ask, and that's a better conversation than watching their attention fade.",
+      "try": [
+        "The short answer is [answer]. Happy to go deeper on [detail] if useful.",
+        "Three points: [one], [two], [three]. Which would you like me to expand on?"
+      ],
+      "action": "Before your next update, cut it to three sentences. Say the conclusion first, then stop.",
+      "tags": ["presence", "communication", "writing"],
+      "art": { "scene": "desk", "icon": "lines" },
+      "since": "1.12.0"
+    },
+    {
+      "id": "ep-point-of-view",
+      "title": "Build a signature point of view",
+      "highlight": "point of view",
+      "summary": "People remember those who stand for something. Form a clear opinion and share it with evidence.",
+      "why": "Neutral summaries are easy to forget. Leaders stand out by taking a position, explaining why, and staying open to challenge. Pick a few topics in your field where you've done the work, develop a clear view, and share it with confidence and humility. Over time that becomes your reputation.",
+      "try": [
+        "My view is [position], because [evidence]. I'd welcome pushback.",
+        "If it were my call, I'd choose [option], and here is the one thing that would change my mind."
+      ],
+      "action": "Write down one opinion you hold about how your team should work, plus the two facts that support it. Share it with someone this week.",
+      "tags": ["presence", "influence", "visibility"],
+      "art": { "scene": "presenting", "icon": "bulb" },
+      "since": "1.12.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ep-sc-challenged",
+      "prompt": "A senior leader challenges your numbers in front of the whole team: \"That doesn't look right to me.\" You're confident in the data.",
+      "options": [
+        {
+          "text": "Defend the numbers quickly and at length, listing every source.",
+          "correct": false,
+          "feedback": "Rushing and over-explaining reads as defensive, even when you're right."
+        },
+        {
+          "text": "Pause, then say calmly: \"Good challenge. Here's how I built it. If you see a gap, I'll check it today.\"",
+          "correct": true,
+          "feedback": "Calm, concise and open. You show confidence in your work and respect for the challenge."
+        },
+        {
+          "text": "Back down and say you'll redo them.",
+          "correct": false,
+          "feedback": "Giving way too fast signals you don't trust your own work, and it costs credibility."
+        }
+      ]
+    },
+    {
+      "id": "ep-sc-rambling",
+      "prompt": "You're given two minutes to update the executive team, and your slide deck has 18 slides.",
+      "options": [
+        {
+          "text": "Speed through all 18 slides.",
+          "correct": false,
+          "feedback": "Speed isn't brevity. Rushing loses the room and buries your key message."
+        },
+        {
+          "text": "Open with your conclusion and ask, then use two slides at most: \"The headline is X. I need Y from you.\"",
+          "correct": true,
+          "feedback": "Conclusion first, then stop. That's what senior audiences value, and what makes you memorable."
+        },
+        {
+          "text": "Ask for more time.",
+          "correct": false,
+          "feedback": "You'll rarely get it, and it signals you can't prioritize. Adapt to the time you have."
+        }
+      ]
+    }
+  ]
+}
