@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.15.1] - 2026-12-03
+
+### Fixed
+- Release v1.15.0 failed its automated check because `index.html` still pointed at v1.14.0 assets in the commit. Git had missed the change on Windows (same file size, unchanged timestamp). The release script now resets Git's file cache after bumping, so this can't happen again.
+
 ## [1.15.0] - 2026-12-03
 
 ### Added

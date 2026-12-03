@@ -82,6 +82,16 @@ await writeJSON('version.json', { ...meta, version: next, released: today });
 await writeText('CHANGELOG.md', newChangelog);
 for (const [file, text] of busted) await writeText(file, text);
 
+// On Windows a file rewritten with the same size can keep its old timestamp, and Git's stat
+// cache then reports it as unchanged, so `git add -A` silently skips it and CI fails on the
+// version mismatch. Resetting the index to HEAD drops that cached info (the working tree is
+// untouched), so the next `git add -A` compares real content.
+try {
+  execFileSync('git', ['read-tree', 'HEAD'], { cwd: ROOT, stdio: 'ignore' });
+} catch {
+  // not a git checkout, or no commits yet: nothing to reset
+}
+
 console.log(`
 Done. Next steps:
   git add -A
