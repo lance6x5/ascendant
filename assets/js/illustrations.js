@@ -438,6 +438,18 @@ const SCENES = {
     plant(ctx, 362, 330, 0.65);
   },
 
+  'strategic-thinking'(ctx) {
+    wall(ctx);
+    floor(ctx, 336);
+    easel(ctx, 40, 62, 150, 106, 'target', P.blue);
+    thoughtCloud(ctx, 238, 36, 130, 92, 'bulb');
+    circle(ctx, 252, 138, 7, P.cream);
+    circle(ctx, 262, 152, 4, P.cream);
+    sparkle(ctx, 214, 214, 7, P.mustard);
+    person(ctx, { x: 292, y: 176, s: 0.9, skin: 2, hair: 2, style: 'short', shirt: P.blue, standing: true, arms: 'point-left' });
+    plant(ctx, 360, 332, 0.7);
+  },
+
   feedback(ctx) {
     wall(ctx);
     windowView(ctx, 140, 36, 120, 100);

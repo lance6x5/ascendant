@@ -7,6 +7,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.19.0] - 2026-12-03
+
+### Added
+- Module **Think Strategically** (6 lessons, 2 practice scenarios): zoom out before you dive in, ask why before how, think in trade-offs, look two moves ahead, connect your work to the company's goals, and test assumptions with small bets.
+- Module illustration of someone pointing at a target board, with a lightbulb thought cloud.
+- Each lesson in the module has its own illustration and highlighted headline.
+
 ## [1.18.0] - 2026-12-03
 
 ### Added

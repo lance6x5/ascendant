@@ -1,0 +1,149 @@
+{
+  "id": "strategic-thinking",
+  "title": "Think Strategically",
+  "icon": "♟️",
+  "description": "Lift your eyes from the task list: see the bigger picture, ask better questions, weigh trade-offs and connect your work to where the organization is heading.",
+  "infographic": {
+    "title": "How to Think Strategically at Work",
+    "highlight": "Strategically",
+    "subtitle": "6 habits for seeing further and choosing better",
+    "scene": "strategic-thinking"
+  },
+  "since": "1.19.0",
+  "lessons": [
+    {
+      "id": "st-zoom-out",
+      "title": "Zoom out before you dive in",
+      "highlight": "Zoom out",
+      "summary": "Before solving a problem, step back and ask what it's part of and what outcome really matters.",
+      "why": "Busy people dive straight into tasks, and often solve a problem that doesn't matter or treat a symptom. Taking two minutes to zoom out, who is this for, what does success look like, how does it fit the bigger picture, saves hours of effort in the wrong direction. It's the first habit that separates strategic thinkers from fast executors.",
+      "try": [
+        "Before we start, what outcome are we really after here?",
+        "How does this fit into what the team is trying to achieve this year?"
+      ],
+      "action": "Before starting your next task, write one sentence: \"This matters because...\". If you can't, ask someone.",
+      "tags": ["strategy", "thinking", "priorities"],
+      "art": { "scene": "thinking", "icon": "target" },
+      "since": "1.19.0"
+    },
+    {
+      "id": "st-ask-why",
+      "title": "Ask why before how",
+      "highlight": "why",
+      "summary": "Jumping to \"how\" locks in the first solution. Asking \"why\" finds the real problem.",
+      "why": "Requests usually arrive as solutions: \"build this report\", \"add this feature\". Underneath is a need, and there may be a better way to meet it. Asking why, politely and curiously, uncovers the real goal, and often a simpler or cheaper route. Strategic people spend their effort on problems worth solving.",
+      "try": [
+        "Help me understand what you're hoping this will let you do.",
+        "What problem are we solving? There might be a few ways to get there."
+      ],
+      "action": "The next time someone brings you a request, ask \"what's it for?\" before you agree to the solution.",
+      "tags": ["strategy", "thinking", "communication"],
+      "art": { "scene": "presenting", "icon": "question" },
+      "since": "1.19.0"
+    },
+    {
+      "id": "st-tradeoffs",
+      "title": "Think in trade-offs, not perfect answers",
+      "highlight": "trade-offs",
+      "summary": "Every choice gives something up. Strategy is choosing what you won't do.",
+      "why": "There is rarely a perfect option, only options with different costs. Naming what each choice gains and gives up makes decisions clearer, faster and easier to defend. It also shows leaders you understand the real stakes, rather than offering one path as if it were free.",
+      "try": [
+        "Option A gets us [benefit] but costs [trade-off]. Option B is the reverse. I'd choose [option] because [reason].",
+        "If we do this, what are we agreeing not to do?"
+      ],
+      "action": "For your next decision, write two options and what each one costs. Share the comparison, not just your pick.",
+      "tags": ["strategy", "decisions", "priorities"],
+      "art": { "scene": "meeting", "icon": "list" },
+      "since": "1.19.0"
+    },
+    {
+      "id": "st-two-moves-ahead",
+      "title": "Look two moves ahead",
+      "highlight": "two moves ahead",
+      "summary": "Ask what happens next, and what happens after that, before you commit.",
+      "why": "Most decisions have second-order effects: the fix creates a new problem, the shortcut becomes a burden. Strategic thinkers pause to ask \"and then what?\" a couple of times. It takes a minute and prevents many avoidable surprises, which is why leaders trust people who do it.",
+      "try": [
+        "If we do this, what's likely to happen next, and then after that?",
+        "What could this decision make harder for us six months from now?"
+      ],
+      "action": "Before your next recommendation, ask \"and then what?\" twice, and note anything you hadn't considered.",
+      "tags": ["strategy", "thinking", "decisions"],
+      "art": { "scene": "stairs", "icon": "up" },
+      "since": "1.19.0"
+    },
+    {
+      "id": "st-connect-to-goals",
+      "title": "Connect your work to the company's goals",
+      "highlight": "company's goals",
+      "summary": "The clearest strategic move is making sure your effort pushes on what the organization cares about most.",
+      "why": "Work that ties to a top company goal gets resources, attention and support. Work that doesn't tends to be first cut. Knowing the two or three priorities your organization has set, and telling the story of how your work moves them, makes your efforts easier to defend and your impact easier to see.",
+      "try": [
+        "This supports our goal of [company goal] by [how].",
+        "Which of this year's priorities should I make sure my work lines up with?"
+      ],
+      "action": "Find your company's top three goals, then write one sentence connecting your current project to one of them.",
+      "tags": ["strategy", "impact", "visibility"],
+      "art": { "scene": "manager-desk", "icon": "target" },
+      "since": "1.19.0"
+    },
+    {
+      "id": "st-small-bets",
+      "title": "Test assumptions with small bets",
+      "highlight": "small bets",
+      "summary": "Don't bet the quarter on a guess. Run a small, cheap test and let the evidence decide.",
+      "why": "Strategy is full of assumptions that feel certain and turn out wrong. A small experiment, a pilot, a prototype, a conversation with five customers, shows what's true before you've spent heavily. It lowers risk, speeds learning, and makes it easier to change course without losing face.",
+      "try": [
+        "Before we commit, can we test this with [small group] for two weeks?",
+        "What's the cheapest way to find out whether this assumption is true?"
+      ],
+      "action": "Pick one big assumption in your current plan and design a one-week test to check it.",
+      "tags": ["strategy", "thinking", "ownership"],
+      "art": { "scene": "notebook", "icon": "bulb" },
+      "since": "1.19.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "st-sc-feature-request",
+      "prompt": "A sales lead asks your team to build a custom dashboard \"by next week\" for one prospect. Your roadmap is already full.",
+      "options": [
+        {
+          "text": "Say yes and squeeze it in. Sales brings in the revenue.",
+          "correct": false,
+          "feedback": "You've agreed to a solution without knowing the need, and you've paid for it with whatever you drop."
+        },
+        {
+          "text": "Ask what the prospect needs to decide, then explore lighter options, and show what the dashboard would displace.",
+          "correct": true,
+          "feedback": "You ask why before how, name the trade-off, and may find a cheaper way to win the deal."
+        },
+        {
+          "text": "Say no because it isn't on the roadmap.",
+          "correct": false,
+          "feedback": "A flat no ignores a possible strategic opportunity. Understand the need before you decide."
+        }
+      ]
+    },
+    {
+      "id": "st-sc-two-options",
+      "prompt": "You're asked to recommend between a quick fix for a recurring problem and a slower rebuild that would remove it for good.",
+      "options": [
+        {
+          "text": "Recommend the quick fix: it's faster, so it's better.",
+          "correct": false,
+          "feedback": "You've hidden the cost of the recurring problem, and haven't looked two moves ahead."
+        },
+        {
+          "text": "Lay out both: what each costs now and in six months, what it displaces, and give your recommendation.",
+          "correct": true,
+          "feedback": "Naming trade-offs and consequences, then choosing, is what strategic recommendations look like."
+        },
+        {
+          "text": "Say it's a hard call and leave it to your manager.",
+          "correct": false,
+          "feedback": "You can add much more value by framing the choice and giving a view."
+        }
+      ]
+    }
+  ]
+}
