@@ -1,0 +1,108 @@
+{
+  "id": "resilience",
+  "title": "Build Resilience",
+  "icon": "🪨",
+  "description": "Recover faster from setbacks, keep perspective under pressure and help your team bounce back too.",
+  "infographic": {
+    "title": "How to Build Resilience at Work",
+    "highlight": "Resilience",
+    "subtitle": "5 habits for bouncing back and staying steady",
+    "scene": "emotional-intelligence"
+  },
+  "since": "1.30.0",
+  "lessons": [
+    {
+      "id": "rs-reframe-setbacks",
+      "title": "Reframe setbacks as information",
+      "highlight": "information",
+      "summary": "A failed launch or rejected idea is data about what to try next, not a verdict on you.",
+      "why": "How we interpret setbacks shapes how we recover. Treating a failure as proof of inadequacy drains energy. Treating it as information about what didn't work keeps you curious and moving.",
+      "try": [
+        "That didn't go as planned. What did it teach us?",
+        "This is a setback, not the end of the project. Here's what we'll change."
+      ],
+      "action": "After your next setback, write down one thing it taught you before reacting.",
+      "tags": ["resilience", "mindset", "growth"],
+      "since": "1.30.0"
+    },
+    {
+      "id": "rs-recovery-routines",
+      "title": "Build recovery into your routine",
+      "highlight": "recovery",
+      "summary": "Resilience is built between hard moments. Protect sleep, breaks and time with people who restore you.",
+      "why": "People who recover well from pressure have routines that replenish them. Regular breaks, decent sleep and moments of rest are not luxuries. They're what let you show up steady when things get hard.",
+      "try": [
+        "I'm going to step away for 15 minutes, and then I'll be sharper for this.",
+        "I'm protecting my evenings this week so I can give the launch my full attention."
+      ],
+      "action": "Choose one recovery habit, such as a daily walk or a no-meeting lunch, and protect it for two weeks.",
+      "tags": ["resilience", "wellbeing", "habits"],
+      "since": "1.30.0"
+    },
+    {
+      "id": "rs-focus-on-control",
+      "title": "Focus on what you can influence",
+      "highlight": "influence",
+      "summary": "Energy spent on things you can't change is energy lost. Sort concerns into what you can act on and what you can't.",
+      "why": "Under pressure, worry spreads to everything. Separating the parts of a situation you control, like your response, your preparation and your next step, from the parts you don't, like others' decisions or market conditions, focuses your effort where it counts.",
+      "try": [
+        "Here's what we control this week, and here's what we need to accept.",
+        "Let's focus on the next step we can take today."
+      ],
+      "action": "List your three biggest worries. Circle what you can act on, and plan one action for each circled item.",
+      "tags": ["resilience", "focus", "mindset"],
+      "since": "1.30.0"
+    },
+    {
+      "id": "rs-help-others-bounce-back",
+      "title": "Help your team bounce back",
+      "highlight": "bounce back",
+      "summary": "Teams recover faster when someone steadies the room, names what happened and points toward next steps.",
+      "why": "After a setback, people look to their leader for signals. Being honest about the problem, acknowledging the effort and sketching the next steps helps the team regain energy instead of spiraling into blame or fatigue.",
+      "try": [
+        "That was a hard outcome. Here's what I think we did well, and here's what's next.",
+        "I know this is discouraging. Let's take a moment, then decide our next move together."
+      ],
+      "action": "After your team's next setback, name what went well before you move on to what needs to change.",
+      "tags": ["resilience", "leadership", "team"],
+      "since": "1.30.0"
+    },
+    {
+      "id": "rs-ask-for-support",
+      "title": "Ask for support before you run dry",
+      "highlight": "support",
+      "summary": "Resilient people don't go it alone. They ask for help early, when it's still manageable.",
+      "why": "Waiting until you're exhausted makes support harder to ask for and less effective. Naming the load early, to your manager or a trusted peer, lets others help redistribute work before quality or health suffer.",
+      "try": [
+        "I'm carrying a lot right now. Can we talk about what to pause or reprioritize?",
+        "I want to flag this early, before it becomes a problem. What support can I get?"
+      ],
+      "action": "If your workload is heavy this week, raise it with your manager before the next deadline.",
+      "tags": ["resilience", "managing-up", "wellbeing"],
+      "since": "1.30.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rs-sc-rejected-proposal",
+      "prompt": "You spent weeks on a proposal, and leadership rejected it in a short meeting. You feel deflated and want to withdraw.",
+      "options": [
+        {
+          "text": "Withdraw from the project and avoid similar work for a while.",
+          "correct": false,
+          "feedback": "Withdrawing keeps the sting alive and removes you from the learning. Stay engaged."
+        },
+        {
+          "text": "Take a short break, then ask leadership what they'd need to see for a future version to succeed.",
+          "correct": true,
+          "feedback": "You recover your energy and turn the rejection into specific, useful feedback."
+        },
+        {
+          "text": "Argue the decision in the next meeting to prove it was a mistake.",
+          "correct": false,
+          "feedback": "Arguing in the moment rarely changes the decision and can damage your credibility."
+        }
+      ]
+    }
+  ]
+}

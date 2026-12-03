@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.30.0] - 2026-12-03
+
+### Added
+- Module **Build Resilience** (5 lessons, 1 practice scenario): reframe setbacks as information, build recovery into your routine, focus on what you can influence, help your team bounce back, and ask for support before you run dry.
+
 ## [1.29.0] - 2026-12-03
 
 ### Added
