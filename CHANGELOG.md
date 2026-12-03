@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.28.0] - 2026-12-03
+
+### Added
+- Module **Collaborate Across Teams** (5 lessons, 1 practice scenario): understand the other team's goals, make the ask small and clear, build trust early, resolve friction directly, and share credit across team lines.
+
 ## [1.27.0] - 2026-12-03
 
 ### Changed

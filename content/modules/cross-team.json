@@ -1,0 +1,108 @@
+{
+  "id": "cross-team",
+  "title": "Collaborate Across Teams",
+  "icon": "🤝",
+  "description": "Get work done with people who don't report to you: build trust, align goals and resolve friction across functions.",
+  "infographic": {
+    "title": "How to Collaborate Across Teams",
+    "highlight": "Across",
+    "subtitle": "5 habits for getting things done with people outside your team",
+    "scene": "meetings"
+  },
+  "since": "1.28.0",
+  "lessons": [
+    {
+      "id": "ct-understand-their-goals",
+      "title": "Understand the other team's goals",
+      "highlight": "goals",
+      "summary": "Collaboration starts when you know what the other team is measured on and what keeps them up at night.",
+      "why": "Friction across teams usually comes from different goals, not bad intent. A team measured on speed will resist a process built for quality. Learning their priorities lets you find overlaps and frame requests in terms they care about.",
+      "try": [
+        "What are you being measured on this quarter, and what's your biggest risk?",
+        "How could our work help you hit that goal?"
+      ],
+      "action": "Ask one partner team their top two goals this week and note where your work overlaps.",
+      "tags": ["collaboration", "influence", "relationships"],
+      "since": "1.28.0"
+    },
+    {
+      "id": "ct-make-the-ask-clear",
+      "title": "Make the ask small, clear and specific",
+      "highlight": "clear",
+      "summary": "People say yes to requests they can understand and size. Vague asks stall.",
+      "why": "A request like \"can you help with the data?\" invites a maybe. A clear ask states what you need, by when, how much time it takes and what you'll do with it. That makes saying yes easy and saying no informed.",
+      "try": [
+        "I need two hours of your analyst's time by Friday to check the numbers in [report]. Is that workable?",
+        "Here's exactly what I'm asking for, and here's what happens if we can't do it."
+      ],
+      "action": "Rewrite your next request to another team with what, when, how long and why.",
+      "tags": ["collaboration", "communication", "clarity"],
+      "since": "1.28.0"
+    },
+    {
+      "id": "ct-build-trust-early",
+      "title": "Build trust before you need it",
+      "highlight": "trust",
+      "summary": "Trust across teams is built in quiet moments, long before you need a favor.",
+      "why": "When you need help and have no relationship, requests feel transactional and get deprioritized. Small, reliable acts, following through, sharing useful information, asking questions, build the goodwill that makes urgent asks workable.",
+      "try": [
+        "I saw your team's launch went well. What did you learn that we could use?",
+        "I've shared the notes from our meeting. Let me know if I missed something."
+      ],
+      "action": "Share one useful thing with another team this week, with no request attached.",
+      "tags": ["collaboration", "trust", "relationships"],
+      "since": "1.28.0"
+    },
+    {
+      "id": "ct-resolve-friction",
+      "title": "Resolve friction directly and early",
+      "highlight": "friction",
+      "summary": "Small disagreements grow when left alone. Talk to the other lead before it reaches a meeting.",
+      "why": "Frustration that festers gets escalated, and then both teams dig in. A direct, curious conversation with the other lead, focused on the shared goal, usually fixes the problem faster and keeps the relationship intact.",
+      "try": [
+        "I feel we're getting in each other's way on [issue]. Can we find 20 minutes to fix it?",
+        "What would make this easier for your team? Here's what would help ours."
+      ],
+      "action": "If a cross-team issue has been simmering, message the other lead today to set up a short call.",
+      "tags": ["collaboration", "conflict", "communication"],
+      "since": "1.28.0"
+    },
+    {
+      "id": "ct-shared-credit",
+      "title": "Share credit across the team line",
+      "highlight": "credit",
+      "summary": "Joint wins are easier to keep going when everyone who helped gets recognized.",
+      "why": "Partner teams stop helping when their work disappears behind yours. Naming their contribution publicly, to your leaders and theirs, makes them want to collaborate again and signals that you lead through partnership.",
+      "try": [
+        "This result came from [team]'s work on [thing]. We couldn't have done it without them.",
+        "I've asked [name] to join the readout so they can share their part."
+      ],
+      "action": "After your next joint project, send a note naming the partner team's contribution to both leaders.",
+      "tags": ["collaboration", "recognition", "leadership"],
+      "since": "1.28.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ct-sc-missed-deadline",
+      "prompt": "Another team's delay is now blocking your launch. Their lead hasn't responded for two days.",
+      "options": [
+        {
+          "text": "Escalate to both your leaders immediately.",
+          "correct": false,
+          "feedback": "Escalating before talking directly tends to harden positions and damage trust for future work."
+        },
+        {
+          "text": "Message their lead to ask what's getting in the way and what would help, and agree on a time to talk today.",
+          "correct": true,
+          "feedback": "A direct, specific, curious message is the fastest route to a fix, and it keeps the relationship intact."
+        },
+        {
+          "text": "Work around them and build the piece yourself.",
+          "correct": false,
+          "feedback": "Working around a team creates duplication and resentment, and it leaves the root problem unsolved."
+        }
+      ]
+    }
+  ]
+}
