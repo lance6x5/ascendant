@@ -1,9 +1,10 @@
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, withPlaceholders } from './html.js?v=1.8.0';
-import { renderMarkdown } from './markdown.js?v=1.8.0';
-import { compareVersions } from './semver.js?v=1.8.0';
-import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.8.0';
-import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES, themeNames } from './illustrations.js?v=1.8.0';
+import { html, raw, render, withPlaceholders } from './html.js?v=1.9.0';
+import { renderMarkdown } from './markdown.js?v=1.9.0';
+import { compareVersions } from './semver.js?v=1.9.0';
+import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.9.0';
+import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES, themeNames } from './illustrations.js?v=1.9.0';
+import { enhance, transition, confetti, initGlobalMotion, motionOK } from './motion.js?v=1.9.0';
 
 const STORAGE_KEY = 'ascendant';
 const main = document.getElementById('main');
@@ -89,7 +90,7 @@ function progressBar(done, total) {
   const pct = total ? Math.round((done / total) * 100) : 0;
   return html`
     <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="Lessons practiced">
-      <span style="width:${pct}%"></span>
+      <span style="width:0" data-width="${pct}%"></span>
     </div>
     <div class="progress-label">${done} of ${total} lessons practiced</div>`;
 }
@@ -193,21 +194,23 @@ function viewHome() {
             <a class="btn btn-ghost btn-lg" href="#/infographics">🖼️ Browse infographics</a>
           </div>
           <ul class="stats" aria-label="What's inside">
-            <li><strong>${state.modules.length}</strong> modules</li>
-            <li><strong>${state.lessons.length}</strong> lessons</li>
-            <li><strong>${scenarioCount}</strong> practice scenarios</li>
+            <li><strong data-count="${state.modules.length}">${state.modules.length}</strong> modules</li>
+            <li><strong data-count="${state.lessons.length}">${state.lessons.length}</strong> lessons</li>
+            <li><strong data-count="${scenarioCount}">${scenarioCount}</strong> practice scenarios</li>
           </ul>
         </div>
         <div class="hero-art" aria-hidden="true">
           <span class="hero-ring"></span>
+          ${artCanvas(`module:${heroModule.id}`, 300, 'hero-medallion show')}
           ${artCanvas(`module:${heroModule.id}`, 300, 'hero-medallion')}
+          <a class="hero-caption" href="#/module/${heroModule.id}">${heroModule.icon} ${heroModule.title}</a>
           <span class="float-chip c1">💬 Try saying…</span>
           <span class="float-chip c2">✅ Do this week</span>
           <span class="float-chip c3">⭐ Get noticed</span>
         </div>
       </section>
 
-      <section class="card progress-card rise" style="--d:1" aria-label="Your progress">
+      <section class="card progress-card"  aria-label="Your progress">
         <div>
           <p class="eyebrow">Your progress</p>
           ${progressBar(practicedCount, state.lessons.length)}
@@ -215,7 +218,7 @@ function viewHome() {
         <a class="btn" href="#/saved">My lessons →</a>
       </section>
 
-      <section class="card tip rise" style="--d:2;--accent-local:${lessonAccent(tip)}" aria-labelledby="tip-title">
+      <section class="card tip" style="--accent-local:${lessonAccent(tip)}" aria-labelledby="tip-title">
         <a class="tip-art" href="#/lesson/${tip.id}" tabindex="-1">${artCanvas(`lesson:${tip.id}`, 150)}</a>
         <div>
           <p class="eyebrow">☀️ Tip of the day · ${tipModule.icon} ${tipModule.title}</p>
@@ -226,7 +229,7 @@ function viewHome() {
         </div>
       </section>
 
-      <section class="search rise" style="--d:3" aria-label="Search lessons">
+      <section class="search"  aria-label="Search lessons">
         <input type="search" id="search" placeholder="🔍  Search lessons, e.g. feedback, presenting, bad news…" autocomplete="off">
         <ul class="lesson-list" id="search-results" style="margin-top:12px"></ul>
       </section>
@@ -239,12 +242,12 @@ function viewHome() {
             const pct = Math.round((done / mod.lessons.length) * 100);
             const hasNew = mod.lessons.some(isNew);
             return html`
-              <a class="card module-card rise" style="--d:${4 + i};--accent-local:${moduleAccent(mod)}" href="#/module/${mod.id}">
+              <a class="card module-card" style="--accent-local:${moduleAccent(mod)}" href="#/module/${mod.id}">
                 <span class="module-card-art">${artCanvas(`module:${mod.id}`, 116)}</span>
                 <span class="module-kicker">Module ${i + 1} · ${mod.icon}</span>
                 <h3>${mod.title} ${hasNew ? html`<span class="badge badge-new">New</span>` : ''}</h3>
                 <p>${mod.description}</p>
-                <span class="mini-progress" aria-hidden="true"><span style="width:${pct}%"></span></span>
+                <span class="mini-progress" aria-hidden="true"><span style="width:0" data-width="${pct}%"></span></span>
                 <span class="meta">${mod.lessons.length} lessons · ${mod.scenarios?.length || 0} scenarios · ${done} practiced</span>
               </a>`;
           })}
@@ -275,6 +278,7 @@ function bindSearch() {
       ? html`${found.map(l => lessonRow(l, { showModule: true }))}`
       : html`<li class="muted">No lessons match “${q}”.</li>`);
     results.querySelectorAll('canvas[data-art]').forEach(renderArt);
+    enhance(results);
   });
 }
 
@@ -569,6 +573,36 @@ function viewNotFound() {
   return html`<div class="card empty"><h1>Not found</h1><p>That page doesn't exist.</p><a class="btn btn-primary" href="#/">Go home</a></div>`;
 }
 
+// ---------- Hero illustration carousel ----------
+
+let heroTimer = null;
+
+function startHeroCycle() {
+  clearInterval(heroTimer);
+  const art = main.querySelector('.hero-art');
+  if (!art || !motionOK()) return;
+  const [a, b] = art.querySelectorAll('canvas.hero-medallion');
+  const caption = art.querySelector('.hero-caption');
+  let i = state.modules.findIndex(m => a.dataset.art === `module:${m.id}`);
+  let front = a;
+  heroTimer = setInterval(() => {
+    if (!document.body.contains(art)) return clearInterval(heroTimer);
+    i = (i + 1) % state.modules.length;
+    const mod = state.modules[i];
+    const back = front === a ? b : a;
+    back.dataset.art = `module:${mod.id}`;
+    renderArt(back);
+    back.classList.add('show');
+    front.classList.remove('show');
+    front = back;
+    caption.classList.remove('swap');
+    void caption.offsetWidth;            // restart the caption animation
+    caption.classList.add('swap');
+    caption.href = `#/module/${mod.id}`;
+    caption.textContent = `${mod.icon} ${mod.title}`;
+  }, 3800);
+}
+
 // ---------- Router ----------
 
 const routes = [
@@ -591,6 +625,8 @@ async function route({ keepScroll = false } = {}) {
   main.classList.toggle('no-anim', keepScroll);
   main.querySelectorAll('canvas[data-poster]').forEach(renderPoster);
   main.querySelectorAll('canvas[data-art]').forEach(renderArt);
+  enhance(main, { instant: keepScroll });
+  startHeroCycle();
 
   document.querySelectorAll('[data-nav]').forEach(a => {
     if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page');
@@ -620,7 +656,10 @@ main.addEventListener('click', event => {
 
   if (action === 'toggle-practiced') {
     if (isPracticed(id)) delete state.store.practiced[id];
-    else state.store.practiced[id] = new Date().toISOString();
+    else {
+      state.store.practiced[id] = new Date().toISOString();
+      confetti(el);
+    }
     saveStore();
     route({ keepScroll: true });
   } else if (action === 'toggle-saved') {
@@ -679,12 +718,13 @@ document.addEventListener('keydown', event => {
   if (link) location.hash = link.getAttribute('href');
 });
 
-window.addEventListener('hashchange', () => route());
+window.addEventListener('hashchange', () => transition(() => route()));
 
 // ---------- Boot ----------
 
 (async function boot() {
   try {
+    initGlobalMotion();
     await loadContent();
     document.getElementById('footer-version').textContent = `v${state.version}`;
     await route();

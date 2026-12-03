@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-02
+
+### Added
+- **Dynamic animations** (new `assets/js/motion.js`):
+  - Cards, sections, tabs and posters slide and fade in as you scroll to them, staggered.
+  - **Animated page transitions**: pages cross-fade and slide as you navigate (View Transitions API, in supporting browsers).
+  - **3D tilt cards** with a light sheen that follows your cursor, on module cards, the tip of the day, infographic cards and module navigation.
+  - **Living hero**: the home illustration cross-fades through every module's scene, with a caption linking to that module, and the illustration and floating chips move in parallax with your mouse.
+  - Stats count up, progress bars fill in, and the headline highlight draws itself in.
+  - **Confetti** when you mark a lesson as practiced. Practice answers pop for the best choice and shake for a miss.
+  - A reading-progress bar along the top of the page, a header shadow that appears as you scroll, lesson thumbnails that spin on hover, and gently breathing illustrations in page headers.
+- All motion is turned off when your system asks for reduced motion, and content never stays hidden in background tabs.
+
+### Changed
+- Home page sections below the hero now reveal on scroll instead of animating all at once on load.
+
 ## [1.8.0] - 2026-12-02
 
 ### Added

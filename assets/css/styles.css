@@ -365,6 +365,86 @@ canvas.infographic.full { box-shadow: var(--shadow-lg); border-radius: 22px; }
   .progress-card { flex-direction: column; align-items: stretch; }
 }
 
+/* ==========================================================================
+   Dynamic motion (driven by assets/js/motion.js)
+   ========================================================================== */
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(26px) scale(.985); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--stagger, 0) * 60ms); }
+.reveal.in { opacity: 1; transform: none; }
+.no-anim .reveal { transition: none; }
+canvas.infographic.full.reveal { transform: translateY(40px) scale(.96); }
+canvas.infographic.full.reveal.in { transform: none; }
+
+/* Progress bars fill smoothly */
+.progress > span, .mini-progress > span { transition: width 1.3s cubic-bezier(.2, .8, .2, 1) .15s; }
+
+/* 3D tilt + cursor shine */
+.tilt { transform-style: preserve-3d; transition: transform .25s ease-out, box-shadow .25s, border-color .25s, opacity .7s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
+.tilt .shine {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .45), transparent 45%);
+  mix-blend-mode: soft-light; z-index: 3;
+}
+.tilt:hover .shine { opacity: 1; }
+.tip.tilt, .infographic-card.tilt, .module-nav-card.tilt { position: relative; overflow: hidden; }
+
+/* Hero: cross-fading illustration carousel, caption, parallax depth layers */
+.hero-medallion { opacity: 0; transform: scale(.92) rotate(-4deg); transition: opacity 1s ease, transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.hero-medallion.show { opacity: 1; transform: none; }
+.hero-band { --px: 0; --py: 0; }
+.hero-band .hero-medallion { translate: calc(var(--px) * -18px) calc(var(--py) * -18px); }
+.hero-band .float-chip { translate: calc(var(--px) * 30px) calc(var(--py) * 30px); transition: translate .2s ease-out; }
+.hero-band .hero-ring { translate: calc(var(--px) * 8px) calc(var(--py) * 8px); }
+.hero-caption {
+  position: absolute; z-index: 3; bottom: -6px; left: 50%; translate: -50% 0;
+  background: var(--ink); color: var(--surface); text-decoration: none; font-weight: 600; font-size: .85rem;
+  padding: 6px 14px; border-radius: 999px; box-shadow: var(--shadow-lg); white-space: nowrap;
+}
+.hero-caption.swap { animation: caption-in .6s cubic-bezier(.2, .7, .2, 1); }
+@keyframes caption-in { from { opacity: 0; transform: translateY(8px) scale(.95); } to { opacity: 1; transform: none; } }
+
+/* Headline: the highlight swash draws itself in */
+.swash::after { transform-origin: left center; animation: swash-in .9s cubic-bezier(.2, .8, .2, 1) .35s both; }
+@keyframes swash-in { from { transform: rotate(-1.5deg) scaleX(0); } to { transform: rotate(-1.5deg) scaleX(1); } }
+
+/* Header gains depth on scroll; reading progress bar */
+.site-header { transition: box-shadow .3s, background .3s; }
+.site-header.scrolled { box-shadow: 0 8px 30px -12px rgba(29, 42, 68, .25); }
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 20; transform-origin: left; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent), #dca543, #2f6f73);
+}
+
+/* Lesson thumbnails spin a little on hover */
+.lesson-art canvas { transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.lesson-row:hover .lesson-art canvas { transform: rotate(-8deg) scale(1.08); }
+
+/* Practice answers: pop for the best answer, shake for a miss */
+.option.correct { animation: pop .45s cubic-bezier(.2, .9, .3, 1.4); }
+.option.wrong { animation: shake .45s ease; }
+@keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+@keyframes shake { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+/* Practiced button celebrates */
+.btn-practice[aria-pressed="true"] { animation: pop .5s cubic-bezier(.2, .9, .3, 1.4); }
+.no-anim .btn-practice[aria-pressed="true"] { animation: pop .5s cubic-bezier(.2, .9, .3, 1.4); }
+
+/* Confetti overlay */
+.confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50; }
+
+/* Page transitions (View Transitions API) */
+::view-transition-old(root) { animation: vt-out .28s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in .42s cubic-bezier(0, 0, .2, 1) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-10px) scale(.99); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(16px) scale(.99); } }
+
+/* Gently breathing illustrations in page headers */
+.page-hero-art { animation: breathe 6s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035) rotate(1deg); } }
+
 @media (prefers-reduced-motion: reduce) {
-  .rise, .float-chip, .hero-ring { animation: none !important; }
+  .rise, .float-chip, .hero-ring, .page-hero-art, .swash::after, .option.correct, .option.wrong, .btn-practice { animation: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .hero-medallion { transition: none; }
 }
