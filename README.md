@@ -120,6 +120,20 @@ Ascendant uses **[Semantic Versioning](https://semver.org/)**: `MAJOR.MINOR.PATC
 - Without this block, the poster uses the module title.
 - Check the result on the **Infographics** page.
 
+**Give a lesson its own look (optional):** every lesson poster gets a unique illustration, color theme and layout. To choose them yourself, add these fields to the lesson:
+
+```json
+"highlight": "next level",
+"art": { "scene": "stairs", "icon": "up", "icon2": "dots", "theme": "teal", "layout": "hero" }
+```
+
+- `highlight`: word(s) from the title to draw in color.
+- `scene`: `desk`, `presenting`, `one-on-one`, `meeting`, `hallway`, `stairs`, `manager-desk`, `thinking`, `calendar`, `phone`, `stop`, `spotlight` or `notebook`.
+- `icon` / `icon2`: what appears in the speech bubbles or on the board. One of `dots`, `check`, `lines`, `star`, `heart`, `bulb`, `mail`, `question`, `exclaim`, `target`, `chart`, `clock`, `list`, `up`, `stop`, `people`, `calendar` or `flag`.
+- `theme`: `red`, `teal`, `plum`, `gold` or `blue`.
+- `layout`: `split` (illustration on the right), `mirror` (on the left) or `hero` (large, on top).
+- Leave out `theme` and `layout` to let them rotate automatically, so neighboring lessons differ. Without `art`, a scene is picked from the lesson title. `npm run validate` catches typos.
+
 **Add a scenario:** append to `scenarios` in a module. Exactly one option must have `"correct": true`.
 
 ### 2. Log it in the changelog
