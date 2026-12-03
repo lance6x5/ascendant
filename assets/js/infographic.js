@@ -3,7 +3,7 @@
 // paper texture and a follow footer. Always uses the light palette so the PNG looks the same
 // in any theme. Records each tip's position so clicks can open the matching lesson.
 
-import { drawScene, sceneNames } from './illustrations.js?v=1.3.0';
+import { drawScene, sceneNames } from './illustrations.js?v=1.4.0';
 
 const W = 1080;            // logical width (px); height grows with content
 const SCALE = 2;           // render at 2x so downloads stay crisp
@@ -18,6 +18,7 @@ const ROW_PAD = 34;
 const C = {
   bg: '#f6eee1',
   bgLight: '#fcf7ee',
+  fleckDark: '#ebe0cd',
   ink: '#1d2a44',
   soft: '#45506a',
   muted: '#7a8196',
@@ -40,8 +41,15 @@ const F = {
   follow: `700 23px ${SANS}`,
   url: `600 20px ${SANS}`,
   small: `16px ${SANS}`,
+  label: `700 18px ${SANS}`,
+  lessonTitle: `700 68px ${SERIF}`,
+  lessonSummary: `italic 28px ${SERIF}`,
+  why: `23px ${SANS}`,
+  quote: `italic 27px ${SERIF}`,
+  quoteMark: `700 64px ${SERIF}`,
+  action: `500 25px ${SANS}`,
 };
-const LH = { title: 82, subtitle: 42, tipTitle: 37, body: 31, script: 30 };
+const LH = { title: 82, subtitle: 42, tipTitle: 37, body: 31, script: 30, lessonTitle: 76, lessonSummary: 40, why: 36, quote: 38, action: 36 };
 
 // ---------- Rich text: words made of segments, so [placeholders] can be highlighted ----------
 
@@ -173,16 +181,13 @@ function prng(seed) {
 function paper(ctx, h) {
   ctx.fillStyle = C.bg;
   ctx.fillRect(0, 0, W, h);
-  const g = ctx.createRadialGradient(W / 2, h * 0.35, 80, W / 2, h * 0.4, Math.max(W, h) * 0.75);
-  g.addColorStop(0, C.bgLight);
-  g.addColorStop(1, 'rgba(246,238,225,0)');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, W, h);
+  // Sparse, opaque, pixel-aligned flecks give a paper feel that still compresses well.
+  // (Soft full-page gradients and translucent noise made each PNG 5MB+.)
   const rand = prng(7);
-  for (let i = 0; i < (W * h) / 140; i++) {
-    ctx.fillStyle = rand() > 0.5 ? 'rgba(120,90,50,.045)' : 'rgba(255,255,255,.12)';
-    const s = 0.6 + rand() * 1.4;
-    ctx.fillRect(rand() * W, rand() * h, s, s);
+  for (let i = 0; i < (W * h) / 700; i++) {
+    ctx.fillStyle = rand() > 0.5 ? C.fleckDark : C.bgLight;
+    const s = 1 + Math.round(rand());
+    ctx.fillRect(Math.round(rand() * W), Math.round(rand() * h), s, s);
   }
 }
 
@@ -238,67 +243,47 @@ function drawTip(ctx, tip, x, y, hits) {
   hits.push({ id: tip.id, x: x - 12, y: y - 12, w: tip.width + 24, h: tip.height + 24 });
 }
 
-// ---------- Public API ----------
+// ---------- Shared header / footer ----------
 
-/**
- * Renders `mod` onto `canvas` and stores clickable tip areas on `canvas.infographicHits`
- * (in logical 1080px-wide coordinates).
- */
-export function renderInfographic(canvas, { mod, version, siteUrl }) {
-  const ctx = canvas.getContext('2d');
-  const L = layout(ctx, mod);
-  const hits = [];
+function setSpacing(ctx, px) {
+  if ('letterSpacing' in ctx) ctx.letterSpacing = `${px}px`;
+}
 
-  canvas.width = W * SCALE;            // resizing resets the context state
-  canvas.height = L.height * SCALE;
-  ctx.scale(SCALE, SCALE);
-  paper(ctx, L.height);
-
-  // Header: brand, headline, subtitle, ornament
-  let y = 50;
+function drawBrand(ctx, y) {
   ctx.font = F.brand;
-  if ('letterSpacing' in ctx) ctx.letterSpacing = '5px';
+  setSpacing(ctx, 5);
   const brandW = ctx.measureText('ASCENDANT').width + 42;
   const bx = (W - brandW) / 2;
   drawLogo(ctx, bx, y - 6, 32);
   ctx.fillStyle = C.ink;
   ctx.textBaseline = 'top';
   ctx.fillText('ASCENDANT', bx + 42, y + 2);
-  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-  y += 56;
-  y += drawLines(ctx, L.title, PAD, y, LH.title, { color: C.ink, align: 'center', width: W - PAD * 2 }) + 14;
-  y += drawLines(ctx, L.subtitle, PAD + 40, y, LH.subtitle, { color: C.accent, align: 'center', width: W - PAD * 2 - 80 });
-  ornament(ctx, y + 30);
+  setSpacing(ctx, 0);
+}
 
-  // Body rows
-  y = L.headerH;
-  rule(ctx, PAD, y, W - PAD, y);
-  const scene = mod.infographic?.scene || (sceneNames.includes(mod.id) ? mod.id : 'desk');
-  for (const row of L.rows) {
-    const top = y + ROW_PAD;
-    if (row.type === 'pair') {
-      row.tips.forEach((tip, i) => drawTip(ctx, tip, PAD + i * (COL_W + COL_GAP), top, hits));
-      rule(ctx, W / 2, y + 18, W / 2, y + row.height + ROW_PAD * 2 - 18);
-    } else if (row.type === 'single') {
-      drawTip(ctx, row.tips[0], PAD, top, hits);
-    } else {
-      drawScene(ctx, scene, W / 2, top + row.height / 2, ART_D);
-      const [left, right] = row.tips;
-      if (left) drawTip(ctx, left, PAD, top + (row.height - left.height) / 2, hits);
-      if (right) drawTip(ctx, right, W - PAD - SIDE_W, top + (row.height - right.height) / 2, hits);
-    }
-    y += row.height + ROW_PAD * 2;
-    rule(ctx, PAD, y, W - PAD, y);
-  }
+function label(ctx, text, x, y, color = C.accent, align = 'left') {
+  ctx.font = F.label;
+  setSpacing(ctx, 3);
+  ctx.textBaseline = 'top';
+  ctx.textAlign = align;
+  ctx.fillStyle = color;
+  ctx.fillText(text.toUpperCase(), x, y);
+  ctx.textAlign = 'left';
+  setSpacing(ctx, 0);
+}
 
-  // Footer: avatar + follow line, like a creator's sign-off
-  y += 34;
-  const ax = W / 2;
+const FOOTER_H = 140;
+const CREDIT_H = 30;
+
+// Avatar + follow line, like a creator's sign-off.
+function drawFooter(ctx, y, { siteUrl, version, credit }) {
   const url = siteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
-  ctx.font = F.follow;
   const followText = 'Follow Ascendant for the unwritten rules at work';
-  const textW = Math.max(ctx.measureText(followText).width, (ctx.font = F.url, ctx.measureText(url).width));
-  const blockX = ax - (textW + 76) / 2;
+  ctx.font = F.follow;
+  const followW = ctx.measureText(followText).width;
+  ctx.font = F.url;
+  const textW = Math.max(followW, ctx.measureText(url).width);
+  const blockX = W / 2 - (textW + 76) / 2;
   ctx.beginPath();
   ctx.arc(blockX + 30, y + 30, 30, 0, Math.PI * 2);
   ctx.fillStyle = C.ink;
@@ -317,8 +302,64 @@ export function renderInfographic(canvas, { mod, version, siteUrl }) {
   ctx.fillStyle = C.muted;
   ctx.textAlign = 'center';
   ctx.fillText(`Free lessons, scripts and practice scenarios · v${version}`, W / 2, y);
-  if (mod.credit) ctx.fillText(mod.credit.text, W / 2, y + 26);
+  if (credit) ctx.fillText(credit.text, W / 2, y + 26);
   ctx.textAlign = 'left';
+}
+
+// Sizes the canvas (which resets its state) and paints the paper background.
+function begin(canvas, height, scale) {
+  const ctx = canvas.getContext('2d');
+  canvas.width = W * scale;
+  canvas.height = Math.ceil(height) * scale;
+  canvas.posterScale = scale;
+  ctx.scale(scale, scale);
+  paper(ctx, height);
+  return ctx;
+}
+
+const sceneFor = mod => mod.infographic?.scene || (sceneNames.includes(mod.id) ? mod.id : 'desk');
+
+// ---------- Module poster ----------
+
+/**
+ * Renders a module's poster onto `canvas` and stores clickable tip areas on
+ * `canvas.infographicHits` (in logical 1080px-wide coordinates).
+ * `scale` sets the pixel density: 2 for crisp downloads, lower for thumbnails.
+ */
+export function renderInfographic(canvas, { mod, version, siteUrl, scale = SCALE }) {
+  const L = layout(canvas.getContext('2d'), mod);
+  const ctx = begin(canvas, L.height, scale);
+  const hits = [];
+
+  // Header: brand, headline, subtitle, ornament
+  let y = 50;
+  drawBrand(ctx, y);
+  y += 56;
+  y += drawLines(ctx, L.title, PAD, y, LH.title, { color: C.ink, align: 'center', width: W - PAD * 2 }) + 14;
+  y += drawLines(ctx, L.subtitle, PAD + 40, y, LH.subtitle, { color: C.accent, align: 'center', width: W - PAD * 2 - 80 });
+  ornament(ctx, y + 30);
+
+  // Body rows
+  y = L.headerH;
+  rule(ctx, PAD, y, W - PAD, y);
+  for (const row of L.rows) {
+    const top = y + ROW_PAD;
+    if (row.type === 'pair') {
+      row.tips.forEach((tip, i) => drawTip(ctx, tip, PAD + i * (COL_W + COL_GAP), top, hits));
+      rule(ctx, W / 2, y + 18, W / 2, y + row.height + ROW_PAD * 2 - 18);
+    } else if (row.type === 'single') {
+      drawTip(ctx, row.tips[0], PAD, top, hits);
+    } else {
+      drawScene(ctx, sceneFor(mod), W / 2, top + row.height / 2, ART_D);
+      const [left, right] = row.tips;
+      if (left) drawTip(ctx, left, PAD, top + (row.height - left.height) / 2, hits);
+      if (right) drawTip(ctx, right, W - PAD - SIDE_W, top + (row.height - right.height) / 2, hits);
+    }
+    y += row.height + ROW_PAD * 2;
+    rule(ctx, PAD, y, W - PAD, y);
+  }
+
+  drawFooter(ctx, y + 34, { siteUrl, version, credit: mod.credit });
 
   canvas.infographicHits = hits;
   canvas.setAttribute('role', 'img');
@@ -332,11 +373,123 @@ const ig = mod => ({
   subtitle: mod.infographic?.subtitle || `${mod.lessons.length} habits to practice this week`,
 });
 
+// ---------- Lesson poster ----------
+
+const LESSON_ART_D = 290;
+const WHY_W = W - PAD * 2 - LESSON_ART_D - 48;
+const CARD_PAD = 22;
+const QUOTE_INDENT = 46;
+
+function layoutLesson(ctx, mod, lesson) {
+  const accentWords = new Set((lesson.highlight || '').toLowerCase().split(/\s+/).filter(Boolean));
+  const title = wrap(ctx, lesson.title, F.lessonTitle, W - PAD * 2, { accentWords });
+  const summary = wrap(ctx, lesson.summary, F.lessonSummary, W - PAD * 2 - 80);
+  const why = wrap(ctx, lesson.why, F.why, WHY_W);
+  const scripts = lesson.try.map(t => wrap(ctx, t, F.quote, W - PAD * 2 - CARD_PAD * 2 - QUOTE_INDENT));
+  const action = wrap(ctx, lesson.action, F.action, W - PAD * 2 - 64);
+
+  const headerH = 50 + 52 + 40 + blockHeight(title, LH.lessonTitle) + 16 + blockHeight(summary, LH.lessonSummary) + 62;
+  const whyH = Math.max(34 + blockHeight(why, LH.why), LESSON_ART_D + 10);
+  const scriptsH = 34 + scripts.reduce((sum, b) => sum + blockHeight(b, LH.quote) + CARD_PAD * 2 + 14, 0);
+  const actionH = 88 + blockHeight(action, LH.action) + 30;
+  const height = headerH + 36 + whyH + 40 + scriptsH + 26 + actionH + 40 + 34 + FOOTER_H + (mod.credit ? CREDIT_H : 0);
+  return { title, summary, why, scripts, action, headerH, whyH, actionH, height };
+}
+
+/** Renders a single lesson as a poster: why it matters, scripts to try, and this week's action. */
+export function renderLessonInfographic(canvas, { mod, lesson, version, siteUrl, scale = SCALE }) {
+  const L = layoutLesson(canvas.getContext('2d'), mod, lesson);
+  const ctx = begin(canvas, L.height, scale);
+  const n = mod.lessons.indexOf(lesson) + 1;
+
+  // Header
+  let y = 50;
+  drawBrand(ctx, y);
+  y += 52;
+  label(ctx, `Lesson ${n} of ${mod.lessons.length} · ${mod.title}`, W / 2, y, C.accent, 'center');
+  y += 40;
+  y += drawLines(ctx, L.title, PAD, y, LH.lessonTitle, { color: C.ink, align: 'center', width: W - PAD * 2 }) + 16;
+  y += drawLines(ctx, L.summary, PAD + 40, y, LH.lessonSummary, { color: C.soft, align: 'center', width: W - PAD * 2 - 80 });
+  ornament(ctx, y + 30);
+
+  // Why it matters + illustration
+  y = L.headerH;
+  rule(ctx, PAD, y, W - PAD, y);
+  y += 36;
+  const whyTextH = 34 + blockHeight(L.why, LH.why);
+  const whyTop = y + (L.whyH - whyTextH) / 2;
+  label(ctx, 'Why it matters', PAD, whyTop);
+  drawLines(ctx, L.why, PAD, whyTop + 34, LH.why, { color: C.soft });
+  drawScene(ctx, sceneFor(mod), W - PAD - LESSON_ART_D / 2, y + L.whyH / 2, LESSON_ART_D);
+  y += L.whyH + 40;
+  rule(ctx, PAD, y - 20, W - PAD, y - 20);
+
+  // Try saying: one quote card per script
+  label(ctx, 'Try saying', PAD, y + 6);
+  y += 34;
+  for (const block of L.scripts) {
+    const h = blockHeight(block, LH.quote) + CARD_PAD * 2;
+    ctx.save();
+    ctx.shadowColor = 'rgba(29,42,68,.08)';
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 3;
+    ctx.beginPath();
+    ctx.roundRect(PAD, y, W - PAD * 2, h, 14);
+    ctx.fillStyle = 'rgba(255,253,248,.92)';
+    ctx.fill();
+    ctx.restore();
+    ctx.beginPath();
+    ctx.roundRect(PAD, y, 7, h, [14, 0, 0, 14]);
+    ctx.fillStyle = C.accent;
+    ctx.fill();
+    ctx.font = F.quoteMark;
+    ctx.fillStyle = C.accent;
+    ctx.textBaseline = 'top';
+    ctx.fillText('“', PAD + CARD_PAD + 2, y + CARD_PAD - 8);
+    drawLines(ctx, block, PAD + CARD_PAD + QUOTE_INDENT, y + CARD_PAD, LH.quote, { color: C.ink });
+    y += h + 14;
+  }
+  y += 26;
+
+  // Do this week: dark call-to-action box with a check badge
+  ctx.beginPath();
+  ctx.roundRect(PAD, y, W - PAD * 2, L.actionH, 20);
+  ctx.fillStyle = C.ink;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(PAD + 50, y + 50, 20, 0, Math.PI * 2);
+  ctx.fillStyle = C.accent;
+  ctx.fill();
+  ctx.strokeStyle = '#fffaf0';
+  ctx.lineWidth = 4;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(PAD + 41, y + 50);
+  ctx.lineTo(PAD + 48, y + 57);
+  ctx.lineTo(PAD + 60, y + 43);
+  ctx.stroke();
+  label(ctx, 'Do this week', PAD + 84, y + 41, '#ffd27a');
+  drawLines(ctx, L.action, PAD + 32, y + 88, LH.action, { color: '#fffaf0' });
+  y += L.actionH + 40;
+
+  rule(ctx, PAD, y, W - PAD, y);
+  drawFooter(ctx, y + 34, { siteUrl, version, credit: mod.credit });
+
+  canvas.infographicHits = [];
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label',
+    `Lesson infographic: ${lesson.title}. ${lesson.summary} Why it matters: ${lesson.why} ` +
+    `Try saying: ${lesson.try.join(' / ')}. Do this week: ${lesson.action}`);
+}
+
+// ---------- Utilities ----------
+
 /** Returns the lesson id under a click/pointer event, or null. */
 export function hitTest(canvas, event) {
   const rect = canvas.getBoundingClientRect();
   const x = ((event.clientX - rect.left) / rect.width) * W;
-  const y = ((event.clientY - rect.top) / rect.height) * (canvas.height / SCALE);
+  const y = ((event.clientY - rect.top) / rect.height) * (canvas.height / (canvas.posterScale || SCALE));
   const hit = (canvas.infographicHits || []).find(h => x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h);
   return hit ? hit.id : null;
 }

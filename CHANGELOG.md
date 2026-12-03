@@ -7,6 +7,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-02
+
+### Added
+- **Lesson infographics**: every lesson now has its own shareable poster, covering why it matters, the "Try saying" scripts in quote cards, a "Do this week" box, and the module illustration. Download as PNG or copy to the clipboard.
+- Optional `highlight` field on lessons to draw word(s) of the poster title in red.
+
+### Changed
+- Lesson pages open on the **infographic** by default, with a **Read** tab for the text version. Previous/next keeps your current tab.
+- Infographic thumbnails render at lower resolution, so the Infographics page loads faster and uses less memory.
+
+### Fixed
+- Downloaded infographics were about 5 MB each because of the soft background gradient. The paper texture is now drawn so PNGs come out around 1 MB.
+
 ## [1.3.0] - 2026-12-02
 
 ### Added

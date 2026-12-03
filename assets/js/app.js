@@ -1,8 +1,8 @@
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, withPlaceholders } from './html.js?v=1.3.0';
-import { renderMarkdown } from './markdown.js?v=1.3.0';
-import { compareVersions } from './semver.js?v=1.3.0';
-import { renderInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.3.0';
+import { html, raw, render, withPlaceholders } from './html.js?v=1.4.0';
+import { renderMarkdown } from './markdown.js?v=1.4.0';
+import { compareVersions } from './semver.js?v=1.4.0';
+import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.4.0';
 
 const STORAGE_KEY = 'ascendant';
 const main = document.getElementById('main');
@@ -251,16 +251,21 @@ function viewModule(id, tab = 'infographic') {
     </div>`;
 }
 
-function infographicPanel(mod) {
+function posterToolbar(key, hint) {
   const canCopy = Boolean(window.ClipboardItem && navigator.clipboard?.write);
   return html`
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" data-action="download-infographic" data-id="${key}">⬇ Download PNG</button>
+      ${canCopy ? html`<button type="button" class="btn" data-action="copy-infographic" data-id="${key}">📋 Copy image</button>` : ''}
+      ${hint ? html`<span class="muted hint">${hint}</span>` : ''}
+    </div>`;
+}
+
+function infographicPanel(mod) {
+  return html`
     <section class="stack" aria-label="Infographic">
-      <div class="btn-row">
-        <button type="button" class="btn btn-primary" data-action="download-infographic" data-id="${mod.id}">⬇ Download PNG</button>
-        ${canCopy ? html`<button type="button" class="btn" data-action="copy-infographic" data-id="${mod.id}">📋 Copy image</button>` : ''}
-        <span class="muted hint">Tip: click any tip on the poster to open that lesson.</span>
-      </div>
-      ${infographicCanvas(mod, 'full card')}
+      ${posterToolbar(`module:${mod.id}`, 'Tip: click any tip on the poster to open that lesson.')}
+      ${posterCanvas(`module:${mod.id}`, 'full card')}
       <nav class="chips" aria-label="Lessons in this infographic">
         ${mod.lessons.map((l, i) => html`
           <a href="#/lesson/${l.id}" class="${isPracticed(l.id) ? 'done' : ''}" title="${l.title}">${i + 1}. ${l.title}</a>`)}
@@ -300,7 +305,7 @@ function answerScenario(scenarioId, optionIndex) {
   });
 }
 
-function viewLesson(id) {
+function viewLesson(id, tab = 'infographic') {
   const lesson = state.lessonById.get(id);
   if (!lesson) return viewNotFound();
   const mod = state.moduleById.get(lesson.moduleId);
@@ -308,7 +313,9 @@ function viewLesson(id) {
   const next = mod.lessons[lesson.index + 1];
   const practiced = isPracticed(id);
   const saved = isSaved(id);
+  const suffix = tab === 'read' ? '/read' : '';
 
+  const base = `#/lesson/${id}`;
   return html`
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="#/">Learn</a> / <a href="#/module/${mod.id}/lessons">${mod.title}</a>
@@ -322,20 +329,30 @@ function viewLesson(id) {
         <p class="lead">${lesson.summary}</p>
       </header>
 
-      <section class="lesson-section">
-        <h2>Why it matters</h2>
-        <p>${lesson.why}</p>
-      </section>
+      <nav class="tabs" aria-label="Lesson views">
+        <a href="${base}" ${raw(tab === 'infographic' ? 'aria-current="page"' : '')}>🖼️ Infographic</a>
+        <a href="${base}/read" ${raw(tab === 'read' ? 'aria-current="page"' : '')}>📖 Read</a>
+      </nav>
 
-      <section class="lesson-section">
-        <h2>Try saying</h2>
-        ${scripts(lesson.try)}
-      </section>
+      ${tab === 'infographic' ? html`
+        <section class="stack" aria-label="Lesson infographic">
+          ${posterToolbar(`lesson:${id}`, 'Share it with your team or save it for later.')}
+          ${posterCanvas(`lesson:${id}`, 'full card')}
+        </section>` : html`
+        <section class="lesson-section">
+          <h2>Why it matters</h2>
+          <p>${lesson.why}</p>
+        </section>
 
-      <section class="action-box lesson-section">
-        <h2>Do this week</h2>
-        <p>${lesson.action}</p>
-      </section>
+        <section class="lesson-section">
+          <h2>Try saying</h2>
+          ${scripts(lesson.try)}
+        </section>
+
+        <section class="action-box lesson-section">
+          <h2>Do this week</h2>
+          <p>${lesson.action}</p>
+        </section>`}
 
       ${lesson.tags?.length ? html`<ul class="tags" aria-label="Tags">${lesson.tags.map(t => html`<li>#${t}</li>`)}</ul>` : ''}
 
@@ -349,9 +366,9 @@ function viewLesson(id) {
       </div>
 
       <nav class="pager" aria-label="Lesson navigation">
-        ${prev ? html`<a class="btn" href="#/lesson/${prev.id}" data-pager="prev">← ${prev.title}</a>` : html`<span></span>`}
+        ${prev ? html`<a class="btn" href="#/lesson/${prev.id}${suffix}" data-pager="prev">← ${prev.title}</a>` : html`<span></span>`}
         ${next
-          ? html`<a class="btn btn-primary" href="#/lesson/${next.id}" data-pager="next">${next.title} →</a>`
+          ? html`<a class="btn btn-primary" href="#/lesson/${next.id}${suffix}" data-pager="next">${next.title} →</a>`
           : html`<a class="btn btn-primary" href="#/module/${mod.id}/practice" data-pager="next">Practice what you learned →</a>`}
       </nav>
       <p class="kbd-hint">Tip: use ← and → keys to move between lessons.</p>
@@ -399,8 +416,8 @@ function siteUrl() {
   return location.origin + location.pathname.replace(/index\.html$/, '');
 }
 
-function infographicCanvas(mod, className = '') {
-  return html`<canvas class="infographic ${className}" data-infographic="${mod.id}"></canvas>`;
+function posterCanvas(key, className = '') {
+  return html`<canvas class="infographic ${className}" data-poster="${key}"></canvas>`;
 }
 
 function viewInfographics() {
@@ -414,12 +431,24 @@ function viewInfographics() {
       <div class="grid infographic-grid">
         ${state.modules.map(mod => html`
           <a class="card module-card infographic-card" href="#/module/${mod.id}">
-            ${infographicCanvas(mod, 'thumb')}
+            ${posterCanvas(`module:${mod.id}`, 'thumb')}
             <h3>${mod.infographic?.title || mod.title} ${mod.lessons.some(isNew) ? html`<span class="badge badge-new">New</span>` : ''}</h3>
             <span class="meta">${mod.icon} ${mod.title}</span>
           </a>`)}
       </div>
     </div>`;
+}
+
+function renderPoster(canvas) {
+  const [kind, id] = canvas.dataset.poster.split(':');
+  // Thumbnails only need a fraction of the pixels of a full-size download.
+  const opts = { version: state.version, siteUrl: siteUrl(), scale: canvas.classList.contains('thumb') ? 0.5 : 2 };
+  if (kind === 'lesson') {
+    const lesson = state.lessonById.get(id);
+    renderLessonInfographic(canvas, { ...opts, lesson, mod: state.moduleById.get(lesson.moduleId) });
+  } else {
+    renderInfographic(canvas, { ...opts, mod: state.moduleById.get(id) });
+  }
 }
 
 function viewNotFound() {
@@ -431,7 +460,7 @@ function viewNotFound() {
 const routes = [
   [/^\/?$/, viewHome, 'home'],
   [/^\/module\/([\w-]+)(?:\/(lessons|practice))?$/, viewModule, 'home'],
-  [/^\/lesson\/([\w-]+)$/, viewLesson, 'home'],
+  [/^\/lesson\/([\w-]+)(?:\/(read))?$/, (id, tab) => viewLesson(id, tab || 'infographic'), 'home'],
   [/^\/saved$/, viewSaved, 'saved'],
   [/^\/changelog$/, viewChangelog, 'changelog'],
   [/^\/infographics$/, viewInfographics, 'infographics'],
@@ -445,8 +474,7 @@ async function route({ keepScroll = false } = {}) {
   const params = re ? path.match(re).slice(1) : [];
 
   render(main, await view(...params));
-  main.querySelectorAll('canvas[data-infographic]').forEach(canvas =>
-    renderInfographic(canvas, { mod: state.moduleById.get(canvas.dataset.infographic), version: state.version, siteUrl: siteUrl() }));
+  main.querySelectorAll('canvas[data-poster]').forEach(renderPoster);
 
   document.querySelectorAll('[data-nav]').forEach(a => {
     if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page');
@@ -502,7 +530,7 @@ main.addEventListener('click', event => {
 });
 
 async function shareInfographic(action, id, button) {
-  const canvas = main.querySelector(`canvas[data-infographic="${CSS.escape(id)}"]`);
+  const canvas = main.querySelector(`canvas[data-poster="${CSS.escape(id)}"]`);
   const label = button.textContent;
   try {
     if (action === 'copy-infographic') {
@@ -510,7 +538,7 @@ async function shareInfographic(action, id, button) {
       button.textContent = '✓ Copied';
     } else {
       const url = URL.createObjectURL(await canvasToBlob(canvas));
-      const a = Object.assign(document.createElement('a'), { href: url, download: `ascendant-${id}-v${state.version}.png` });
+      const a = Object.assign(document.createElement('a'), { href: url, download: `ascendant-${id.split(':')[1]}-v${state.version}.png` });
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       button.textContent = '✓ Downloaded';
