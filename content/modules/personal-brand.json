@@ -1,0 +1,149 @@
+{
+  "id": "personal-brand",
+  "title": "Build Your Personal Brand",
+  "icon": "🏷️",
+  "description": "Decide what you want to be known for, say it clearly, show it consistently, and check that people see what you intend.",
+  "infographic": {
+    "title": "How to Build a Personal Brand That Opens Doors",
+    "highlight": "Brand",
+    "subtitle": "6 habits for being known for the right things",
+    "scene": "personal-brand"
+  },
+  "since": "1.15.0",
+  "lessons": [
+    {
+      "id": "pb-known-for",
+      "title": "Define what you want to be known for",
+      "highlight": "known for",
+      "summary": "You already have a reputation. The only choice is whether you shape it or leave it to chance.",
+      "why": "People talk about you in rooms you're not in, and they use short labels: \"the data person\", \"the one who gets things done\". If you haven't chosen yours, others will pick one from whatever they happened to see. Choosing two or three qualities you want to be known for gives your work, your words and your choices a direction.",
+      "try": [
+        "I want to be known as the person who [quality], especially around [topic].",
+        "If someone described me in one line, I'd like it to be: [line]."
+      ],
+      "action": "Write down the three words you want colleagues to use about you. Circle the one you're least known for today.",
+      "tags": ["brand", "career", "visibility"],
+      "art": { "scene": "thinking", "icon": "star" },
+      "since": "1.15.0"
+    },
+    {
+      "id": "pb-one-sentence-pitch",
+      "title": "Write your one-sentence pitch",
+      "highlight": "pitch",
+      "summary": "If you can't say what you do and why it matters in one breath, nobody can repeat it for you.",
+      "why": "A good pitch is short, specific and about the value you create, not your job title. It's what lets someone introduce you well, or remember you after a two-minute chat. Aim for who you help, how, and what changes because of it. Then say it out loud until it sounds like you.",
+      "try": [
+        "I help [who] to [outcome] by [how].",
+        "I'm the person on the team who [specific strength], so [result]."
+      ],
+      "action": "Draft your pitch in one sentence, say it to one colleague, and ask whether they could repeat it.",
+      "tags": ["brand", "communication", "networking"],
+      "art": { "scene": "one-on-one", "icon": "bulb", "icon2": "star" },
+      "since": "1.15.0"
+    },
+    {
+      "id": "pb-show-consistently",
+      "title": "Make your work visible, consistently",
+      "highlight": "consistently",
+      "summary": "One big announcement is forgotten. Small, regular signals build a reputation.",
+      "why": "Reputation is built by repetition. Sharing what you've learned, shipped or solved, in a short update, a demo or a post, a little at a time, keeps your name connected to your strengths. It isn't bragging when it helps others, so frame each share around what they can use.",
+      "try": [
+        "Quick share: here's what we learned from [project], in case it helps your team.",
+        "I put together a short guide on [topic]. Happy to walk anyone through it."
+      ],
+      "action": "Choose one small thing to share this week, and put a recurring reminder to share something every two weeks.",
+      "tags": ["brand", "visibility", "habits"],
+      "art": { "scene": "presenting", "icon": "chart" },
+      "since": "1.15.0"
+    },
+    {
+      "id": "pb-same-everywhere",
+      "title": "Be the same person online and in the room",
+      "highlight": "same",
+      "summary": "A brand is a promise. Mixed signals across meetings, chat and profiles break it.",
+      "why": "People test your brand every time you show up. If you're thoughtful in meetings, but curt in messages, or your profile says one thing and your work another, trust erodes. Keeping tone, quality and values aligned across places makes you predictable in the best way, and makes your reputation easy to believe.",
+      "try": [
+        "Here's the short version, and I'm happy to go deeper in person.",
+        "I want to make sure what I write matches how I show up: clear, kind and direct."
+      ],
+      "action": "Read your last five messages and your profile summary. Fix one thing that doesn't sound like the person you want to be known as.",
+      "tags": ["brand", "trust", "communication"],
+      "art": { "scene": "hallway", "icon": "people", "icon2": "check" },
+      "since": "1.15.0"
+    },
+    {
+      "id": "pb-network-not-list",
+      "title": "Build a network, not a contact list",
+      "highlight": "network",
+      "summary": "Relationships are built by being useful, not by collecting names.",
+      "why": "A brand travels through people. The strongest networks are made of small, genuine exchanges: an introduction, a useful article, a thank-you. Give before you ask, keep in touch with a few people regularly, and cross team and level boundaries. Those people become the ones who speak well of you.",
+      "try": [
+        "I saw this and thought of you: [link / idea]. No need to reply.",
+        "Would you be open to a 20-minute chat? I'd love to hear how you approach [topic]."
+      ],
+      "action": "Reach out to one person outside your team with something useful to them, and no ask attached.",
+      "tags": ["brand", "networking", "relationships"],
+      "art": { "scene": "meeting", "icon": "people" },
+      "since": "1.15.0"
+    },
+    {
+      "id": "pb-check-reputation",
+      "title": "Check your reputation against your intent",
+      "highlight": "reputation",
+      "summary": "Ask a few people what you're known for. The gap between that and your goal shows what to work on.",
+      "why": "You can't see your brand from the inside. Asking three or four trusted colleagues what you're known for, and what they'd come to you for, tells you whether your efforts are landing. Where the answers differ from your intent, you have your next focus. Do it once a year.",
+      "try": [
+        "What's the first thing you'd come to me for? And what do you think I'm known for here?",
+        "If you were describing my strengths to a new colleague, what would you say?"
+      ],
+      "action": "Ask three people the two questions above, and write down any word that came up more than once.",
+      "tags": ["brand", "feedback", "career"],
+      "art": { "scene": "one-on-one", "icon": "question", "icon2": "star" },
+      "since": "1.15.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pb-sc-introduce",
+      "prompt": "A senior leader you've never met asks in an elevator, \"So what do you do here?\"",
+      "options": [
+        {
+          "text": "\"I'm a senior analyst on the operations team.\"",
+          "correct": false,
+          "feedback": "True, but it's a title. Nothing in it makes you memorable or repeatable."
+        },
+        {
+          "text": "\"I help ops teams cut reporting time. Last quarter we saved about 200 hours.\"",
+          "correct": true,
+          "feedback": "Specific, about value, and short enough to repeat. That's a pitch people can pass on."
+        },
+        {
+          "text": "Give a detailed walk-through of everything on your plate.",
+          "correct": false,
+          "feedback": "Too long for an elevator, and the key point gets buried."
+        }
+      ]
+    },
+    {
+      "id": "pb-sc-quiet-wins",
+      "prompt": "You shipped a useful improvement last month, but almost nobody outside your team knows about it.",
+      "options": [
+        {
+          "text": "Wait. Good work speaks for itself.",
+          "correct": false,
+          "feedback": "It rarely does. People are busy and rely on being told."
+        },
+        {
+          "text": "Share a short note: what changed, the result, and how others can use it.",
+          "correct": true,
+          "feedback": "It's useful to them, links your name to a result, and takes five minutes."
+        },
+        {
+          "text": "Send a long all-company email celebrating it.",
+          "correct": false,
+          "feedback": "Too much, too loud. Targeted, helpful shares land better and feel more natural."
+        }
+      ]
+    }
+  ]
+}

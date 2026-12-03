@@ -7,6 +7,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-03
+
+### Added
+- Module **Build Your Personal Brand** (6 lessons, 2 practice scenarios): define what you want to be known for, write your one-sentence pitch, make your work visible consistently, be the same person online and in the room, build a network instead of a contact list, and check your reputation against your intent.
+- Module illustration of someone presenting their name board, with a heart bubble.
+- Each lesson in the module has its own illustration and highlighted headline word.
+
 ## [1.14.0] - 2026-12-03
 
 ### Added

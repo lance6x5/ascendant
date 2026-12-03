@@ -412,6 +412,17 @@ const SCENES = {
     plant(ctx, 352, 330, 0.8);
   },
 
+  'personal-brand'(ctx) {
+    wall(ctx);
+    floor(ctx, 336);
+    iconBoard(ctx, 226, 54, 130, 96, 'star', P.plum);
+    bubble(ctx, 40, 70, 90, 60, { tail: 'right', icon: 'heart' });
+    sparkle(ctx, 198, 62, 8, P.mustard);
+    sparkle(ctx, 372, 190, 7, P.red);
+    person(ctx, { x: 150, y: 170, s: 0.9, skin: 3, hair: 1, style: 'bun', shirt: P.plum, standing: true, arms: 'point' });
+    plant(ctx, 350, 330, 0.8);
+  },
+
   feedback(ctx) {
     wall(ctx);
     windowView(ctx, 140, 36, 120, 100);
