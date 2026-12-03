@@ -1,0 +1,97 @@
+{
+  "id": "communicating-up",
+  "title": "Communicate Up Clearly",
+  "icon": "📣",
+  "description": "Make every update, email, and escalation easy for busy leaders to read, trust, and act on.",
+  "since": "1.0.0",
+  "lessons": [
+    {
+      "id": "com-three-sentence-update",
+      "title": "Use the three-sentence update",
+      "summary": "What happened, why it matters, what's next. If it doesn't fit in three sentences, it isn't clear yet.",
+      "why": "Leaders read updates between meetings, often on a phone. A predictable shape — What / So what / Now what — lets them take in your status in seconds, and it forces you to decide what actually matters. Detail can go below the fold for anyone who wants it.",
+      "try": [
+        "What: [what happened]. So what: [why it matters]. Now what: [next step and date].",
+        "TL;DR: [one-line status]. Details below if useful."
+      ],
+      "action": "Rewrite your next weekly update so the first three sentences follow What / So what / Now what.",
+      "tags": ["communication", "managing-up", "writing"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "com-bad-news-early",
+      "title": "Bring bad news early, with a plan",
+      "summary": "Leaders forgive problems. They don't forgive surprises.",
+      "why": "Problems found late shrink your manager's options and make them look unprepared in front of their own boss. Raising a risk early, even before you're sure, gives everyone room to react. Pairing it with a proposed plan turns you from the bearer of bad news into the person handling it.",
+      "try": [
+        "Heads-up: [X] is at risk because [Y]. My plan is [Z]. What I need from you is [A].",
+        "Not a fire yet, but I want you to hear it from me first: [risk]."
+      ],
+      "action": "Think of one thing that's slipping quietly. Tell your manager this week using the heads-up / plan / need format.",
+      "tags": ["communication", "trust", "ownership"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "com-write-for-skimmers",
+      "title": "Write for the skimmer",
+      "summary": "Assume your reader will only see the subject line and the first two lines. Put the ask there.",
+      "why": "Senior inboxes are brutal. Messages that bury the ask in paragraph four get skimmed and forgotten. A subject line that states the action and deadline, plus a bolded ask up top, dramatically increases your response rate and makes you look organized.",
+      "try": [
+        "Subject: [Decision needed] [topic] by [date]",
+        "Ask: Can you approve [X] by [date]? Context is below."
+      ],
+      "action": "Before sending your next important email, check that the subject line and first sentence alone tell the reader what you need.",
+      "tags": ["communication", "writing"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "com-know-your-numbers",
+      "title": "Know your numbers",
+      "summary": "\"It went well\" is an opinion. \"Cycle time dropped 30%\" is a fact leaders can use.",
+      "why": "Leaders defend budgets and headcount with numbers. When you put your impact in measurable terms — time saved, cost avoided, revenue protected, errors reduced — you hand them something they can use in their own conversations. Even a rough estimate beats an adjective.",
+      "try": [
+        "This saves roughly [N] hours a week across [team], or about [$ / FTE] a year.",
+        "Since the change, [metric] moved from [before] to [after]."
+      ],
+      "action": "Pick your most recent accomplishment and attach one number to it. Use it in your next update.",
+      "tags": ["communication", "impact", "visibility"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "com-i-dont-know",
+      "title": "Say \"I don't know — I'll find out by…\"",
+      "summary": "Guessing in front of leaders costs trust. A confident follow-up builds it.",
+      "why": "Leaders quickly spot an improvised answer, and once they catch one, they discount everything else you say. Admitting what you don't know, along with a specific time you'll come back, shows integrity and reliability. The follow-up then becomes a second chance to be visible.",
+      "try": [
+        "I don't want to guess on that. I'll confirm and get back to you by [time].",
+        "Here's what I know for sure: [fact]. The part I need to check is [gap]. Answer by [time]."
+      ],
+      "action": "Next time you're unsure in a meeting, use the line above, then follow up before the deadline you gave.",
+      "tags": ["communication", "trust", "presence"],
+      "since": "1.0.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "com-sc-slip",
+      "prompt": "Your launch is likely to slip a week, but you might still recover. The steering meeting is in 10 days.",
+      "options": [
+        {
+          "text": "Wait. If you recover, nobody needs to know.",
+          "correct": false,
+          "feedback": "If you don't recover, your manager finds out late and loses options. That surprise costs far more trust than an early heads-up."
+        },
+        {
+          "text": "Tell your manager now: the risk, your recovery plan, and what you need from them.",
+          "correct": true,
+          "feedback": "Early plus a plan. You stay in control of the story and give your manager room to help."
+        },
+        {
+          "text": "Announce the delay to the whole steering group right away.",
+          "correct": false,
+          "feedback": "Being transparent is good, but don't let your manager hear it at the same time as everyone else. Tell them first."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "owning-growth",
+  "title": "Own Your Growth",
+  "icon": "🌱",
+  "description": "Take charge of your career: track your wins, ask for the right feedback, and make your ambitions clear.",
+  "since": "1.0.0",
+  "lessons": [
+    {
+      "id": "own-wins-log",
+      "title": "Keep a wins log",
+      "summary": "You will forget your best work by review time. Write it down weekly.",
+      "why": "When review or promotion season arrives, most people scramble to remember what they did, and they undersell themselves. A running log of wins, with their impact and any numbers, makes self-reviews easy, arms your manager to advocate for you, and helps you spot patterns in what you do best.",
+      "try": [
+        "Date · What I did · Impact (with a number) · Who noticed",
+        "Here's a short summary of my wins this quarter, in case it's useful for calibration."
+      ],
+      "action": "Create a wins log today. Add three entries from the last month and set a weekly 5-minute reminder.",
+      "tags": ["career", "visibility", "habits"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "own-specific-feedback",
+      "title": "Ask for feedback that's specific",
+      "summary": "\"Any feedback?\" gets \"You're doing great.\" Ask a sharper question to get a useful answer.",
+      "why": "Generic requests let people off the hook. They default to polite reassurance. A narrow, forward-looking question makes it safe and easy for someone to give you real input, and it shows you're serious about growing.",
+      "try": [
+        "What's one thing I could do differently to be ready for [next level]?",
+        "In that meeting, what's one thing I could have done to land my point better?"
+      ],
+      "action": "After your next presentation or big meeting, ask one person the second question above within 24 hours.",
+      "tags": ["career", "feedback", "growth"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "own-career-conversation",
+      "title": "Have the career conversation out loud",
+      "summary": "Your manager can't read your mind. Say where you want to go and ask what's in the way.",
+      "why": "Many people assume good work will automatically be noticed and rewarded. In practice, managers prioritize people who have stated clear goals, because they know how to help them. A direct conversation about your target and your gaps turns your manager into a partner on your plan.",
+      "try": [
+        "I want to be at [level/role] in [timeframe]. What gaps do you see between where I am and that?",
+        "What would you need to see from me over the next six months to make the case?"
+      ],
+      "action": "Put a dedicated career conversation on your next 1:1 agenda. Keep it separate from status updates.",
+      "tags": ["career", "managing-up", "growth"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "own-next-level",
+      "title": "Operate at the next level before the title",
+      "summary": "Promotions usually recognize work you're already doing. They rarely predict it.",
+      "why": "Most promotion committees ask, \"Is this person already performing at the next level?\" Study what the next role does differently: wider scope, longer time horizons, more ambiguity, developing others. Then deliberately take on a slice of it. That gives your manager concrete evidence to point to.",
+      "try": [
+        "I'd like to take on [next-level responsibility] for [project]. Can we try that this quarter?",
+        "What does someone at [next level] do here that I'm not doing yet?"
+      ],
+      "action": "Read the job description one level up. Pick one responsibility you can start practicing now.",
+      "tags": ["career", "growth", "ownership"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "own-strategic-no",
+      "title": "Say no strategically",
+      "summary": "Saying yes to everything spreads you thin and buries your highest-impact work.",
+      "why": "Being reliable doesn't mean taking on every request. When you protect your focus for the work that matters most, you deliver better results on the things leaders actually notice. Framing a \"no\" as a question about priorities keeps the relationship intact and puts the trade-off where it belongs.",
+      "try": [
+        "I can take that on if we pause [X]. Which is the higher priority?",
+        "I'm not the best person for this, but [name] has done something similar. Want me to connect you?"
+      ],
+      "action": "Review your commitments. Pick one low-impact item to hand off or renegotiate this week.",
+      "tags": ["career", "focus", "ownership"],
+      "since": "1.0.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "own-sc-review",
+      "prompt": "Promotion season is in two months. Your manager seems supportive but hasn't mentioned your promotion.",
+      "options": [
+        {
+          "text": "Keep working hard. Good managers notice.",
+          "correct": false,
+          "feedback": "Hope isn't a plan. Your manager may assume you're happy where you are."
+        },
+        {
+          "text": "Book a 1:1 to state your goal, ask about gaps, and share a short summary of your wins.",
+          "correct": true,
+          "feedback": "A clear goal plus evidence makes it easy for your manager to advocate for you, and to tell you what's missing."
+        },
+        {
+          "text": "Mention to a skip-level leader that you feel overlooked.",
+          "correct": false,
+          "feedback": "Going around your manager before talking to them usually backfires. Start with the direct conversation."
+        }
+      ]
+    }
+  ]
+}

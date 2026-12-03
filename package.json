@@ -1,0 +1,14 @@
+{
+  "name": "ascendant",
+  "private": true,
+  "description": "Practical career-growth lessons, served as a static site on GitHub Pages. The app version lives in version.json.",
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "validate": "node scripts/validate.mjs",
+    "release": "node scripts/validate.mjs && node scripts/release.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

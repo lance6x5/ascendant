@@ -1,0 +1,81 @@
+#!/usr/bin/env node
+// Cut a new release: bump version.json, move [Unreleased] notes in CHANGELOG.md into a
+// dated version section, and update ?v= cache-busting strings.
+//
+//   npm run release -- patch        typo fixes, wording tweaks, small style fixes
+//   npm run release -- minor        new lessons, modules, scenarios or features
+//   npm run release -- major        restructures that reset progress / change lesson ids
+//   add --dry-run to preview without writing files
+
+import { bumpVersion } from '../assets/js/semver.js';
+import {
+  readJSON, writeJSON, readText, writeText, parseChangelog, hasEntries,
+  cacheBustedFiles, CACHE_BUST_RE,
+} from './lib/project.mjs';
+
+const args = process.argv.slice(2);
+const level = args.find(a => !a.startsWith('--'));
+const dryRun = args.includes('--dry-run');
+
+if (!['major', 'minor', 'patch'].includes(level)) {
+  console.error('Usage: npm run release -- <major|minor|patch> [--dry-run]');
+  process.exit(1);
+}
+
+const meta = await readJSON('version.json');
+const next = bumpVersion(meta.version, level);
+const today = new Date().toLocaleDateString('en-CA'); // local YYYY-MM-DD
+
+// --- CHANGELOG.md ---
+const changelog = await readText('CHANGELOG.md');
+const { lines, sections } = parseChangelog(changelog);
+const unreleased = sections.find(s => s.version === 'Unreleased');
+
+if (!unreleased) {
+  console.error('CHANGELOG.md has no "## [Unreleased]" section.');
+  process.exit(1);
+}
+if (!hasEntries(unreleased.body)) {
+  console.error('Nothing under [Unreleased] in CHANGELOG.md. Add at least one bullet under ### Added / Changed / Fixed / Removed first.');
+  process.exit(1);
+}
+if (sections.some(s => s.version === next)) {
+  console.error(`CHANGELOG.md already has a section for ${next}.`);
+  process.exit(1);
+}
+
+const newLines = [
+  ...lines.slice(0, unreleased.start + 1),
+  '',
+  `## [${next}] - ${today}`,
+  '',
+  unreleased.body,
+  '',
+  ...lines.slice(unreleased.end),
+];
+const newChangelog = newLines.join('\n').replace(/\n{3,}/g, '\n\n');
+
+// --- cache-busting query strings ---
+const busted = [];
+for (const file of await cacheBustedFiles()) {
+  const text = await readText(file);
+  const updated = text.replace(CACHE_BUST_RE, `?v=${next}`);
+  if (updated !== text) busted.push([file, updated]);
+}
+
+console.log(`Release ${meta.version} → ${next} (${level})${dryRun ? '  [dry run]' : ''}\n`);
+console.log(`## [${next}] - ${today}\n\n${unreleased.body}\n`);
+console.log(`Files: version.json, CHANGELOG.md, ${busted.map(([f]) => f).join(', ')}`);
+
+if (dryRun) process.exit(0);
+
+await writeJSON('version.json', { ...meta, version: next, released: today });
+await writeText('CHANGELOG.md', newChangelog);
+for (const [file, text] of busted) await writeText(file, text);
+
+console.log(`
+Done. Next steps:
+  git add -A
+  git commit -m "Release v${next}"
+  git push
+GitHub Actions will validate, create the v${next} tag and publish a GitHub Release from the changelog.`);

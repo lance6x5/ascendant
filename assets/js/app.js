@@ -1,0 +1,456 @@
+// ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
+import { html, raw, render, withPlaceholders } from './html.js?v=1.0.0';
+import { renderMarkdown } from './markdown.js?v=1.0.0';
+import { compareVersions } from './semver.js?v=1.0.0';
+
+const STORAGE_KEY = 'ascendant';
+const main = document.getElementById('main');
+
+const state = {
+  version: '',
+  released: '',
+  modules: [],
+  lessons: [],          // flat list, in display order
+  lessonById: new Map(),
+  moduleById: new Map(),
+  store: loadStore(),
+};
+
+// ---------- Persistence ----------
+
+function loadStore() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    return { practiced: {}, saved: {}, lastSeenVersion: null, ...data };
+  } catch {
+    return { practiced: {}, saved: {}, lastSeenVersion: null };
+  }
+}
+
+function saveStore() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.store));
+}
+
+const isPracticed = id => Boolean(state.store.practiced[id]);
+const isSaved = id => Boolean(state.store.saved[id]);
+
+// A lesson is "new" if it shipped in a version after the one this visitor last acknowledged.
+function isNew(item) {
+  const seen = state.store.lastSeenVersion;
+  return Boolean(seen && item.since && compareVersions(item.since, seen) > 0);
+}
+
+function acknowledgeVersion() {
+  if (state.store.lastSeenVersion !== state.version) {
+    state.store.lastSeenVersion = state.version;
+    saveStore();
+  }
+}
+
+// ---------- Data loading ----------
+
+async function fetchJSON(path, bust = state.version) {
+  const url = bust ? `${path}?v=${encodeURIComponent(bust)}` : path;
+  const res = await fetch(url, { cache: bust ? 'default' : 'no-store' });
+  if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+  return res.json();
+}
+
+async function loadContent() {
+  // version.json is always fetched fresh; everything else is cache-busted by version.
+  const meta = await fetchJSON('version.json', null);
+  state.version = meta.version;
+  state.released = meta.released;
+
+  const index = await fetchJSON('content/index.json');
+  state.modules = await Promise.all(
+    index.modules.map(id => fetchJSON(`content/modules/${id}.json`))
+  );
+
+  for (const mod of state.modules) {
+    state.moduleById.set(mod.id, mod);
+    mod.lessons.forEach((lesson, i) => {
+      lesson.moduleId = mod.id;
+      lesson.index = i;
+      state.lessons.push(lesson);
+      state.lessonById.set(lesson.id, lesson);
+    });
+  }
+
+  // First visit: nothing is "new" to this person yet.
+  if (!state.store.lastSeenVersion) acknowledgeVersion();
+}
+
+// ---------- Shared view pieces ----------
+
+function progressBar(done, total) {
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  return html`
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="Lessons practiced">
+      <span style="width:${pct}%"></span>
+    </div>
+    <div class="progress-label">${done} of ${total} lessons practiced</div>`;
+}
+
+function lessonRow(lesson, { showModule = false } = {}) {
+  const mod = state.moduleById.get(lesson.moduleId);
+  const done = isPracticed(lesson.id);
+  return html`
+    <li>
+      <a class="card" href="#/lesson/${lesson.id}">
+        <span class="lesson-num ${done ? 'done' : ''}" aria-hidden="true">${done ? '✓' : lesson.index + 1}</span>
+        <div>
+          ${showModule ? html`<span class="module-name">${mod.icon} ${mod.title}</span>` : ''}
+          <h3>${lesson.title} ${isNew(lesson) ? html`<span class="badge badge-new">New</span>` : ''}
+            ${done ? html`<span class="sr-only">(practiced)</span>` : ''}</h3>
+          <p>${lesson.summary}</p>
+        </div>
+      </a>
+    </li>`;
+}
+
+function scripts(list) {
+  return html`<div class="scripts">${list.map(s => html`<p class="script">${withPlaceholders(s)}</p>`)}</div>`;
+}
+
+function updateBanner() {
+  const seen = state.store.lastSeenVersion;
+  if (!seen || seen === state.version) return '';
+  return html`
+    <div class="banner" role="status">
+      <span>✨ <strong>Updated to v${state.version}</strong> (you last visited on v${seen}). New lessons are marked <span class="badge badge-new">New</span>.</span>
+      <span class="btn-row">
+        <a class="btn" href="#/changelog">See what's new</a>
+        <button type="button" data-action="dismiss-banner" aria-label="Dismiss">✕</button>
+      </span>
+    </div>`;
+}
+
+// Deterministic "tip of the day": same lesson for everyone on a given date.
+function tipOfTheDay() {
+  const today = new Date().toLocaleDateString('en-CA'); // local YYYY-MM-DD
+  let hash = 0;
+  for (const ch of today) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  return state.lessons[hash % state.lessons.length];
+}
+
+// ---------- Views ----------
+
+function viewHome() {
+  const tip = tipOfTheDay();
+  const tipModule = state.moduleById.get(tip.moduleId);
+  const practicedCount = state.lessons.filter(l => isPracticed(l.id)).length;
+
+  return html`
+    ${updateBanner()}
+    <div class="stack">
+      <section class="hero">
+        <p class="eyebrow">Ascendant · Practical career growth</p>
+        <h1>Lead <span class="accent">before</span> you're asked.</h1>
+        <p class="lead">Short, practical lessons with exact words to try and one small action for this week.</p>
+        ${progressBar(practicedCount, state.lessons.length)}
+      </section>
+
+      <section class="card tip" aria-labelledby="tip-title">
+        <p class="eyebrow">Tip of the day · ${tipModule.icon} ${tipModule.title}</p>
+        <h2 id="tip-title">${tip.title}</h2>
+        <p class="lead">${tip.summary}</p>
+        ${scripts(tip.try.slice(0, 1))}
+        <p style="margin-top:16px"><a class="btn btn-primary" href="#/lesson/${tip.id}">Open lesson →</a></p>
+      </section>
+
+      <section class="search" aria-label="Search lessons">
+        <input type="search" id="search" placeholder="Search lessons, e.g. feedback, presenting, bad news…" autocomplete="off">
+        <ul class="lesson-list" id="search-results" style="margin-top:12px"></ul>
+      </section>
+
+      <section aria-labelledby="modules-title">
+        <h2 id="modules-title">Modules</h2>
+        <div class="grid">
+          ${state.modules.map(mod => {
+            const done = mod.lessons.filter(l => isPracticed(l.id)).length;
+            const hasNew = mod.lessons.some(isNew);
+            return html`
+              <a class="card module-card" href="#/module/${mod.id}">
+                <span class="icon" aria-hidden="true">${mod.icon}</span>
+                <h3>${mod.title} ${hasNew ? html`<span class="badge badge-new">New</span>` : ''}</h3>
+                <p>${mod.description}</p>
+                <span class="meta">${mod.lessons.length} lessons · ${done} practiced</span>
+              </a>`;
+          })}
+        </div>
+      </section>
+    </div>`;
+}
+
+function searchLessons(query) {
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) return [];
+  return state.lessons.filter(lesson => {
+    const haystack = [lesson.title, lesson.summary, lesson.why, lesson.action, ...lesson.try, ...(lesson.tags || [])]
+      .join(' ').toLowerCase();
+    return terms.every(t => haystack.includes(t));
+  });
+}
+
+function bindSearch() {
+  const input = document.getElementById('search');
+  const results = document.getElementById('search-results');
+  if (!input) return;
+  input.addEventListener('input', () => {
+    const q = input.value.trim();
+    if (!q) { results.innerHTML = ''; return; }
+    const found = searchLessons(q);
+    render(results, found.length
+      ? html`${found.map(l => lessonRow(l, { showModule: true }))}`
+      : html`<li class="muted">No lessons match “${q}”.</li>`);
+  });
+}
+
+function viewModule(id) {
+  const mod = state.moduleById.get(id);
+  if (!mod) return viewNotFound();
+  const done = mod.lessons.filter(l => isPracticed(l.id)).length;
+
+  return html`
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Learn</a> / ${mod.title}</nav>
+    <div class="stack">
+      <header>
+        <p class="eyebrow">${mod.icon} Module</p>
+        <h1>${mod.title}</h1>
+        <p class="lead">${mod.description}</p>
+        ${mod.credit ? html`<p class="muted"><small>${mod.credit.url
+          ? html`<a href="${mod.credit.url}" target="_blank" rel="noopener">${mod.credit.text}</a>`
+          : mod.credit.text}</small></p>` : ''}
+        ${progressBar(done, mod.lessons.length)}
+      </header>
+
+      <ol class="lesson-list">${mod.lessons.map(l => lessonRow(l))}</ol>
+
+      ${mod.scenarios?.length ? html`
+        <section aria-labelledby="practice-title">
+          <h2 id="practice-title">Practice: what would you do?</h2>
+          <div class="stack">${mod.scenarios.map(scenarioCard)}</div>
+        </section>` : ''}
+    </div>`;
+}
+
+function scenarioCard(sc) {
+  return html`
+    <div class="card scenario" data-scenario="${sc.id}">
+      <fieldset>
+        <legend>${sc.prompt}</legend>
+        <div class="options">
+          ${sc.options.map((opt, i) => html`
+            <button type="button" class="option" data-action="answer" data-scenario="${sc.id}" data-option="${i}">
+              ${opt.text}
+            </button>`)}
+        </div>
+      </fieldset>
+    </div>`;
+}
+
+function answerScenario(scenarioId, optionIndex) {
+  const sc = state.modules.flatMap(m => m.scenarios || []).find(s => s.id === scenarioId);
+  const card = main.querySelector(`.scenario[data-scenario="${CSS.escape(scenarioId)}"]`);
+  if (!sc || !card) return;
+  card.querySelectorAll('.option').forEach((btn, i) => {
+    const opt = sc.options[i];
+    btn.disabled = true;
+    // Reveal the right answer plus feedback on the one they picked.
+    if (opt.correct) btn.classList.add('correct');
+    if (i === optionIndex && !opt.correct) btn.classList.add('wrong');
+    if (i === optionIndex || opt.correct) {
+      const label = opt.correct ? '✓ Best answer. ' : '✗ ';
+      render(btn, html`${opt.text}<span class="feedback"><strong>${label}</strong>${opt.feedback}</span>`);
+    }
+  });
+}
+
+function viewLesson(id) {
+  const lesson = state.lessonById.get(id);
+  if (!lesson) return viewNotFound();
+  const mod = state.moduleById.get(lesson.moduleId);
+  const prev = mod.lessons[lesson.index - 1];
+  const next = mod.lessons[lesson.index + 1];
+  const practiced = isPracticed(id);
+  const saved = isSaved(id);
+
+  return html`
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="#/">Learn</a> / <a href="#/module/${mod.id}">${mod.title}</a>
+    </nav>
+    <article class="stack">
+      <header>
+        <p class="eyebrow">${mod.icon} Lesson ${lesson.index + 1} of ${mod.lessons.length}
+          ${isNew(lesson) ? html`<span class="badge badge-new">New</span>` : ''}
+          ${practiced ? html`<span class="badge badge-done">Practiced</span>` : ''}</p>
+        <h1>${lesson.title}</h1>
+        <p class="lead">${lesson.summary}</p>
+      </header>
+
+      <section class="lesson-section">
+        <h2>Why it matters</h2>
+        <p>${lesson.why}</p>
+      </section>
+
+      <section class="lesson-section">
+        <h2>Try saying</h2>
+        ${scripts(lesson.try)}
+      </section>
+
+      <section class="action-box lesson-section">
+        <h2>Do this week</h2>
+        <p>${lesson.action}</p>
+      </section>
+
+      ${lesson.tags?.length ? html`<ul class="tags" aria-label="Tags">${lesson.tags.map(t => html`<li>#${t}</li>`)}</ul>` : ''}
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-practice" data-action="toggle-practiced" data-id="${id}" aria-pressed="${practiced}">
+          ${practiced ? '✓ Practiced' : 'Mark as practiced'}
+        </button>
+        <button type="button" class="btn btn-save" data-action="toggle-saved" data-id="${id}" aria-pressed="${saved}">
+          ${saved ? '★ Saved' : '☆ Save for later'}
+        </button>
+      </div>
+
+      <nav class="pager" aria-label="Lesson navigation">
+        ${prev ? html`<a class="btn" href="#/lesson/${prev.id}" data-pager="prev">← ${prev.title}</a>` : html`<span></span>`}
+        ${next
+          ? html`<a class="btn btn-primary" href="#/lesson/${next.id}" data-pager="next">${next.title} →</a>`
+          : html`<a class="btn btn-primary" href="#/module/${mod.id}" data-pager="next">Back to module & practice →</a>`}
+      </nav>
+      <p class="kbd-hint">Tip: use ← and → keys to move between lessons.</p>
+    </article>`;
+}
+
+function viewSaved() {
+  const saved = state.lessons.filter(l => isSaved(l.id));
+  const practiced = state.lessons.filter(l => isPracticed(l.id));
+  const section = (title, list, emptyText) => html`
+    <section>
+      <h2>${title} <span class="muted">(${list.length})</span></h2>
+      ${list.length
+        ? html`<ul class="lesson-list">${list.map(l => lessonRow(l, { showModule: true }))}</ul>`
+        : html`<p class="card empty">${emptyText}</p>`}
+    </section>`;
+
+  return html`
+    <div class="stack">
+      <header>
+        <h1>My lessons</h1>
+        ${progressBar(practiced.length, state.lessons.length)}
+      </header>
+      ${section('Saved for later', saved, 'Nothing saved yet. Tap “Save for later” on any lesson.')}
+      ${section('Practiced', practiced, 'Nothing practiced yet. Try one lesson this week.')}
+      ${practiced.length || saved.length ? html`
+        <p><button type="button" class="btn" data-action="reset-progress">Reset my progress</button></p>` : ''}
+    </div>`;
+}
+
+async function viewChangelog() {
+  const res = await fetch(`CHANGELOG.md?v=${encodeURIComponent(state.version)}`);
+  const text = (res.ok ? await res.text() : '# Changelog\n\nCould not load the changelog.')
+    .replace(/^## \[Unreleased\]\s*(?=^## )/m, ''); // hide the section while it's empty
+  // Visiting the changelog counts as "I've seen what's new".
+  acknowledgeVersion();
+  return html`
+    <div class="card markdown">
+      <p class="eyebrow">Current version v${state.version} · released ${state.released}</p>
+      ${raw(renderMarkdown(text))}
+    </div>`;
+}
+
+function viewNotFound() {
+  return html`<div class="card empty"><h1>Not found</h1><p>That page doesn't exist.</p><a class="btn btn-primary" href="#/">Go home</a></div>`;
+}
+
+// ---------- Router ----------
+
+const routes = [
+  [/^\/?$/, viewHome, 'home'],
+  [/^\/module\/([\w-]+)$/, viewModule, 'home'],
+  [/^\/lesson\/([\w-]+)$/, viewLesson, 'home'],
+  [/^\/saved$/, viewSaved, 'saved'],
+  [/^\/changelog$/, viewChangelog, 'changelog'],
+];
+
+async function route({ keepScroll = false } = {}) {
+  const path = decodeURIComponent(location.hash.replace(/^#/, '')) || '/';
+  const match = routes.find(([re]) => re.test(path));
+  const [re, view, nav] = match || [null, viewNotFound, null];
+  const params = re ? path.match(re).slice(1) : [];
+
+  render(main, await view(...params));
+
+  document.querySelectorAll('[data-nav]').forEach(a => {
+    if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+
+  const h1 = main.querySelector('h1');
+  document.title = h1 ? `${h1.textContent.trim()} · Ascendant` : 'Ascendant';
+  if (!keepScroll) {
+    window.scrollTo(0, 0);
+    main.focus({ preventScroll: true });
+  }
+  bindSearch();
+}
+
+// ---------- Events ----------
+
+main.addEventListener('click', event => {
+  const el = event.target.closest('[data-action]');
+  if (!el) return;
+  const { action, id } = el.dataset;
+
+  if (action === 'toggle-practiced') {
+    if (isPracticed(id)) delete state.store.practiced[id];
+    else state.store.practiced[id] = new Date().toISOString();
+    saveStore();
+    route({ keepScroll: true });
+  } else if (action === 'toggle-saved') {
+    if (isSaved(id)) delete state.store.saved[id];
+    else state.store.saved[id] = true;
+    saveStore();
+    route({ keepScroll: true });
+  } else if (action === 'answer') {
+    answerScenario(el.dataset.scenario, Number(el.dataset.option));
+  } else if (action === 'dismiss-banner') {
+    acknowledgeVersion();
+    el.closest('.banner')?.remove();
+  } else if (action === 'reset-progress') {
+    if (confirm('Clear all practiced and saved lessons in this browser?')) {
+      state.store.practiced = {};
+      state.store.saved = {};
+      saveStore();
+      route();
+    }
+  }
+});
+
+document.addEventListener('keydown', event => {
+  if (event.target.closest?.('input, textarea, select') || event.metaKey || event.ctrlKey || event.altKey) return;
+  const dir = { ArrowLeft: 'prev', ArrowRight: 'next' }[event.key];
+  const link = dir && main.querySelector(`[data-pager="${dir}"]`);
+  if (link) location.hash = link.getAttribute('href');
+});
+
+window.addEventListener('hashchange', () => route());
+
+// ---------- Boot ----------
+
+(async function boot() {
+  try {
+    await loadContent();
+    document.getElementById('footer-version').textContent = `v${state.version}`;
+    await route();
+  } catch (err) {
+    console.error(err);
+    const hint = location.protocol === 'file:'
+      ? html`<p>This app must be served over HTTP. Run <code>npm run serve</code> and open <a href="http://localhost:8080">http://localhost:8080</a>.</p>`
+      : html`<p class="muted">${err.message}</p>`;
+    render(main, html`<div class="card empty"><h1>Couldn't load content</h1>${hint}</div>`);
+  }
+})();

@@ -1,0 +1,97 @@
+{
+  "id": "influence",
+  "title": "Build Influence Without Authority",
+  "icon": "🤝",
+  "description": "Get things done across teams, disagree productively, and build the relationships that open doors.",
+  "since": "1.0.0",
+  "lessons": [
+    {
+      "id": "inf-stakeholder-map",
+      "title": "Map your stakeholders",
+      "summary": "For any big initiative, know who decides, who influences the decider, and who is affected.",
+      "why": "Good ideas stall when you pitch the wrong person or skip the one person whose quiet \"no\" kills everything. A quick map of deciders, influencers, and affected groups shows you who to talk to first, whose concerns to address, and where you need allies before you go public.",
+      "try": [
+        "Who else should I talk to before this goes further?",
+        "What would [stakeholder] need to see to support this?"
+      ],
+      "action": "For your current top project, write three lists: Decides / Influences / Affected. Reach out to one name you've been skipping.",
+      "tags": ["influence", "strategy", "relationships"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "inf-disagree-and-commit",
+      "title": "Disagree early, then commit fully",
+      "summary": "Push back in private, early, and with evidence. Once the call is made, back it in public.",
+      "why": "Leaders value people who challenge their thinking, but only when it's constructive and well timed. Disagreeing in private avoids putting anyone on the defensive. Committing publicly once the decision is made shows maturity and makes it more likely you'll be heard next time.",
+      "try": [
+        "Can I push back on one part of this? My concern is [X], based on [evidence].",
+        "I argued for a different approach, but I'm fully behind this. Here's how I'll help it succeed."
+      ],
+      "action": "If there's a decision you disagree with, ask for a private 1:1 to share your view. Bring one data point.",
+      "tags": ["influence", "decisions", "trust"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "inf-make-others-look-good",
+      "title": "Make other people look good",
+      "summary": "Generous, specific credit is one of the cheapest ways to build influence.",
+      "why": "People remember who championed them. Publicly crediting a colleague's contribution, and naming exactly what they did, builds goodwill that comes back when you need help. It also shows leaders that you think beyond yourself, which is a core leadership trait.",
+      "try": [
+        "Shout-out to [name], whose [specific work] is the reason we [result].",
+        "I want to make sure [leader] knows [name] did [X]. It made a real difference."
+      ],
+      "action": "This week, credit one person by name, with specifics, in a channel or meeting where leaders will see it.",
+      "tags": ["influence", "relationships", "visibility"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "inf-relationships-before-needed",
+      "title": "Build relationships before you need them",
+      "summary": "The worst time to meet a partner team is when you need a favor from them.",
+      "why": "Cross-team work runs on trust, and trust takes repeated low-stakes contact to build. A 20-minute coffee chat with no agenda now makes the urgent ask later feel natural instead of transactional. Over time this network is also how you hear about opportunities early.",
+      "try": [
+        "I'd love to understand what your team is focused on this quarter. Free for 20 minutes?",
+        "Is there anything my team does that makes your life harder? I'd genuinely like to know."
+      ],
+      "action": "Schedule one no-agenda chat with someone on a team you depend on.",
+      "tags": ["influence", "relationships", "networking"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "inf-find-a-sponsor",
+      "title": "Find a sponsor, not just a mentor",
+      "summary": "Mentors talk to you. Sponsors talk about you, and spend their reputation to open doors.",
+      "why": "Advice is valuable, but promotions and stretch assignments are decided in rooms you're not in. A sponsor is a senior person who has seen your work and is willing to put your name forward. You earn sponsorship by delivering for someone senior and making your goals clear to them.",
+      "try": [
+        "I'm aiming for [goal] over the next year. If an opportunity comes up that fits, I'd appreciate you keeping me in mind.",
+        "Is there a project on your radar where I could help and stretch at the same time?"
+      ],
+      "action": "Name one senior person who has seen your best work. Share your career goal with them in your next conversation.",
+      "tags": ["influence", "career", "relationships"],
+      "since": "1.0.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "inf-sc-credit",
+      "prompt": "Your project gets praised in an all-hands. A teammate on another team did the critical data work.",
+      "options": [
+        {
+          "text": "Say thanks and move on. The project was yours.",
+          "correct": false,
+          "feedback": "You'll be fine, but you missed a cheap chance to build goodwill and show leadership."
+        },
+        {
+          "text": "Thank the room, then name your teammate and the specific work that made it possible.",
+          "correct": true,
+          "feedback": "Specific public credit makes them look good and makes you look like a leader. Win-win."
+        },
+        {
+          "text": "Message your teammate privately to say thanks.",
+          "correct": false,
+          "feedback": "Kind, but private thanks doesn't give them visibility. Do both: public credit plus a personal note."
+        }
+      ]
+    }
+  ]
+}
