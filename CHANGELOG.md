@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.34.0] - 2026-12-03
+
+### Added
+- Module **Facilitate Productive Workshops** (5 lessons, 1 practice scenario): design the session around one goal, set the ground rules, balance the airtime, turn discussion into decisions, and close with owners and next steps.
+
 ## [1.33.0] - 2026-12-03
 
 ### Added

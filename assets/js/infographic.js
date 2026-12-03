@@ -3,7 +3,7 @@
 // paper texture and a follow footer. Always uses the light palette so the PNG looks the same
 // in any theme. Records each tip's position so clicks can open the matching lesson.
 
-import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES } from './illustrations.js?v=1.33.0';
+import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES } from './illustrations.js?v=1.34.0';
 
 const W = 1080;            // logical width (px); height grows with content
 const SCALE = 2;           // render at 2x so downloads stay crisp

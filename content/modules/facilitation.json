@@ -1,0 +1,108 @@
+{
+  "id": "facilitation",
+  "title": "Facilitate Productive Workshops",
+  "icon": "🧩",
+  "description": "Run workshops and group sessions that reach real decisions: set clear goals, guide the discussion, manage dynamics and close with action.",
+  "infographic": {
+    "title": "How to Facilitate Productive Workshops",
+    "highlight": "Productive",
+    "subtitle": "5 habits that turn group time into real progress",
+    "scene": "meetings"
+  },
+  "since": "1.34.0",
+  "lessons": [
+    {
+      "id": "fc-design-the-goal",
+      "title": "Design the session around one goal",
+      "highlight": "goal",
+      "summary": "A workshop with five goals achieves none of them. Choose one outcome and plan everything toward it.",
+      "why": "Facilitation fails when sessions drift between topics. A single, clear goal, such as choosing between two options or agreeing on next steps, tells you which activities to include and which to cut.",
+      "try": [
+        "By the end of this session, we'll have [decision or output].",
+        "Let's keep today focused on [goal], and park anything else for later."
+      ],
+      "action": "Before your next workshop, write one sentence stating the output it must produce, and cut any agenda item that doesn't serve it.",
+      "tags": ["facilitation", "meetings", "planning"],
+      "since": "1.34.0"
+    },
+    {
+      "id": "fc-set-the-rules",
+      "title": "Set the ground rules at the start",
+      "highlight": "rules",
+      "summary": "A few shared norms, agreed at the start, make participation safer and the discussion more focused.",
+      "why": "People are unsure how open to be in a group. Stating simple rules, one voice at a time, disagree with ideas not people, park side topics, makes it clear how to participate and gives you a shared reference when things get heated.",
+      "try": [
+        "Here's how we'll work today: one conversation at a time, challenge ideas not people, and we'll park what's off topic.",
+        "Does anyone want to add a norm before we start?"
+      ],
+      "action": "Open your next group session by proposing three ground rules and asking the group to adjust them.",
+      "tags": ["facilitation", "meetings", "inclusion"],
+      "since": "1.34.0"
+    },
+    {
+      "id": "fc-balance-the-airtime",
+      "title": "Balance the airtime",
+      "highlight": "airtime",
+      "summary": "Facilitators decide who gets heard. Actively draw in quiet voices and gently limit dominant ones.",
+      "why": "Without intervention, the most confident people tend to dominate, and the best ideas stay unspoken. Structured turns, written input and direct invitations let everyone contribute to the outcome.",
+      "try": [
+        "Let's hear from someone who hasn't spoken yet.",
+        "Thanks, that's a helpful point. I'd like to get a couple of other views before we move on."
+      ],
+      "action": "In your next session, track airtime roughly and make sure every attendee speaks at least once before the first decision.",
+      "tags": ["facilitation", "inclusion", "meetings"],
+      "since": "1.34.0"
+    },
+    {
+      "id": "fc-convert-to-decisions",
+      "title": "Turn discussion into decisions",
+      "highlight": "decisions",
+      "summary": "Talk can circle forever. Check for agreement and name the decision clearly before moving on.",
+      "why": "Groups often finish discussions without knowing what was decided. Regularly summarizing where the group agrees and asking for a clear yes or no moves the session from debate to outcome.",
+      "try": [
+        "It sounds like we agree on [point]. Are we ready to decide on [option]?",
+        "Let me restate the decision so we're all clear: [decision], owned by [person], by [date]."
+      ],
+      "action": "End the next discussion you facilitate by stating the decision aloud and asking for confirmation.",
+      "tags": ["facilitation", "decisions", "meetings"],
+      "since": "1.34.0"
+    },
+    {
+      "id": "fc-close-with-actions",
+      "title": "Close with owners and next steps",
+      "highlight": "next steps",
+      "summary": "A workshop ends at the last action, not the last idea. Assign who does what, by when, before people leave.",
+      "why": "Ideas evaporate without owners. Closing the session by reading back actions, owners and dates, and sending a summary within a day, turns the time together into progress people can see.",
+      "try": [
+        "Let's close by listing actions, owners and dates. Does that look right?",
+        "I'll send the summary by [time] tomorrow so we can track progress."
+      ],
+      "action": "Reserve the last ten minutes of your next session to confirm actions, owners and dates, and send the summary within 24 hours.",
+      "tags": ["facilitation", "ownership", "follow-up"],
+      "since": "1.34.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fc-sc-dominant-speaker",
+      "prompt": "In a planning workshop, one senior person keeps talking over others and steering toward their own answer.",
+      "options": [
+        {
+          "text": "Let them lead. They're senior and probably know best.",
+          "correct": false,
+          "feedback": "If the room defers entirely, you lose the input you need to make a good decision."
+        },
+        {
+          "text": "Thank them for the view, then say, \"Let's hear from a few others before we settle on this\" and invite specific people in.",
+          "correct": true,
+          "feedback": "You respect their contribution while making space for the rest of the group."
+        },
+        {
+          "text": "Tell them directly to stop talking so the others can speak.",
+          "correct": false,
+          "feedback": "Public correction of a senior person can backfire. Redirect the discussion rather than the person."
+        }
+      ]
+    }
+  ]
+}
