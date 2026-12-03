@@ -7,6 +7,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-12-03
+
+### Added
+- **Floating action bar on lessons**: once the "Mark as practiced" and "Save" buttons scroll out of view, a glass bar slides up with the lesson title and the same two actions, so you never have to scroll back.
+- **Page headings animate word by word** on every page (modules, lessons, topics, My lessons, What's new, Infographics), not just the home page.
+- **Decorated page headers**: a drifting dotted pattern and a slowly turning dashed ring behind the illustration.
+- **Section dividers draw themselves in** as you scroll to them.
+- **Module card illustrations bob gently**, each out of step with the others.
+- **Home hero**: a second, counter-rotating dotted orbit with a spark travelling around the illustration.
+- **Scroll-linked parallax**: header illustrations drift upward as you scroll (in browsers that support scroll-driven animation).
+
+### Changed
+- Pop-up messages sit higher so they never overlap the floating bar.
+- All new motion is turned off when your system asks for reduced motion.
+
 ## [1.17.0] - 2026-12-03
 
 ### Added

@@ -1,11 +1,11 @@
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, withPlaceholders } from './html.js?v=1.17.0';
-import { renderMarkdown } from './markdown.js?v=1.17.0';
-import { compareVersions } from './semver.js?v=1.17.0';
-import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.17.0';
-import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES, themeNames } from './illustrations.js?v=1.17.0';
-import { enhance, transition, confetti, initGlobalMotion, motionOK, toast } from './motion.js?v=1.17.0';
-import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.17.0';
+import { html, raw, render, withPlaceholders } from './html.js?v=1.18.0';
+import { renderMarkdown } from './markdown.js?v=1.18.0';
+import { compareVersions } from './semver.js?v=1.18.0';
+import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.18.0';
+import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES, themeNames } from './illustrations.js?v=1.18.0';
+import { enhance, transition, confetti, initGlobalMotion, motionOK, toast } from './motion.js?v=1.18.0';
+import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.18.0';
 
 const STORAGE_KEY = 'ascendant';
 const main = document.getElementById('main');
@@ -771,6 +771,38 @@ function viewNotFound() {
     </div>`;
 }
 
+// ---------- Floating lesson actions ----------
+
+let stickyObserver = null;
+
+// Keeps "Mark as practiced" and "Save" within reach once the real buttons scroll out of view.
+function setupStickyActions() {
+  stickyObserver?.disconnect();
+  const practice = main.querySelector('[data-action="toggle-practiced"]');
+  const row = practice?.closest('.btn-row');
+  const lesson = practice && state.lessonById.get(practice.dataset.id);
+  if (!row || !lesson) return;
+
+  const practiced = isPracticed(lesson.id);
+  const saved = isSaved(lesson.id);
+  const bar = document.createElement('div');
+  bar.className = 'sticky-actions';
+  bar.setAttribute('role', 'region');
+  bar.setAttribute('aria-label', 'Lesson actions');
+  bar.innerHTML = String(html`
+    <span class="sa-title">${lesson.title}</span>
+    <button type="button" class="btn btn-practice" data-action="toggle-practiced" data-id="${lesson.id}" aria-pressed="${practiced}">
+      ${practiced ? '✓ Practiced' : 'Mark as practiced'}
+    </button>
+    <button type="button" class="btn btn-save" data-action="toggle-saved" data-id="${lesson.id}" aria-pressed="${saved}">
+      ${saved ? '★ Saved' : '☆ Save'}
+    </button>`);
+  main.append(bar);
+
+  stickyObserver = new IntersectionObserver(([entry]) => bar.classList.toggle('show', !entry.isIntersecting));
+  stickyObserver.observe(row);
+}
+
 // ---------- Quick search (Ctrl+K) ----------
 
 function paletteItems() {
@@ -856,6 +888,7 @@ async function route({ keepScroll = false } = {}) {
   main.querySelectorAll('canvas[data-poster]').forEach(renderPoster);
   main.querySelectorAll('canvas[data-art]').forEach(renderArt);
   restoreAnswers();
+  setupStickyActions();
   enhance(main, { instant: keepScroll });
   startHeroCycle();
 

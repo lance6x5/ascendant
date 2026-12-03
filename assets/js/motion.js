@@ -58,6 +58,8 @@ export function enhance(root, { instant = false } = {}) {
     }
   }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
 
+  splitHeadings(root);
+
   targets.forEach((el, i) => {
     el.classList.add('reveal');
     el.style.setProperty('--stagger', i % 8);
@@ -71,6 +73,27 @@ export function enhance(root, { instant = false } = {}) {
     root.querySelectorAll('.hero-band').forEach(parallax);
     root.querySelectorAll('.magnetic').forEach(magnetic);
   }
+}
+
+// Page headings rise in word by word (the home headline is already authored this way).
+function splitHeadings(root) {
+  root.querySelectorAll('.page-hero h1, .not-found h1').forEach(h => {
+    if (h.dataset.split || h.querySelector('.word')) return;
+    h.dataset.split = '1';
+    const text = h.textContent.trim();
+    h.setAttribute('aria-label', text);
+    h.classList.add('words');
+    h.textContent = '';
+    text.split(/\s+/).forEach((word, i, all) => {
+      const span = document.createElement('span');
+      span.className = 'word';
+      span.setAttribute('aria-hidden', 'true');
+      span.style.setProperty('--i', i);
+      span.textContent = word;
+      h.append(span);
+      if (i < all.length - 1) h.append(' ');
+    });
+  });
 }
 
 // Shared-element transitions: the same data-vt name on two pages morphs one into the other.
