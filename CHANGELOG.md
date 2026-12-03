@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.25.0] - 2026-12-03
+
+### Added
+- Module **Make Data-Driven Decisions** (5 lessons, 1 practice scenario): question what a metric measures, check the sample, separate correlation from cause, decide with uncertainty, and turn numbers into a clear message.
+
 ## [1.24.0] - 2026-12-03
 
 ### Added

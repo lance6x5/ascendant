@@ -1,0 +1,108 @@
+{
+  "id": "data-decisions",
+  "title": "Make Data-Driven Decisions",
+  "icon": "📊",
+  "description": "Use evidence to make better calls: ask the right questions of the numbers, spot misleading patterns and decide with confidence.",
+  "infographic": {
+    "title": "How to Make Data-Driven Decisions",
+    "highlight": "Data",
+    "subtitle": "5 habits for deciding with evidence, not guesswork",
+    "scene": "strategic-thinking"
+  },
+  "since": "1.25.0",
+  "lessons": [
+    {
+      "id": "dd-question-the-metric",
+      "title": "Ask what the metric actually measures",
+      "highlight": "measures",
+      "summary": "A number is only as useful as what it stands for. Check what's counted before trusting the trend.",
+      "why": "Metrics are proxies. \"Tickets closed\" can rise while customer problems get worse if tickets are closed too fast. Asking what a metric really measures, and what it might miss, stops you from optimizing the wrong thing.",
+      "try": [
+        "What does this number actually count, and what might it be missing?",
+        "If this metric improved but the outcome didn't, what would that tell us?"
+      ],
+      "action": "Pick one metric your team reports and write down what it measures and one thing it doesn't.",
+      "tags": ["data", "analysis", "decisions"],
+      "since": "1.25.0"
+    },
+    {
+      "id": "dd-check-the-sample",
+      "title": "Check the sample before the story",
+      "highlight": "sample",
+      "summary": "Who or what the data covers changes what it can tell you. Ask who's in it and who isn't.",
+      "why": "A survey of our most engaged users will look great. Data from one region or one month can mislead. Understanding the sample protects you from drawing sweeping conclusions from a narrow slice of reality.",
+      "try": [
+        "Who is this data from, and who is left out?",
+        "Is this a big enough or representative enough sample to act on?"
+      ],
+      "action": "For your next data-based recommendation, note in one line who or what the data covers.",
+      "tags": ["data", "analysis", "decisions"],
+      "since": "1.25.0"
+    },
+    {
+      "id": "dd-correlation-not-cause",
+      "title": "Separate correlation from cause",
+      "highlight": "cause",
+      "summary": "Two things moving together doesn't mean one causes the other. Look for other explanations.",
+      "why": "Teams that use a tool more often may simply be the busier teams. Mistaking correlation for cause leads to expensive fixes that don't work. Before acting on a pattern, ask what else could explain it and whether you can test the idea.",
+      "try": [
+        "These two things move together. What else could explain the pattern?",
+        "How could we test whether this change actually causes the result?"
+      ],
+      "action": "Next time someone shows you a trend, ask one alternative explanation before agreeing on a plan.",
+      "tags": ["data", "analysis", "critical-thinking"],
+      "since": "1.25.0"
+    },
+    {
+      "id": "dd-decide-with-uncertainty",
+      "title": "Decide with uncertainty, and say so",
+      "highlight": "uncertainty",
+      "summary": "Data is rarely certain. Share your confidence level and what would change your mind.",
+      "why": "Leaders trust people who are honest about what's known and what isn't. Stating a range, a confidence level and the evidence that would change your view makes a recommendation more credible, not less.",
+      "try": [
+        "I'm fairly confident in [X] based on [evidence]. I'm less sure about [Y], and here's what would change my mind.",
+        "The data points to [option], with some uncertainty about [factor]."
+      ],
+      "action": "In your next recommendation, add one sentence on your confidence and one on what would change it.",
+      "tags": ["data", "decisions", "communication"],
+      "since": "1.25.0"
+    },
+    {
+      "id": "dd-tell-the-data-story",
+      "title": "Turn the numbers into a clear message",
+      "highlight": "message",
+      "summary": "A chart nobody understands helps nobody. Lead with the takeaway, then show the evidence.",
+      "why": "Busy leaders won't dig through a dashboard. Stating the one insight the data supports, then showing the supporting chart, makes your analysis actionable. It also keeps people focused on the decision instead of the details.",
+      "try": [
+        "The main takeaway is [insight]. This chart shows why.",
+        "If you only look at one number, look at [metric], which tells us [meaning]."
+      ],
+      "action": "Before sharing your next chart, write the takeaway as a single sentence at the top.",
+      "tags": ["data", "communication", "clarity"],
+      "since": "1.25.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dd-sc-great-survey",
+      "prompt": "A survey shows 92% of users love your new feature. Your leader wants to announce it as a big win.",
+      "options": [
+        {
+          "text": "Announce it right away. 92% is a clear win.",
+          "correct": false,
+          "feedback": "Before celebrating, check who answered. The respondents may not represent all your users."
+        },
+        {
+          "text": "Check who responded and how many, then present the result with that context before announcing a win.",
+          "correct": true,
+          "feedback": "You check the sample and present an honest picture, which protects your credibility when the announcement is made."
+        },
+        {
+          "text": "Ignore the survey since surveys are unreliable.",
+          "correct": false,
+          "feedback": "Surveys are useful when understood. Use it with the right context rather than dismissing it."
+        }
+      ]
+    }
+  ]
+}
