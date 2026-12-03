@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.26.0] - 2026-12-03
+
+### Added
+- Module **Give Recognition That Matters** (5 lessons, 1 practice scenario): be specific about what someone did, recognize it while it's fresh, match recognition to the person, recognize effort not just success, and share credit upward.
+
 ## [1.25.0] - 2026-12-03
 
 ### Added

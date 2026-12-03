@@ -1,0 +1,108 @@
+{
+  "id": "recognition",
+  "title": "Give Recognition That Matters",
+  "icon": "🏆",
+  "description": "Recognize effort and results in ways people value, so they know their work counts and want to keep doing it well.",
+  "infographic": {
+    "title": "How to Give Recognition That Matters",
+    "highlight": "Matters",
+    "subtitle": "5 habits that make people feel genuinely valued",
+    "scene": "feedback"
+  },
+  "since": "1.26.0",
+  "lessons": [
+    {
+      "id": "rc-be-specific",
+      "title": "Be specific about what someone did",
+      "highlight": "specific",
+      "summary": "\"Great job\" fades fast. Name the action and its impact, and recognition becomes useful.",
+      "why": "Specific recognition tells people which behavior to repeat and proves you noticed the work. Vague praise feels generic, and sometimes insincere. Naming the action and what it changed makes the moment meaningful.",
+      "try": [
+        "The way you [specific action] during [situation] made [impact] possible.",
+        "Thank you for [action]. It saved us [result]."
+      ],
+      "action": "Replace one generic compliment this week with a specific sentence naming what someone did.",
+      "tags": ["recognition", "feedback", "leadership"],
+      "since": "1.26.0"
+    },
+    {
+      "id": "rc-timely",
+      "title": "Recognize it while it's fresh",
+      "highlight": "fresh",
+      "summary": "Thanks given the same day lands far harder than a mention at the annual review.",
+      "why": "Recognition loses impact with time. Acknowledging good work soon after it happens connects the praise to the effort and reinforces the behavior while it's still top of mind. Waiting for a formal moment means many good efforts go unrecognized.",
+      "try": [
+        "I wanted to say thanks today for [action], while it's fresh.",
+        "That was a great call in the meeting. I'm glad you raised it."
+      ],
+      "action": "Send one same-day thank-you note this week for something that happened that morning.",
+      "tags": ["recognition", "habits", "relationships"],
+      "since": "1.26.0"
+    },
+    {
+      "id": "rc-match-the-person",
+      "title": "Match recognition to the person",
+      "highlight": "person",
+      "summary": "Some people love public praise. Others would rather hear it privately. Ask, then adapt.",
+      "why": "Public recognition can delight one person and embarrass another. Knowing how each person likes to be recognized, whether a quiet note, a team shout-out or a chance to present, makes your thanks feel personal and welcome.",
+      "try": [
+        "How do you like to be recognized: privately, in front of the team, or not at all?",
+        "I'd like to share your work with [leader]. Are you comfortable with that?"
+      ],
+      "action": "Ask one team member how they like to be recognized, then act on their answer this week.",
+      "tags": ["recognition", "inclusion", "relationships"],
+      "since": "1.26.0"
+    },
+    {
+      "id": "rc-recognize-effort",
+      "title": "Recognize effort, not just success",
+      "highlight": "effort",
+      "summary": "Not every good effort succeeds. Acknowledging the work keeps people willing to take risks.",
+      "why": "If you recognize only wins, people hide setbacks and avoid stretch assignments. Acknowledging thoughtful effort, good judgment and smart risks, even when the outcome disappoints, builds a team willing to try hard things.",
+      "try": [
+        "The result didn't land, but your approach to [work] was thorough and well considered.",
+        "I appreciate you taking that risk. Here's what we learned from it."
+      ],
+      "action": "Find one effort that didn't pay off this month and recognize the thinking behind it.",
+      "tags": ["recognition", "leadership", "growth"],
+      "since": "1.26.0"
+    },
+    {
+      "id": "rc-share-upward",
+      "title": "Share credit upward",
+      "highlight": "upward",
+      "summary": "Tell the people who influence careers what your team members accomplished.",
+      "why": "Leaders often don't see the work behind results. When you describe a teammate's contribution to your own manager or to senior leaders, you build their visibility, support promotion cases and show that you develop people.",
+      "try": [
+        "I want to make sure you know what [name] did on [project]. It was the reason we [result].",
+        "If there's a chance, I'd love [name] to present this to the leadership group."
+      ],
+      "action": "Send one note to a senior leader this month naming a teammate's specific contribution.",
+      "tags": ["recognition", "visibility", "leadership"],
+      "since": "1.26.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rc-sc-quiet-hero",
+      "prompt": "A quiet teammate quietly fixed a recurring bug that caused problems for weeks. Nobody else noticed the fix.",
+      "options": [
+        {
+          "text": "Say nothing. They prefer staying out of the spotlight.",
+          "correct": false,
+          "feedback": "Assuming they want no thanks can leave good work unnoticed. Ask how they'd like to be recognized."
+        },
+        {
+          "text": "Send a private, specific thank-you naming the fix and its impact, and ask how they'd like it shared more widely.",
+          "correct": true,
+          "feedback": "Specific, private recognition respects their style, and asking about wider sharing respects their preferences."
+        },
+        {
+          "text": "Announce the fix to the whole company in a big email.",
+          "correct": false,
+          "feedback": "That may be more attention than this person wants. Match the recognition to them."
+        }
+      ]
+    }
+  ]
+}
