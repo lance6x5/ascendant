@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.24.0] - 2026-12-03
+
+### Added
+- Module **Lead Remote and Hybrid Teams** (5 lessons, 1 practice scenario): write decisions down, protect shared hours, create regular connection, make sure remote people aren't second-class, and manage outcomes not hours online.
+
 ## [1.23.0] - 2026-12-03
 
 ### Added

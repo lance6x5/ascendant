@@ -1,0 +1,108 @@
+{
+  "id": "remote-hybrid",
+  "title": "Lead Remote and Hybrid Teams",
+  "icon": "🌐",
+  "description": "Keep distributed teams connected, clear and productive, even when you can't see each other every day.",
+  "infographic": {
+    "title": "How to Lead Remote and Hybrid Teams Well",
+    "highlight": "Remote",
+    "subtitle": "5 habits that keep distributed teams connected",
+    "scene": "desk"
+  },
+  "since": "1.24.0",
+  "lessons": [
+    {
+      "id": "rh-write-it-down",
+      "title": "Write decisions down where everyone can see",
+      "highlight": "Write",
+      "summary": "Out of sight means out of mind. Put decisions and context in a shared place people can find.",
+      "why": "In an office, people overhear decisions. Remotely, they miss them, and the same question gets asked three times. A shared written record of decisions and their reasons keeps everyone aligned, including people in other time zones.",
+      "try": [
+        "I've written up what we decided and why in [shared doc]. Shout if I've missed anything.",
+        "Let's capture this in the channel so it's findable later."
+      ],
+      "action": "After your next meeting, post a five-line summary of decisions and owners in the team channel.",
+      "tags": ["remote", "communication", "clarity"],
+      "since": "1.24.0"
+    },
+    {
+      "id": "rh-protect-overlap",
+      "title": "Protect shared hours for collaboration",
+      "highlight": "Protect",
+      "summary": "Use the hours everyone is online for conversation, and handle focused work when they're not.",
+      "why": "Across time zones, the overlap is precious. Filling it with status meetings wastes the one time you can discuss hard problems together. Reserving overlap for real collaboration and moving updates to writing respects everyone's time.",
+      "try": [
+        "Let's keep our overlap for the hard discussion. Can the update go in writing?",
+        "What's the one decision we need from the group during our shared hours?"
+      ],
+      "action": "Review your team's calendar this week and move one status meeting into a written update.",
+      "tags": ["remote", "time", "collaboration"],
+      "since": "1.24.0"
+    },
+    {
+      "id": "rh-regular-connection",
+      "title": "Create regular, informal connection",
+      "highlight": "connection",
+      "summary": "Teams lose the hallway chat. Recreate it on purpose with short, low-pressure touchpoints.",
+      "why": "Trust grows from casual, unplanned conversation. Remote teams need that on purpose: a five-minute coffee chat, a sharing channel, a virtual lunch. These small moments make people comfortable asking questions and raising problems early.",
+      "try": [
+        "I'd like to set up a 20-minute chat with no agenda. Are you free this week?",
+        "What's something you've enjoyed this week outside of work?"
+      ],
+      "action": "Schedule one informal, no-agenda call with a team member you talk to less often.",
+      "tags": ["remote", "relationships", "trust"],
+      "since": "1.24.0"
+    },
+    {
+      "id": "rh-equal-access",
+      "title": "Make sure remote people aren't second-class",
+      "highlight": "second-class",
+      "summary": "In hybrid meetings, the people in the room often get heard first. Level the field deliberately.",
+      "why": "When some people are in a room and others are on a screen, the in-room group gets more eye contact, more side conversations and more influence. Inviting remote voices first and sharing notes for everyone prevents an unfair split in who shapes decisions.",
+      "try": [
+        "Before we decide, let's hear from everyone dialed in.",
+        "I'll post the notes in the channel so everyone has the same context."
+      ],
+      "action": "In your next hybrid meeting, start by asking the remote attendees for their views.",
+      "tags": ["remote", "inclusion", "meetings"],
+      "since": "1.24.0"
+    },
+    {
+      "id": "rh-outcomes-over-hours",
+      "title": "Manage outcomes, not hours online",
+      "highlight": "outcomes",
+      "summary": "Being visible on chat isn't the same as doing good work. Judge people by results.",
+      "why": "Remote managers who track online status tend to reward the appearance of work. Agreeing on clear outcomes and checking progress against them builds trust and gives people the freedom to work in ways that suit them, while keeping accountability high.",
+      "try": [
+        "What's the outcome for this week, and how will we know it's on track?",
+        "You don't need to be online for that. Let's review the result on Friday."
+      ],
+      "action": "For each team member, agree on one clear outcome for the next two weeks and check it in your next 1:1.",
+      "tags": ["remote", "leadership", "accountability"],
+      "since": "1.24.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rh-sc-silent-member",
+      "prompt": "A remote team member rarely speaks up in video meetings, and you suspect they're disengaged.",
+      "options": [
+        {
+          "text": "Assume they're not interested and move on.",
+          "correct": false,
+          "feedback": "Silence in video meetings often means they don't have a comfortable way in. Assuming disengagement can cost you their insight."
+        },
+        {
+          "text": "Schedule a private 1:1 and ask how they're finding the way the team works, and what would help them contribute.",
+          "correct": true,
+          "feedback": "A private, open question surfaces barriers you can actually fix, like timing, format or confidence."
+        },
+        {
+          "text": "Call them out in the next meeting to get them to speak.",
+          "correct": false,
+          "feedback": "Being put on the spot in public makes quiet people quieter. Start privately."
+        }
+      ]
+    }
+  ]
+}
