@@ -3,6 +3,11 @@
   "title": "Own Your Growth",
   "icon": "🌱",
   "description": "Take charge of your career: track your wins, ask for the right feedback, and make your ambitions clear.",
+  "infographic": {
+    "title": "How to Own Your Career Growth",
+    "highlight": "Own",
+    "subtitle": "5 moves that put you in charge of your career"
+  },
   "since": "1.0.0",
   "lessons": [
     {
@@ -15,7 +20,11 @@
         "Here's a short summary of my wins this quarter, in case it's useful for calibration."
       ],
       "action": "Create a wins log today. Add three entries from the last month and set a weekly 5-minute reminder.",
-      "tags": ["career", "visibility", "habits"],
+      "tags": [
+        "career",
+        "visibility",
+        "habits"
+      ],
       "since": "1.0.0"
     },
     {
@@ -28,7 +37,11 @@
         "In that meeting, what's one thing I could have done to land my point better?"
       ],
       "action": "After your next presentation or big meeting, ask one person the second question above within 24 hours.",
-      "tags": ["career", "feedback", "growth"],
+      "tags": [
+        "career",
+        "feedback",
+        "growth"
+      ],
       "since": "1.0.0"
     },
     {
@@ -41,7 +54,11 @@
         "What would you need to see from me over the next six months to make the case?"
       ],
       "action": "Put a dedicated career conversation on your next 1:1 agenda. Keep it separate from status updates.",
-      "tags": ["career", "managing-up", "growth"],
+      "tags": [
+        "career",
+        "managing-up",
+        "growth"
+      ],
       "since": "1.0.0"
     },
     {
@@ -54,7 +71,11 @@
         "What does someone at [next level] do here that I'm not doing yet?"
       ],
       "action": "Read the job description one level up. Pick one responsibility you can start practicing now.",
-      "tags": ["career", "growth", "ownership"],
+      "tags": [
+        "career",
+        "growth",
+        "ownership"
+      ],
       "since": "1.0.0"
     },
     {
@@ -67,7 +88,11 @@
         "I'm not the best person for this, but [name] has done something similar. Want me to connect you?"
       ],
       "action": "Review your commitments. Pick one low-impact item to hand off or renegotiate this week.",
-      "tags": ["career", "focus", "ownership"],
+      "tags": [
+        "career",
+        "focus",
+        "ownership"
+      ],
       "since": "1.0.0"
     }
   ],

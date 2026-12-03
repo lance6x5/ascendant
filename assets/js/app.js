@@ -1,7 +1,8 @@
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, withPlaceholders } from './html.js?v=1.0.0';
-import { renderMarkdown } from './markdown.js?v=1.0.0';
-import { compareVersions } from './semver.js?v=1.0.0';
+import { html, raw, render, withPlaceholders } from './html.js?v=1.1.0';
+import { renderMarkdown } from './markdown.js?v=1.1.0';
+import { compareVersions } from './semver.js?v=1.1.0';
+import { renderInfographic, canvasToBlob } from './infographic.js?v=1.1.0';
 
 const STORAGE_KEY = 'ascendant';
 const main = document.getElementById('main');
@@ -223,6 +224,9 @@ function viewModule(id) {
           ? html`<a href="${mod.credit.url}" target="_blank" rel="noopener">${mod.credit.text}</a>`
           : mod.credit.text}</small></p>` : ''}
         ${progressBar(done, mod.lessons.length)}
+        <p class="btn-row" style="margin-top:16px">
+          <a class="btn" href="#/infographic/${mod.id}">🖼️ View infographic</a>
+        </p>
       </header>
 
       <ol class="lesson-list">${mod.lessons.map(l => lessonRow(l))}</ol>
@@ -362,6 +366,55 @@ async function viewChangelog() {
     </div>`;
 }
 
+function siteUrl() {
+  return location.origin + location.pathname.replace(/index\.html$/, '');
+}
+
+function infographicCanvas(mod, className = '') {
+  return html`<canvas class="infographic ${className}" data-infographic="${mod.id}"></canvas>`;
+}
+
+function viewInfographics() {
+  return html`
+    <div class="stack">
+      <header>
+        <p class="eyebrow">Share the ideas</p>
+        <h1>Infographics</h1>
+        <p class="lead">One-page summaries of each module. Download them, paste them into a chat, or print them for your team.</p>
+      </header>
+      <div class="grid infographic-grid">
+        ${state.modules.map(mod => html`
+          <a class="card module-card infographic-card" href="#/infographic/${mod.id}">
+            ${infographicCanvas(mod, 'thumb')}
+            <h3>${mod.infographic?.title || mod.title} ${mod.lessons.some(isNew) ? html`<span class="badge badge-new">New</span>` : ''}</h3>
+            <span class="meta">${mod.icon} ${mod.title}</span>
+          </a>`)}
+      </div>
+    </div>`;
+}
+
+function viewInfographic(id) {
+  const mod = state.moduleById.get(id);
+  if (!mod) return viewNotFound();
+  const canCopy = Boolean(window.ClipboardItem && navigator.clipboard?.write);
+  return html`
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="#/infographics">Infographics</a> / ${mod.title}
+    </nav>
+    <div class="stack">
+      <header>
+        <p class="eyebrow">${mod.icon} Infographic</p>
+        <h1>${mod.infographic?.title || mod.title}</h1>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" data-action="download-infographic" data-id="${mod.id}">⬇ Download PNG</button>
+          ${canCopy ? html`<button type="button" class="btn" data-action="copy-infographic" data-id="${mod.id}">📋 Copy image</button>` : ''}
+          <a class="btn" href="#/module/${mod.id}">Open the full module →</a>
+        </div>
+      </header>
+      ${infographicCanvas(mod, 'full card')}
+    </div>`;
+}
+
 function viewNotFound() {
   return html`<div class="card empty"><h1>Not found</h1><p>That page doesn't exist.</p><a class="btn btn-primary" href="#/">Go home</a></div>`;
 }
@@ -374,6 +427,8 @@ const routes = [
   [/^\/lesson\/([\w-]+)$/, viewLesson, 'home'],
   [/^\/saved$/, viewSaved, 'saved'],
   [/^\/changelog$/, viewChangelog, 'changelog'],
+  [/^\/infographics$/, viewInfographics, 'infographics'],
+  [/^\/infographic\/([\w-]+)$/, viewInfographic, 'infographics'],
 ];
 
 async function route({ keepScroll = false } = {}) {
@@ -383,6 +438,8 @@ async function route({ keepScroll = false } = {}) {
   const params = re ? path.match(re).slice(1) : [];
 
   render(main, await view(...params));
+  main.querySelectorAll('canvas[data-infographic]').forEach(canvas =>
+    renderInfographic(canvas, { mod: state.moduleById.get(canvas.dataset.infographic), version: state.version, siteUrl: siteUrl() }));
 
   document.querySelectorAll('[data-nav]').forEach(a => {
     if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page');
@@ -420,6 +477,8 @@ main.addEventListener('click', event => {
   } else if (action === 'dismiss-banner') {
     acknowledgeVersion();
     el.closest('.banner')?.remove();
+  } else if (action === 'download-infographic' || action === 'copy-infographic') {
+    shareInfographic(action, id, el);
   } else if (action === 'reset-progress') {
     if (confirm('Clear all practiced and saved lessons in this browser?')) {
       state.store.practiced = {};
@@ -429,6 +488,27 @@ main.addEventListener('click', event => {
     }
   }
 });
+
+async function shareInfographic(action, id, button) {
+  const canvas = main.querySelector(`canvas[data-infographic="${CSS.escape(id)}"]`);
+  const label = button.textContent;
+  try {
+    if (action === 'copy-infographic') {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': canvasToBlob(canvas) })]);
+      button.textContent = '✓ Copied';
+    } else {
+      const url = URL.createObjectURL(await canvasToBlob(canvas));
+      const a = Object.assign(document.createElement('a'), { href: url, download: `ascendant-${id}-v${state.version}.png` });
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      button.textContent = '✓ Downloaded';
+    }
+  } catch (err) {
+    console.error(err);
+    button.textContent = 'Something went wrong';
+  }
+  setTimeout(() => { button.textContent = label; }, 2000);
+}
 
 document.addEventListener('keydown', event => {
   if (event.target.closest?.('input, textarea, select') || event.metaKey || event.ctrlKey || event.altKey) return;

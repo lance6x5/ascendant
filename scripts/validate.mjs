@@ -1,8 +1,12 @@
 #!/usr/bin/env node
 // Checks content and version bookkeeping. Runs locally (`npm run validate`) and in CI.
+//   --next X.Y.Z   (used by release.mjs) lessons not yet released must have "since": "X.Y.Z"
 
-import { SEMVER_RE, compareVersions } from '../assets/js/semver.js';
-import { readJSON, readText, parseChangelog, cacheBustedFiles, CACHE_BUST_RE } from './lib/project.mjs';
+import { SEMVER_RE, compareVersions, bumpVersion } from '../assets/js/semver.js';
+import { readJSON, readText, parseChangelog, hasEntries, cacheBustedFiles, CACHE_BUST_RE } from './lib/project.mjs';
+
+const nextArg = process.argv.indexOf('--next');
+const nextVersion = nextArg > -1 ? process.argv[nextArg + 1] : null;
 
 const errors = [];
 const err = msg => errors.push(msg);
@@ -18,6 +22,7 @@ if (sections[0]?.version !== 'Unreleased') err('CHANGELOG.md: first section must
 const current = sections.find(s => s.version === meta.version);
 if (!current) err(`CHANGELOG.md: missing a "## [${meta.version}]" section for the current version`);
 else if (current.date !== meta.released) err(`CHANGELOG.md: ${meta.version} is dated ${current.date}, version.json says ${meta.released}`);
+const unreleasedHasEntries = sections[0]?.version === 'Unreleased' && hasEntries(sections[0].body);
 const released = sections.filter(s => s.version !== 'Unreleased');
 for (let i = 1; i < released.length; i++) {
   if (compareVersions(released[i - 1].version, released[i].version) <= 0) {
@@ -44,10 +49,18 @@ const requireFields = (obj, fields, where) => {
 };
 const checkSince = (since, where) => {
   if (!SEMVER_RE.test(since || '')) return err(`${where}: "since" must be a version like 1.2.0`);
-  if (compareVersions(since, meta.version) > 0) {
-    err(`${where}: since ${since} is newer than the current version ${meta.version}. Release first, or lower "since".`);
+  if (compareVersions(since, meta.version) <= 0) return;
+  // Content waiting for the next release: allowed only if it targets a version you could release next.
+  const candidates = nextVersion ? [nextVersion] : ['patch', 'minor', 'major'].map(l => bumpVersion(meta.version, l));
+  if (!unreleasedHasEntries) {
+    err(`${where}: since ${since} is newer than ${meta.version}, but [Unreleased] in CHANGELOG.md is empty. Describe the change there.`);
+  } else if (!candidates.includes(since)) {
+    err(`${where}: since ${since} should be ${candidates.join(' or ')} (the version this content will ship in)`);
+  } else {
+    pending.add(since);
   }
 };
+const pending = new Set();
 
 let lessonCount = 0;
 for (const moduleId of index.modules) {
@@ -58,6 +71,12 @@ for (const moduleId of index.modules) {
   if (mod.id !== moduleId) err(`${file}: id "${mod.id}" must match its file name / index entry "${moduleId}"`);
   requireFields(mod, ['title', 'icon', 'description', 'lessons'], file);
   checkSince(mod.since, file);
+  if (mod.infographic) {
+    const { title = mod.title, highlight } = mod.infographic;
+    if (highlight && !title.toLowerCase().includes(highlight.toLowerCase())) {
+      err(`${file}: infographic.highlight "${highlight}" does not appear in its title "${title}"`);
+    }
+  }
 
   for (const [i, lesson] of (mod.lessons || []).entries()) {
     const where = `${file} lesson #${i + 1} (${lesson.id || '?'})`;
@@ -86,4 +105,5 @@ if (errors.length) {
   console.error(`\n${errors.length} problem(s) found.`);
   process.exit(1);
 }
-console.log(`✓ v${meta.version}: ${index.modules.length} modules, ${lessonCount} lessons, ${scenarioIds.size} scenarios. All good.`);
+const pendingNote = pending.size ? ` (includes content pending release as v${[...pending].join(', v')})` : '';
+console.log(`✓ v${meta.version}: ${index.modules.length} modules, ${lessonCount} lessons, ${scenarioIds.size} scenarios${pendingNote}. All good.`);

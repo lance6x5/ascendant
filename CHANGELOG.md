@@ -7,6 +7,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
+### Added
+- Module **Run Meetings That Matter** (6 lessons, 2 practice scenarios).
+- **Infographics**: a shareable one-page poster for every module, generated from its lessons. Download as PNG or copy to the clipboard.
+- New **Infographics** page in the main navigation, plus a "View infographic" button on each module.
+- Optional `infographic` settings in module files (`title`, `highlight`, `subtitle`), checked by `npm run validate`.
+
 ## [1.0.0] - 2026-12-02
 
 ### Added

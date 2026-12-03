@@ -12,7 +12,7 @@ Each lesson has:
 - **Try saying**: exact words to use. `[placeholders]` are highlighted.
 - **Do this week**: one small action.
 
-Each module also has **practice scenarios** ("what would you do?"). Visitors can mark lessons as practiced or save them. Progress is stored in their browser's `localStorage`.
+Each module also has **practice scenarios** ("what would you do?") and a shareable **infographic**: a one-page poster generated from its lessons, which visitors can download as PNG or copy to the clipboard. Visitors can mark lessons as practiced or save them. Progress is stored in their browser's `localStorage`.
 
 ---
 
@@ -45,6 +45,8 @@ assets/js/app.js            Router, views, progress tracking
 assets/js/html.js           Safe HTML templating helpers
 assets/js/markdown.js       Tiny Markdown renderer for the in-app changelog
 assets/js/semver.js         Version compare/bump (shared with Node scripts)
+assets/js/infographic.js    Draws each module's poster on a <canvas>
+assets/favicon.svg          Logo / browser-tab icon
 content/index.json          Ordered list of modules
 content/modules/*.json      One file per module: lessons + scenarios
 version.json                ← single source of truth for the app version
@@ -103,6 +105,21 @@ Ascendant uses **[Semantic Versioning](https://semver.org/)**: `MAJOR.MINOR.PATC
 
 **Add a module:** create `content/modules/<id>.json` with the same structure as an existing one, then add `<id>` to `content/index.json`.
 
+**Customize the infographic (optional):** add to the module file:
+
+```json
+"infographic": {
+  "title": "How to Run Meetings That Actually Matter",
+  "highlight": "Matter",
+  "subtitle": "6 habits that make every meeting worth the time"
+}
+```
+
+- `highlight` is the word(s) drawn in red. It must appear in `title`.
+- Each tip on the poster uses the lesson's `title`, `summary` and first `try` script, so keep those short.
+- Without this block, the poster uses the module title.
+- Check the result on the **Infographics** page.
+
 **Add a scenario:** append to `scenarios` in a module. Exactly one option must have `"correct": true`.
 
 ### 2. Log it in the changelog
@@ -128,7 +145,7 @@ npm run release -- minor
 ```
 
 Use `patch`, `minor` or `major`. Add `--dry-run` to preview. This:
-- validates content,
+- validates content, including that new lessons' `since` matches the version being released,
 - bumps `version.json` and stamps today's date,
 - moves the `[Unreleased]` notes into a new `## [X.Y.Z] - YYYY-MM-DD` section,
 - updates every `?v=` cache-busting string.

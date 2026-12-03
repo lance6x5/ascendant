@@ -3,6 +3,11 @@
   "title": "Get Noticed by Senior Leaders",
   "icon": "🎯",
   "description": "Six habits that make your work visible for the right reasons — so people advocate for you in rooms you're not in.",
+  "infographic": {
+    "title": "How to Get Noticed by Senior Leaders",
+    "highlight": "Noticed",
+    "subtitle": "6 habits that make your best work visible"
+  },
   "credit": {
     "text": "Inspired by Dora Vanourek's \"How to Stop Being Overlooked by Senior Leaders\""
   },
@@ -18,7 +23,11 @@
         "Quick headline for this week: [result]. That puts us [ahead of / on track for] [goal]."
       ],
       "action": "End your next status update with one sentence in the \"result → impact\" format. Notice whether your manager repeats it.",
-      "tags": ["visibility", "managing-up", "communication"],
+      "tags": [
+        "visibility",
+        "managing-up",
+        "communication"
+      ],
       "since": "1.0.0"
     },
     {
@@ -31,7 +40,11 @@
         "I'd like to go with [option]. The main trade-off is [risk], and here's how I'd handle it."
       ],
       "action": "Rewrite the first sentence of your next email or Slack message to a leader so it states your recommendation or ask.",
-      "tags": ["visibility", "communication", "decisions"],
+      "tags": [
+        "visibility",
+        "communication",
+        "decisions"
+      ],
       "since": "1.0.0"
     },
     {
@@ -44,7 +57,11 @@
         "Before I bring this to the wider group — what would make you uncomfortable about [proposal]?"
       ],
       "action": "Pick one upcoming decision and book a 10-minute pre-meeting with the most influential person involved.",
-      "tags": ["visibility", "influence", "decisions"],
+      "tags": [
+        "visibility",
+        "influence",
+        "decisions"
+      ],
       "since": "1.0.0"
     },
     {
@@ -57,7 +74,11 @@
         "The biggest risk is [risk]. If it happens, our fallback is [plan]."
       ],
       "action": "Before your next update, write down: \"What will they want to know next?\" Answer it in the update itself.",
-      "tags": ["visibility", "communication", "ownership"],
+      "tags": [
+        "visibility",
+        "communication",
+        "ownership"
+      ],
       "since": "1.0.0"
     },
     {
@@ -70,7 +91,11 @@
         "What's the one thing on your list you'd most like off it this quarter?"
       ],
       "action": "List the three problems your manager mentions most often. Choose one piece you can own and tell them by Friday.",
-      "tags": ["visibility", "ownership", "managing-up"],
+      "tags": [
+        "visibility",
+        "ownership",
+        "managing-up"
+      ],
       "since": "1.0.0"
     },
     {
@@ -83,7 +108,11 @@
         "I'd love the chance to present the [project] findings myself — would that work for the next [meeting]?"
       ],
       "action": "Identify the next review where your work is on the agenda and ask your manager for a speaking slot.",
-      "tags": ["visibility", "presence", "managing-up"],
+      "tags": [
+        "visibility",
+        "presence",
+        "managing-up"
+      ],
       "since": "1.0.0"
     }
   ],

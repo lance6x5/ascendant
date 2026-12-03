@@ -3,6 +3,11 @@
   "title": "Communicate Up Clearly",
   "icon": "📣",
   "description": "Make every update, email, and escalation easy for busy leaders to read, trust, and act on.",
+  "infographic": {
+    "title": "How to Communicate Up Clearly",
+    "highlight": "Clearly",
+    "subtitle": "5 habits busy leaders will thank you for"
+  },
   "since": "1.0.0",
   "lessons": [
     {
@@ -15,7 +20,11 @@
         "TL;DR: [one-line status]. Details below if useful."
       ],
       "action": "Rewrite your next weekly update so the first three sentences follow What / So what / Now what.",
-      "tags": ["communication", "managing-up", "writing"],
+      "tags": [
+        "communication",
+        "managing-up",
+        "writing"
+      ],
       "since": "1.0.0"
     },
     {
@@ -28,7 +37,11 @@
         "Not a fire yet, but I want you to hear it from me first: [risk]."
       ],
       "action": "Think of one thing that's slipping quietly. Tell your manager this week using the heads-up / plan / need format.",
-      "tags": ["communication", "trust", "ownership"],
+      "tags": [
+        "communication",
+        "trust",
+        "ownership"
+      ],
       "since": "1.0.0"
     },
     {
@@ -41,7 +54,10 @@
         "Ask: Can you approve [X] by [date]? Context is below."
       ],
       "action": "Before sending your next important email, check that the subject line and first sentence alone tell the reader what you need.",
-      "tags": ["communication", "writing"],
+      "tags": [
+        "communication",
+        "writing"
+      ],
       "since": "1.0.0"
     },
     {
@@ -54,7 +70,11 @@
         "Since the change, [metric] moved from [before] to [after]."
       ],
       "action": "Pick your most recent accomplishment and attach one number to it. Use it in your next update.",
-      "tags": ["communication", "impact", "visibility"],
+      "tags": [
+        "communication",
+        "impact",
+        "visibility"
+      ],
       "since": "1.0.0"
     },
     {
@@ -67,7 +87,11 @@
         "Here's what I know for sure: [fact]. The part I need to check is [gap]. Answer by [time]."
       ],
       "action": "Next time you're unsure in a meeting, use the line above, then follow up before the deadline you gave.",
-      "tags": ["communication", "trust", "presence"],
+      "tags": [
+        "communication",
+        "trust",
+        "presence"
+      ],
       "since": "1.0.0"
     }
   ],

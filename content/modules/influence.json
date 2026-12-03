@@ -3,6 +3,11 @@
   "title": "Build Influence Without Authority",
   "icon": "🤝",
   "description": "Get things done across teams, disagree productively, and build the relationships that open doors.",
+  "infographic": {
+    "title": "How to Build Influence Without Authority",
+    "highlight": "Influence",
+    "subtitle": "5 ways to get things done across teams"
+  },
   "since": "1.0.0",
   "lessons": [
     {
@@ -15,7 +20,11 @@
         "What would [stakeholder] need to see to support this?"
       ],
       "action": "For your current top project, write three lists: Decides / Influences / Affected. Reach out to one name you've been skipping.",
-      "tags": ["influence", "strategy", "relationships"],
+      "tags": [
+        "influence",
+        "strategy",
+        "relationships"
+      ],
       "since": "1.0.0"
     },
     {
@@ -28,7 +37,11 @@
         "I argued for a different approach, but I'm fully behind this. Here's how I'll help it succeed."
       ],
       "action": "If there's a decision you disagree with, ask for a private 1:1 to share your view. Bring one data point.",
-      "tags": ["influence", "decisions", "trust"],
+      "tags": [
+        "influence",
+        "decisions",
+        "trust"
+      ],
       "since": "1.0.0"
     },
     {
@@ -41,7 +54,11 @@
         "I want to make sure [leader] knows [name] did [X]. It made a real difference."
       ],
       "action": "This week, credit one person by name, with specifics, in a channel or meeting where leaders will see it.",
-      "tags": ["influence", "relationships", "visibility"],
+      "tags": [
+        "influence",
+        "relationships",
+        "visibility"
+      ],
       "since": "1.0.0"
     },
     {
@@ -54,7 +71,11 @@
         "Is there anything my team does that makes your life harder? I'd genuinely like to know."
       ],
       "action": "Schedule one no-agenda chat with someone on a team you depend on.",
-      "tags": ["influence", "relationships", "networking"],
+      "tags": [
+        "influence",
+        "relationships",
+        "networking"
+      ],
       "since": "1.0.0"
     },
     {
@@ -67,7 +88,11 @@
         "Is there a project on your radar where I could help and stretch at the same time?"
       ],
       "action": "Name one senior person who has seen your best work. Share your career goal with them in your next conversation.",
-      "tags": ["influence", "career", "relationships"],
+      "tags": [
+        "influence",
+        "career",
+        "relationships"
+      ],
       "since": "1.0.0"
     }
   ],

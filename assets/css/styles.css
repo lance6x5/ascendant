@@ -159,6 +159,13 @@ main { flex: 1; padding-top: 32px; padding-bottom: 48px; }
 .option.wrong { background: var(--accent-soft); border-color: var(--accent); }
 .option .feedback { display: block; margin-top: 6px; font-size: .9rem; color: var(--ink-soft); }
 
+/* Infographics */
+canvas.infographic { display: block; width: 100%; height: auto; }
+canvas.infographic.full { max-width: 760px; margin: 0 auto; padding: 0; overflow: hidden; }
+.infographic-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.infographic-card canvas.thumb { aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--border); }
+.infographic-card h3 { font-size: 1rem; }
+
 /* Changelog (rendered Markdown) */
 .markdown h2 { margin-top: 1.6em; padding-top: 1em; border-top: 1px solid var(--border); }
 .markdown h2:first-of-type { border-top: none; padding-top: 0; margin-top: .5em; }

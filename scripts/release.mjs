@@ -7,10 +7,11 @@
 //   npm run release -- major        restructures that reset progress / change lesson ids
 //   add --dry-run to preview without writing files
 
+import { execFileSync } from 'node:child_process';
 import { bumpVersion } from '../assets/js/semver.js';
 import {
   readJSON, writeJSON, readText, writeText, parseChangelog, hasEntries,
-  cacheBustedFiles, CACHE_BUST_RE,
+  cacheBustedFiles, CACHE_BUST_RE, ROOT,
 } from './lib/project.mjs';
 
 const args = process.argv.slice(2);
@@ -24,6 +25,14 @@ if (!['major', 'minor', 'patch'].includes(level)) {
 
 const meta = await readJSON('version.json');
 const next = bumpVersion(meta.version, level);
+// Validate first, requiring any not-yet-released content to be tagged with the version we're cutting.
+try {
+  execFileSync(process.execPath, ['scripts/validate.mjs', '--next', next], { stdio: 'inherit', cwd: ROOT });
+} catch {
+  console.error(`\nFix the problems above before releasing ${next}.`);
+  process.exit(1);
+}
+
 const today = new Date().toLocaleDateString('en-CA'); // local YYYY-MM-DD
 
 // --- CHANGELOG.md ---
