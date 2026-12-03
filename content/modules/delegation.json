@@ -1,0 +1,149 @@
+{
+  "id": "delegation",
+  "title": "Delegate and Empower Others",
+  "icon": "🤲",
+  "description": "Hand work off in a way that grows people and frees you up: pick the right person, set clear outcomes, support without hovering, and share the credit.",
+  "infographic": {
+    "title": "How to Delegate and Empower Others",
+    "highlight": "Empower",
+    "subtitle": "6 habits for letting go and lifting others up",
+    "scene": "delegation"
+  },
+  "since": "1.20.0",
+  "lessons": [
+    {
+      "id": "dg-outcomes-not-tasks",
+      "title": "Delegate outcomes, not just tasks",
+      "highlight": "outcomes",
+      "summary": "A task list makes people followers. A clear outcome makes them owners.",
+      "why": "When you hand over only steps, you stay the thinker and they stay the doer, so you remain the bottleneck. Handing over the result you want, and why it matters, lets them decide how to get there and bring their own ideas. It stretches them, saves you follow-up questions and usually gets a better result.",
+      "try": [
+        "What I need is [outcome] by [date], because [reason]. How you get there is up to you.",
+        "Here's the goal and the constraints. What's your plan?"
+      ],
+      "action": "Choose one task you do repeatedly, and write it as an outcome with a reason and a deadline, ready to hand to someone.",
+      "tags": ["delegation", "leadership", "ownership"],
+      "art": { "scene": "presenting", "icon": "target" },
+      "since": "1.20.0"
+    },
+    {
+      "id": "dg-right-person",
+      "title": "Choose the right person for the job",
+      "highlight": "right person",
+      "summary": "Match the work to someone's skills and their growth goals, not just whoever is free.",
+      "why": "Delegating to the person with spare time is easy, but it often misses a chance to grow someone or hands a stretch task to someone who isn't ready. Ask who has the skill, who wants the experience and who has capacity. The best handoffs serve both the task and the person's development.",
+      "try": [
+        "I thought of you for this because [strength / goal]. Would you be interested?",
+        "This would stretch you in [skill]. How does that sound?"
+      ],
+      "action": "List your team members and one growth goal for each. Match one upcoming task to someone's goal.",
+      "tags": ["delegation", "leadership", "people"],
+      "art": { "scene": "meeting", "icon": "people" },
+      "since": "1.20.0"
+    },
+    {
+      "id": "dg-context-and-boundaries",
+      "title": "Give context and clear boundaries",
+      "highlight": "boundaries",
+      "summary": "People can only own what they understand. Share the why, the limits and what \"done\" looks like.",
+      "why": "Vague delegation produces rework and surprise. A short brief covers the purpose, the quality bar, the deadline, the budget or authority they have, and when to check in. Clear boundaries make people more confident to act, because they know exactly how far they can go without asking.",
+      "try": [
+        "Here's the background, what good looks like, and what you can decide on your own.",
+        "Please check with me before [decision], but go ahead on everything else."
+      ],
+      "action": "Next time you delegate, write a five-line brief: purpose, outcome, deadline, authority and check-in date.",
+      "tags": ["delegation", "communication", "trust"],
+      "art": { "scene": "manager-desk", "icon": "list" },
+      "since": "1.20.0"
+    },
+    {
+      "id": "dg-match-oversight",
+      "title": "Match your oversight to their readiness",
+      "highlight": "readiness",
+      "summary": "New to the task means more guidance. Experienced means more space. Adjust, don't hover.",
+      "why": "Too much oversight smothers capable people, and too little leaves newer people stranded. Judge readiness on skill and confidence for this particular task, then set the check-in rhythm to match: closer at first, lighter as trust builds. Naming the plan up front keeps it from feeling like micromanagement.",
+      "try": [
+        "Since this is new, let's check in on Tuesday and Thursday, and then you run with it.",
+        "You've done this well before, so I'll stay out of the way until the review."
+      ],
+      "action": "For each task you've delegated, note whether it needs more guidance or more space, and adjust your next check-in.",
+      "tags": ["delegation", "leadership", "coaching"],
+      "art": { "scene": "stairs", "icon": "up" },
+      "since": "1.20.0"
+    },
+    {
+      "id": "dg-let-go-of-how",
+      "title": "Let go of how it gets done",
+      "highlight": "Let go",
+      "summary": "Different isn't wrong. If the outcome is right, the method is theirs.",
+      "why": "The hardest part of delegating is watching someone do it differently from how you would. Stepping in too early robs them of ownership and teaches them to wait for you. Unless there's a real risk, let them find their own path, and if you do have a strong view, offer it as a suggestion, not an instruction.",
+      "try": [
+        "I'd probably do it another way, but your approach could work. Let's see how it goes.",
+        "Here's one idea if it's useful. You're the one closest to it, so you decide."
+      ],
+      "action": "The next time you want to redo something someone did, ask yourself: is the result wrong, or just different?",
+      "tags": ["delegation", "trust", "ownership"],
+      "art": { "scene": "hallway", "icon": "check" },
+      "since": "1.20.0"
+    },
+    {
+      "id": "dg-credit-and-learn",
+      "title": "Give credit and learn from the result",
+      "highlight": "credit",
+      "summary": "Publicly credit the person who did the work, and debrief what you both learned.",
+      "why": "People repeat what they're recognized for, and they remember who made them look good. Naming their contribution to your own leaders builds their reputation and your standing as someone who develops talent. A short debrief, what worked, what to change, turns every handoff into a lesson and makes the next one smoother.",
+      "try": [
+        "This was [name]'s work, and it's the reason we [result].",
+        "What went well, what would you do differently, and what can I do to support you better next time?"
+      ],
+      "action": "Give specific credit to someone in front of your own manager this week, and then ask them for a five-minute debrief.",
+      "tags": ["delegation", "recognition", "leadership"],
+      "art": { "scene": "spotlight", "icon": "heart" },
+      "since": "1.20.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dg-sc-redo-work",
+      "prompt": "You delegated a report. It arrives structured differently from how you'd do it, but it answers the question well. Your instinct is to rewrite it.",
+      "options": [
+        {
+          "text": "Rewrite it quietly so it's the way you like it.",
+          "correct": false,
+          "feedback": "It undermines their ownership and teaches them that their way doesn't count. They won't take initiative next time."
+        },
+        {
+          "text": "Check the result against the outcome, give any real feedback as suggestions, and thank them for the work.",
+          "correct": true,
+          "feedback": "You judge by the outcome, respect their approach and keep their confidence intact."
+        },
+        {
+          "text": "Send it back with a long list of changes to match your style.",
+          "correct": false,
+          "feedback": "Style edits feel like micromanagement. Focus on what actually matters."
+        }
+      ]
+    },
+    {
+      "id": "dg-sc-overloaded",
+      "prompt": "You're drowning in work. A capable teammate has capacity and wants to grow, but you haven't delegated anything because \"it's quicker to do it myself\".",
+      "options": [
+        {
+          "text": "Keep doing it all. Handing off would take too long to explain.",
+          "correct": false,
+          "feedback": "A short brief now saves hours later, and you stay the bottleneck if you never hand anything off."
+        },
+        {
+          "text": "Pick one recurring task, write a short brief with the outcome and limits, and agree on a check-in.",
+          "correct": true,
+          "feedback": "It frees your time, grows your teammate and builds the habit of delegating well."
+        },
+        {
+          "text": "Hand over a large project without any context and hope for the best.",
+          "correct": false,
+          "feedback": "Dumping work with no context sets people up to fail. Start with a clear, small handoff."
+        }
+      ]
+    }
+  ]
+}

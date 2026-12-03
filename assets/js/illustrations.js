@@ -450,6 +450,17 @@ const SCENES = {
     plant(ctx, 360, 332, 0.7);
   },
 
+  delegation(ctx) {
+    wall(ctx);
+    floor(ctx, 336);
+    checklist(ctx, 38, 58, 158, 3, 'check', P.teal);
+    bubble(ctx, 226, 34, 84, 54, { tail: 'left', icon: 'star' });
+    sparkle(ctx, 372, 96, 7, P.mustard);
+    person(ctx, { x: 246, y: 176, s: 0.85, skin: 0, hair: 3, style: 'long', shirt: P.teal, standing: true, arms: 'cup', holding: 'clipboard' });
+    person(ctx, { x: 342, y: 184, s: 0.8, skin: 2, hair: 2, style: 'short', shirt: P.mustard, standing: true, arms: 'down' });
+    plant(ctx, 76, 332, 0.7);
+  },
+
   feedback(ctx) {
     wall(ctx);
     windowView(ctx, 140, 36, 120, 100);

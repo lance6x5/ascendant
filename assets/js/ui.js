@@ -1,7 +1,7 @@
 // Chrome-level UI: light/dark theme toggle with a circular reveal, and a Ctrl+K command
 // palette. Self-contained (no imports) so it can be tested on its own.
 
-import { motionOK } from './motion.js?v=1.19.0';
+import { motionOK } from './motion.js?v=1.20.0';
 
 const THEME_KEY = 'ascendant-theme';
 

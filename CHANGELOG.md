@@ -7,6 +7,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-12-03
+
+### Added
+- Module **Delegate and Empower Others** (6 lessons, 2 practice scenarios): delegate outcomes not just tasks, choose the right person, give context and clear boundaries, match your oversight to their readiness, let go of how it gets done, and give credit and learn from the result.
+- Module illustration of one colleague handing a clipboard to another beside a checklist board.
+- Each lesson in the module has its own illustration and highlighted headline.
+
 ## [1.19.0] - 2026-12-03
 
 ### Added
