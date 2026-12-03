@@ -423,6 +423,21 @@ const SCENES = {
     plant(ctx, 350, 330, 0.8);
   },
 
+  'emotional-intelligence'(ctx) {
+    wall(ctx);
+    floor(ctx, 336);
+    thoughtCloud(ctx, 38, 40, 150, 104, 'heart');
+    circle(ctx, 150, 152, 8, P.cream);
+    circle(ctx, 162, 168, 5, P.cream);
+    bubble(ctx, 272, 70, 92, 60, { tail: 'left', icon: 'dots' });
+    sparkle(ctx, 236, 64, 8, P.mustard);
+    person(ctx, { x: 138, y: 198, s: 0.88, skin: 1, hair: 3, style: 'curly', shirt: P.plum, arms: 'down' });
+    person(ctx, { x: 288, y: 198, s: 0.88, skin: 0, hair: 0, style: 'short', shirt: P.teal, arms: 'down' });
+    desk(ctx, 284, 60, 340);
+    mug(ctx, 148, 256, P.red);
+    plant(ctx, 362, 330, 0.65);
+  },
+
   feedback(ctx) {
     wall(ctx);
     windowView(ctx, 140, 36, 120, 100);

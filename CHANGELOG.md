@@ -7,6 +7,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.17.0] - 2026-12-03
+
+### Added
+- Module **Build Emotional Intelligence** (6 lessons, 2 practice scenarios): notice your own emotions first, pause between trigger and response, read the room, ask before you assume how others feel, show empathy without rushing to fix, and manage your energy.
+- Module illustration of two colleagues, with a thought cloud holding a heart and a speech bubble.
+- Each lesson in the module has its own illustration and highlighted headline.
+
 ## [1.16.0] - 2026-12-03
 
 ### Added

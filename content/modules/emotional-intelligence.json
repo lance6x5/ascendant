@@ -1,0 +1,149 @@
+{
+  "id": "emotional-intelligence",
+  "title": "Build Emotional Intelligence",
+  "icon": "💞",
+  "description": "Understand your own emotions and other people's, and use that awareness to respond well, build trust and lead with empathy.",
+  "infographic": {
+    "title": "How to Build Emotional Intelligence at Work",
+    "highlight": "Emotional Intelligence",
+    "subtitle": "6 habits for reading yourself and the people around you",
+    "scene": "emotional-intelligence"
+  },
+  "since": "1.17.0",
+  "lessons": [
+    {
+      "id": "ei-notice-own-emotions",
+      "title": "Notice your own emotions first",
+      "highlight": "own emotions",
+      "summary": "You can't manage what you haven't noticed. Name what you feel before it steers what you do.",
+      "why": "Emotions shape tone, decisions and body language long before you realize it. People who can name what they feel, \"I'm anxious\" or \"I'm irritated\", gain a half-second of choice they wouldn't otherwise have. Naming a feeling also reduces its intensity, which is why it's the first skill in emotional intelligence.",
+      "try": [
+        "I'm noticing I feel [emotion] about this. Let me work out why before I respond.",
+        "Give me a moment. I want to answer this properly."
+      ],
+      "action": "Three times today, stop and name what you're feeling in one word. Note what triggered it.",
+      "tags": ["emotions", "self-awareness", "presence"],
+      "art": { "scene": "thinking", "icon": "cloud" },
+      "since": "1.17.0"
+    },
+    {
+      "id": "ei-pause-before-reacting",
+      "title": "Pause between trigger and response",
+      "highlight": "Pause",
+      "summary": "Between what happens and what you do, there's a gap. Widen it.",
+      "why": "Most regrettable replies are sent within a minute of a trigger. A short pause, one breath, a sip of water or \"let me think about that\", lets the thinking part of your brain catch up with the feeling part. You don't need to suppress anything. You just need enough time to choose your response.",
+      "try": [
+        "Let me take a moment to think about that and get back to you by [time].",
+        "I want to respond thoughtfully, so I'll write back this afternoon."
+      ],
+      "action": "Next time something irritates you in writing, wait ten minutes before replying, and reread your draft before sending.",
+      "tags": ["emotions", "self-control", "communication"],
+      "art": { "scene": "stop", "icon": "clock" },
+      "since": "1.17.0"
+    },
+    {
+      "id": "ei-read-the-room",
+      "title": "Read the room",
+      "highlight": "room",
+      "summary": "Notice mood, energy and unspoken tension before you decide what to say and how.",
+      "why": "Every group has a temperature: engaged, tired, anxious, skeptical. Reading it, from posture, tone and who's gone quiet, tells you whether to push on, slow down or check in. Leaders who adjust to the room get a hearing. Those who ignore it often find their message doesn't land, however good it is.",
+      "try": [
+        "I'm sensing some hesitation. What's on people's minds?",
+        "Before we go on, how is everyone feeling about this direction?"
+      ],
+      "action": "In your next meeting, spend two minutes just observing: who's engaged, who's withdrawn, and when the energy shifts.",
+      "tags": ["emotions", "empathy", "meetings"],
+      "art": { "scene": "meeting", "icon": "people" },
+      "since": "1.17.0"
+    },
+    {
+      "id": "ei-ask-dont-assume",
+      "title": "Ask before you assume how others feel",
+      "highlight": "Ask",
+      "summary": "A quiet colleague might be upset, focused or just thinking. The only way to know is to ask.",
+      "why": "We read other people through our own filter, and we're often wrong. Replacing a guess with a gentle, open question avoids misjudgments and shows genuine interest. It also makes people feel noticed, which builds trust faster than almost anything else.",
+      "try": [
+        "You've been quiet today. Is everything okay, or just heads-down?",
+        "How are you finding the pace of this project?"
+      ],
+      "action": "Check in with one colleague this week using an open question about how they're doing, then just listen.",
+      "tags": ["emotions", "empathy", "relationships"],
+      "art": { "scene": "one-on-one", "icon": "question", "icon2": "heart" },
+      "since": "1.17.0"
+    },
+    {
+      "id": "ei-empathy-without-fixing",
+      "title": "Show empathy without rushing to fix",
+      "highlight": "empathy",
+      "summary": "Most people want to be understood before they want to be advised.",
+      "why": "When someone shares a problem, the instinct is to solve it. But advice too early can feel like dismissal. Acknowledging the feeling first, \"that sounds really hard\", lets the person feel understood, and often they find their own answer. Offer solutions only once they've asked, or once you've checked they want them.",
+      "try": [
+        "That sounds really difficult. Do you want ideas, or would it help to just talk it through?",
+        "I can see why that's frustrating. Tell me more."
+      ],
+      "action": "In your next conversation where someone shares a problem, respond with understanding first and ask before offering advice.",
+      "tags": ["emotions", "empathy", "listening"],
+      "art": { "scene": "hallway", "icon": "heart", "icon2": "dots" },
+      "since": "1.17.0"
+    },
+    {
+      "id": "ei-manage-your-energy",
+      "title": "Manage your energy, not just your time",
+      "highlight": "energy",
+      "summary": "Your emotional state depends on your energy. Protect it so you can show up at your best.",
+      "why": "Tired, hungry, overloaded people have shorter fuses and less empathy. Noticing what drains and restores you, and planning hard conversations for when you're at your best, is part of emotional intelligence. Breaks, movement, sleep and boundaries aren't indulgences. They're how you stay steady for others.",
+      "try": [
+        "I do my best thinking in the morning. Could we have this conversation then?",
+        "I need a ten-minute break to reset, and then I can give this my full attention."
+      ],
+      "action": "Note when your energy peaks and dips this week, and move one demanding task to a peak time.",
+      "tags": ["emotions", "wellbeing", "habits"],
+      "art": { "scene": "desk", "icon": "up" },
+      "since": "1.17.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ei-sc-snappy-email",
+      "prompt": "You receive a curt email from a colleague that feels like a dig. You're angry, and your finger is hovering over Reply.",
+      "options": [
+        {
+          "text": "Fire back immediately while the point is fresh.",
+          "correct": false,
+          "feedback": "A reply sent in the heat of the moment rarely says what you'd say later. It often makes things worse."
+        },
+        {
+          "text": "Name the feeling to yourself, wait ten minutes, then reply calmly and ask what they meant.",
+          "correct": true,
+          "feedback": "You pause, notice what you feel, and check your assumption before responding. That's emotional intelligence in action."
+        },
+        {
+          "text": "Stew on it and say nothing, but avoid them from now on.",
+          "correct": false,
+          "feedback": "Suppressing the feeling and avoiding the person lets resentment grow. A calm conversation is better."
+        }
+      ]
+    },
+    {
+      "id": "ei-sc-struggling-teammate",
+      "prompt": "A usually cheerful teammate has been withdrawn all week. Your first thought is that they're unhappy with you.",
+      "options": [
+        {
+          "text": "Assume you've upset them and start avoiding them.",
+          "correct": false,
+          "feedback": "You're guessing, and avoidance makes things worse. There may be something completely unrelated going on."
+        },
+        {
+          "text": "Check in privately: \"You've seemed a bit quiet. How are you doing? No pressure to share.\"",
+          "correct": true,
+          "feedback": "An open, low-pressure question replaces assumption with understanding and shows you care."
+        },
+        {
+          "text": "Tell the team they've been moody lately.",
+          "correct": false,
+          "feedback": "That exposes them and judges rather than helps. Private, caring check-ins are better."
+        }
+      ]
+    }
+  ]
+}
