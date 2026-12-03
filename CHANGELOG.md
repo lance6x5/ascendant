@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.29.0] - 2026-12-03
+
+### Added
+- Module **Solve Problems at the Root** (5 lessons, 1 practice scenario): define the problem before solving it, ask why until you reach the cause, test your theory, fix the system not just the person, and close the loop so it doesn't come back.
+
 ## [1.28.0] - 2026-12-03
 
 ### Added

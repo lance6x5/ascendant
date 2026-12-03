@@ -1,0 +1,108 @@
+{
+  "id": "root-cause",
+  "title": "Solve Problems at the Root",
+  "icon": "🌱",
+  "description": "Stop fixing the same problem twice. Find what really causes issues, test your thinking and choose fixes that last.",
+  "infographic": {
+    "title": "How to Solve Problems at the Root",
+    "highlight": "Root",
+    "subtitle": "5 habits for fixing causes, not just symptoms",
+    "scene": "time-management"
+  },
+  "since": "1.29.0",
+  "lessons": [
+    {
+      "id": "rc-define-the-problem",
+      "title": "Define the problem before solving it",
+      "highlight": "problem",
+      "summary": "A vague problem gets a vague fix. State what's happening, where and how often.",
+      "why": "Teams often jump to solutions because the problem feels obvious. Describing what's happening, for whom, how often and what it costs reveals whether you're looking at the real issue or a symptom.",
+      "try": [
+        "What exactly is happening, who is affected, and how often does it occur?",
+        "If this problem disappeared tomorrow, what would be different?"
+      ],
+      "action": "Write one problem your team is facing as a single sentence with a who, what and how often.",
+      "tags": ["problem-solving", "analysis", "thinking"],
+      "since": "1.29.0"
+    },
+    {
+      "id": "rc-ask-why-five-times",
+      "title": "Ask why until you reach the cause",
+      "highlight": "cause",
+      "summary": "Each answer to \"why?\" uncovers another layer. Keep going until you find something you can change.",
+      "why": "The first explanation is usually the most visible, not the most important. Asking why several times, politely and with evidence, moves you from symptom to cause. Stop when the answer is something your team can actually act on.",
+      "try": [
+        "Why did that happen? And what caused that?",
+        "What would have prevented this from happening in the first place?"
+      ],
+      "action": "Take one recurring issue and ask why at least three times, writing each answer down.",
+      "tags": ["problem-solving", "analysis", "critical-thinking"],
+      "since": "1.29.0"
+    },
+    {
+      "id": "rc-test-your-theory",
+      "title": "Test your theory before committing",
+      "highlight": "theory",
+      "summary": "A plausible cause is still a guess. Check it against evidence before you build the fix.",
+      "why": "Teams that act on untested theories spend time fixing the wrong thing. A quick check, looking at data, reproducing the problem or running a small trial, confirms whether your cause is real before you invest.",
+      "try": [
+        "What evidence would show us this is really the cause?",
+        "Let's test this on one team for a week before we roll it out."
+      ],
+      "action": "For your current hypothesis, name one piece of evidence that would prove or disprove it, and go get it.",
+      "tags": ["problem-solving", "decisions", "analysis"],
+      "since": "1.29.0"
+    },
+    {
+      "id": "rc-fix-the-system",
+      "title": "Fix the system, not just the person",
+      "highlight": "system",
+      "summary": "When errors repeat, look at the process that allowed them before blaming individuals.",
+      "why": "Blaming a person for a mistake that a process made invites hiding problems. Asking what in the system made the error easy to make leads to fixes like checklists, clearer ownership or better tools that prevent the next one.",
+      "try": [
+        "What in our process made this easy to get wrong?",
+        "How can we make the right step the easy step next time?"
+      ],
+      "action": "After your next error or near miss, ask what in the process allowed it and change one thing.",
+      "tags": ["problem-solving", "ownership", "leadership"],
+      "since": "1.29.0"
+    },
+    {
+      "id": "rc-prevent-recurrence",
+      "title": "Close the loop so it doesn't come back",
+      "highlight": "back",
+      "summary": "A fix that nobody checks often slips away. Agree on how you'll confirm it worked.",
+      "why": "Problems return when fixes are announced and forgotten. Naming how you'll measure success and when you'll check, then actually checking, turns one-off firefighting into lasting improvement.",
+      "try": [
+        "How will we know in a month that this fix is working?",
+        "I'll check the numbers on [date] and share what I see with the team."
+      ],
+      "action": "For your next fix, set a date to verify it, and put that check on the calendar now.",
+      "tags": ["problem-solving", "accountability", "habits"],
+      "since": "1.29.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rc-sc-same-bug",
+      "prompt": "The same customer complaint has come in four times this month. Each time the team fixes the individual case and moves on.",
+      "options": [
+        {
+          "text": "Keep fixing each case as it arrives. It's faster.",
+          "correct": false,
+          "feedback": "You'll keep spending time on symptoms. The pattern is the signal that a root cause exists."
+        },
+        {
+          "text": "Pause to ask why it keeps happening, test the most likely cause, and fix the process that allows it.",
+          "correct": true,
+          "feedback": "Treating the pattern as the problem is how recurring issues finally stop."
+        },
+        {
+          "text": "Ask the team member who handled the most cases to be more careful.",
+          "correct": false,
+          "feedback": "Blaming an individual doesn't address a pattern that spans multiple people and cases."
+        }
+      ]
+    }
+  ]
+}
