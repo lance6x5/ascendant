@@ -182,6 +182,15 @@ npm run validate
 
 ---
 
+## XP, levels and achievements
+
+Visitors earn **10 XP per practiced lesson** and **5 XP the first time they pick a scenario's best answer**. XP drives a level (Newcomer → Ascendant) and unlocks achievements. All of it is stored in the visitor's browser, next to their progress.
+
+- **You don't need to do anything when you add content.** Levels are set as a share of the XP available (see `LEVELS` in `assets/js/game.js`), so reaching the top level always means finishing everything, however much content there is.
+- Because of that, a visitor's level can drop slightly when new lessons are released. Their XP and badges are never lost.
+- To add or change an achievement, edit `BADGES` in `assets/js/game.js`. Each has an `id` (never change one once published), an icon, a name, a description and a `test` over the visitor's stats.
+- "Reset my progress" clears XP, scenarios and badges.
+
 ## Credits
 
 The "Get Noticed by Senior Leaders" module is inspired by Dora Vanourek's *How to Stop Being Overlooked by Senior Leaders*. Lesson text is paraphrased and expanded.

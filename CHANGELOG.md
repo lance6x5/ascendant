@@ -7,6 +7,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-03
+
+### Added
+- **XP and levels**: earn 10 XP for each practiced lesson and 5 XP the first time you pick a scenario's best answer. Nine levels, from Newcomer to Ascendant, always reachable by finishing everything. A level card on the home page shows your level, XP and progress to the next, with an animated, shimmering bar. You get a celebration when you level up.
+- **Achievements**: 12 badges (first lesson, 10 / 25 / 50 lessons, every lesson, finishing a module or three, best answers in 5 and 15 scenarios, 3 and 7 day streaks, and one secret). They live on **My lessons**, with a celebration when you unlock one. Badges you already qualify for are unlocked quietly the first time you visit.
+- **Surprise me**: a button on the home page and an item in the Ctrl+K search that opens a random lesson you haven't practiced yet.
+- A hidden easter egg for anyone who knows an old, famous cheat code.
+- My lessons now shows your level, and best scenario answers are remembered between visits.
+
+### Changed
+- "Reset my progress" also clears XP, solved scenarios and badges.
+
 ## [1.20.0] - 2026-12-03
 
 ### Added

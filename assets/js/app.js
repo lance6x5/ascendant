@@ -1,11 +1,12 @@
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, withPlaceholders } from './html.js?v=1.20.0';
-import { renderMarkdown } from './markdown.js?v=1.20.0';
-import { compareVersions } from './semver.js?v=1.20.0';
-import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.20.0';
-import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES, themeNames } from './illustrations.js?v=1.20.0';
-import { enhance, transition, confetti, initGlobalMotion, motionOK, toast } from './motion.js?v=1.20.0';
-import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.20.0';
+import { html, raw, render, withPlaceholders } from './html.js?v=1.21.0';
+import { renderMarkdown } from './markdown.js?v=1.21.0';
+import { compareVersions } from './semver.js?v=1.21.0';
+import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.21.0';
+import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES, themeNames } from './illustrations.js?v=1.21.0';
+import { enhance, transition, confetti, initGlobalMotion, motionOK, toast } from './motion.js?v=1.21.0';
+import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.21.0';
+import { XP_PER_LESSON, XP_PER_SCENARIO, BADGES, earnedBadges, levelInfo, maxXP, xpFor } from './game.js?v=1.21.0';
 
 const STORAGE_KEY = 'ascendant';
 const main = document.getElementById('main');
@@ -26,9 +27,9 @@ const state = {
 function loadStore() {
   try {
     const data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-    return { practiced: {}, saved: {}, lastSeenVersion: null, ...data };
+    return { practiced: {}, saved: {}, solved: {}, badges: {}, konami: false, lastSeenVersion: null, ...data };
   } catch {
-    return { practiced: {}, saved: {}, lastSeenVersion: null };
+    return { practiced: {}, saved: {}, solved: {}, badges: {}, konami: false, lastSeenVersion: null };
   }
 }
 
@@ -303,6 +304,7 @@ function viewHome() {
           <div class="btn-row">
             <a class="btn btn-primary btn-lg magnetic" href="#/lesson/${next.id}">${practicedCount ? 'Continue learning' : 'Start learning'} →</a>
             <a class="btn btn-ghost btn-lg" href="#/infographics">🖼️ Browse infographics</a>
+            <button type="button" class="btn btn-ghost btn-lg" data-action="surprise">🎲 Surprise me</button>
           </div>
           <ul class="stats" aria-label="What's inside">
             <li><strong data-count="${state.modules.length}">${state.modules.length}</strong> modules</li>
@@ -335,6 +337,8 @@ function viewHome() {
         ${streakChip()}
         <a class="btn" href="#/saved">My lessons →</a>
       </section>
+
+      ${levelCard()}
 
       <section class="card tip" style="--accent-local:${lessonAccent(tip)}" aria-labelledby="tip-title">
         <a class="tip-art" href="#/lesson/${tip.id}" tabindex="-1">${artCanvas(`lesson:${tip.id}`, 150)}</a>
@@ -569,6 +573,12 @@ function answerScenario(scenarioId, optionIndex, button) {
   state.answers[scenarioId] = optionIndex;
   paintAnswer(card, sc, optionIndex);
   const right = sc.options[optionIndex].correct;
+  if (right && !state.store.solved[scenarioId]) {
+    const levelBefore = levelNow();
+    state.store.solved[scenarioId] = true;
+    saveStore();
+    celebrateProgress(levelBefore);
+  }
   if (right) confetti(button, 40);
   toast(right ? 'Best answer!' : 'Not quite. See why below.', right ? '🎯' : '💡');
 
@@ -691,9 +701,10 @@ function viewSaved() {
       ${pageHero({
         eyebrow: '📌 Your space',
         title: 'My lessons',
-        lead: `${practiced.length} practiced · ${saved.length} saved · ${state.lessons.length - practiced.length} to go`,
+        lead: `${practiced.length} practiced · ${saved.length} saved · ${state.lessons.length - practiced.length} to go · Level ${levelNow().number} ${levelNow().name}`,
         art: ring(pct, `${pct}% of lessons practiced`, { size: 150, sub: 'practiced' }),
       })}
+      ${badgesSection()}
       ${section('Saved for later', 'saved-title', saved, 'Nothing saved yet. Tap “Save for later” on any lesson.', 'module:communicating-up')}
       ${section('Practiced', 'practiced-title', practiced, 'Nothing practiced yet. Try one lesson this week.', 'module:owning-growth')}
       ${practiced.length || saved.length ? html`
@@ -771,6 +782,98 @@ function viewNotFound() {
     </div>`;
 }
 
+// ---------- XP, levels and achievements ----------
+
+const totalScenarios = () => state.modules.reduce((n, m) => n + (m.scenarios?.length || 0), 0);
+
+function gameStats() {
+  const scenarioIds = new Set(state.modules.flatMap(m => (m.scenarios || []).map(sc => sc.id)));
+  return {
+    practiced: state.lessons.filter(l => isPracticed(l.id)).length,
+    solved: Object.keys(state.store.solved).filter(id => scenarioIds.has(id)).length,
+    streak: learningStreak(),
+    modulesDone: state.modules.filter(m => m.lessons.every(l => isPracticed(l.id))).length,
+    totalLessons: state.lessons.length,
+    konami: Boolean(state.store.konami),
+  };
+}
+
+const levelNow = () => levelInfo(xpFor(gameStats()), maxXP({ lessons: state.lessons.length, scenarios: totalScenarios() }));
+
+// Records any newly earned badges. `silent` unlocks quietly (used on load for existing progress).
+function checkBadges({ silent = false } = {}) {
+  let changed = false;
+  for (const id of earnedBadges(gameStats())) {
+    if (state.store.badges[id]) continue;
+    state.store.badges[id] = new Date().toISOString();
+    changed = true;
+    if (!silent) {
+      const badge = BADGES.find(b => b.id === id);
+      confetti(null, 120);
+      toast(`Badge unlocked: ${badge.name}`, badge.icon);
+    }
+  }
+  if (changed) saveStore();
+}
+
+// Call after XP changes: announces a level-up, then any new badges.
+function celebrateProgress(levelBefore) {
+  const lv = levelNow();
+  if (lv.index > levelBefore.index) {
+    confetti(null, 300);
+    toast(`Level up! You're now a ${lv.name}`, lv.icon);
+  }
+  checkBadges();
+}
+
+function levelCard() {
+  const lv = levelNow();
+  return html`
+    <section class="card level-card" aria-label="Your level">
+      <div class="level-badge" aria-hidden="true"><span class="lb-icon">${lv.icon}</span><span class="lb-num">Lv ${lv.number}</span></div>
+      <div class="level-body">
+        <p class="eyebrow">Your level</p>
+        <h3>${lv.name}</h3>
+        <p class="muted">${lv.next
+          ? html`<strong data-count="${lv.xp}">${lv.xp}</strong> XP · ${lv.toNext} XP to ${lv.next.name} ${lv.next.icon}`
+          : html`<strong>${lv.xp}</strong> XP · Top level reached! 🚀`}</p>
+        <div class="progress xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv.pct}" aria-label="Progress to next level">
+          <span style="width:0" data-width="${lv.pct}%"></span>
+        </div>
+        <p class="xp-hint">+${XP_PER_LESSON} XP per lesson · +${XP_PER_SCENARIO} XP per best answer</p>
+      </div>
+      <a class="btn" href="#/saved">Achievements →</a>
+    </section>`;
+}
+
+function badgesSection() {
+  const earned = state.store.badges;
+  const unlocked = BADGES.filter(b => earned[b.id]).length;
+  return html`
+    <section aria-labelledby="badges-title">
+      ${sectionHead(html`Achievements <span class="muted">(${unlocked}/${BADGES.length})</span>`, 'badges-title')}
+      <ul class="badge-grid">
+        ${BADGES.map(b => {
+          const got = Boolean(earned[b.id]);
+          const hidden = b.secret && !got;
+          return html`
+            <li class="badge-tile ${got ? 'unlocked' : 'locked'}" title="${got ? `Unlocked ${new Date(earned[b.id]).toLocaleDateString()}` : (hidden ? 'A secret' : b.desc)}">
+              <span class="bt-icon" aria-hidden="true">${hidden ? '❔' : b.icon}</span>
+              <strong>${hidden ? 'Secret' : b.name}</strong>
+              <small>${hidden ? 'Hint: an old, famous cheat code' : b.desc}</small>
+              <span class="sr-only">${got ? '(unlocked)' : '(locked)'}</span>
+            </li>`;
+        })}
+      </ul>
+    </section>`;
+}
+
+function surpriseLesson() {
+  const unpracticed = state.lessons.filter(l => !isPracticed(l.id));
+  const pool = unpracticed.length ? unpracticed : state.lessons;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
 // ---------- Floating lesson actions ----------
 
 let stickyObserver = null;
@@ -820,7 +923,8 @@ function paletteItems() {
     return { title: l.title, href: `#/lesson/${l.id}`, icon: m.icon, sub: `Lesson · ${m.title} · ${l.summary}` };
   });
   const topics = tagCounts().map(([t, n]) => ({ title: `#${t}`, href: `#/tag/${t}`, icon: '🏷️', sub: `Topic · ${n} lessons` }));
-  return [...modules, ...pages, ...topics, ...lessons];
+  const surprise = { title: 'Surprise me', href: `#/lesson/${surpriseLesson().id}`, icon: '🎲', sub: 'Page · Open a random lesson', featured: true };
+  return [surprise, ...modules, ...pages, ...topics, ...lessons];
 }
 
 const showPalette = () => openPalette(paletteItems);
@@ -832,6 +936,24 @@ document.addEventListener('keydown', event => {
     event.preventDefault();
     if (!paletteIsOpen()) showPalette();
   }
+});
+
+// ---------- Easter egg ----------
+
+const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+let konamiPos = 0;
+
+document.addEventListener('keydown', event => {
+  if (event.target.closest?.('input, textarea, select')) return;
+  const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+  konamiPos = key === KONAMI[konamiPos] ? konamiPos + 1 : (key === KONAMI[0] ? 1 : 0);
+  if (konamiPos < KONAMI.length) return;
+  konamiPos = 0;
+  [0, 450, 900].forEach(delay => setTimeout(() => confetti(null, 300), delay));
+  toast('Secret unlocked! You have excellent taste in keyboards.', '🕹️');
+  state.store.konami = true;
+  checkBadges();
+  if (location.hash === '#/saved') route({ keepScroll: true });
 });
 
 // ---------- Hero illustration carousel ----------
@@ -919,6 +1041,7 @@ main.addEventListener('click', event => {
   const { action, id } = el.dataset;
 
   if (action === 'toggle-practiced') {
+    const levelBefore = levelNow();
     if (isPracticed(id)) delete state.store.practiced[id];
     else {
       state.store.practiced[id] = new Date().toISOString();
@@ -932,11 +1055,16 @@ main.addEventListener('click', event => {
         toast(milestone, '🏅');
       } else {
         confetti(el);
-        toast('Marked as practiced. Nice work!', '🎉');
+        toast(`Marked as practiced. +${XP_PER_LESSON} XP`, '🎉');
       }
     }
     saveStore();
+    if (isPracticed(id)) celebrateProgress(levelBefore);
     route({ keepScroll: true });
+  } else if (action === 'surprise') {
+    const pick = surpriseLesson();
+    toast(`Here's one to try: ${pick.title}`, '🎲');
+    location.hash = `#/lesson/${pick.id}`;
   } else if (action === 'toggle-saved') {
     if (isSaved(id)) {
       delete state.store.saved[id];
@@ -971,6 +1099,9 @@ main.addEventListener('click', event => {
     if (confirm('Clear all practiced and saved lessons in this browser?')) {
       state.store.practiced = {};
       state.store.saved = {};
+      state.store.solved = {};
+      state.store.badges = {};
+      state.store.konami = false;
       saveStore();
       toast('Progress reset', '↺');
       route();
@@ -1008,7 +1139,7 @@ main.addEventListener('mousemove', event => {
 });
 
 document.addEventListener('keydown', event => {
-  if (paletteIsOpen() || event.target.closest?.('input, textarea, select') || event.metaKey || event.ctrlKey || event.altKey) return;
+  if (paletteIsOpen() || konamiPos >= 4 || event.target.closest?.('input, textarea, select') || event.metaKey || event.ctrlKey || event.altKey) return;
   const dir = { ArrowLeft: 'prev', ArrowRight: 'next' }[event.key];
   const link = dir && main.querySelector(`[data-pager="${dir}"]`);
   if (link) location.hash = link.getAttribute('href');
@@ -1025,6 +1156,7 @@ window.addEventListener('hashchange', () => transition(() => route()));
     document.getElementById('open-palette').addEventListener('click', showPalette);
     document.getElementById('open-palette-mobile')?.addEventListener('click', showPalette);
     await loadContent();
+    checkBadges({ silent: true });
     document.getElementById('footer-version').textContent = `v${state.version}`;
     await route();
   } catch (err) {
