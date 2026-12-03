@@ -13,6 +13,7 @@
     {
       "id": "inf-stakeholder-map",
       "title": "Map your stakeholders",
+      "highlight": "stakeholders",
       "summary": "For any big initiative, know who decides, who influences the decider, and who is affected.",
       "why": "Good ideas stall when you pitch the wrong person or skip the one person whose quiet \"no\" kills everything. A quick map of deciders, influencers, and affected groups shows you who to talk to first, whose concerns to address, and where you need allies before you go public.",
       "try": [
@@ -25,11 +26,16 @@
         "strategy",
         "relationships"
       ],
+      "art": {
+        "scene": "presenting",
+        "icon": "people"
+      },
       "since": "1.0.0"
     },
     {
       "id": "inf-disagree-and-commit",
       "title": "Disagree early, then commit fully",
+      "highlight": "commit",
       "summary": "Push back in private, early, and with evidence. Once the call is made, back it in public.",
       "why": "Leaders value people who challenge their thinking, but only when it's constructive and well timed. Disagreeing in private avoids putting anyone on the defensive. Committing publicly once the decision is made shows maturity and makes it more likely you'll be heard next time.",
       "try": [
@@ -42,11 +48,17 @@
         "decisions",
         "trust"
       ],
+      "art": {
+        "scene": "one-on-one",
+        "icon": "exclaim",
+        "icon2": "check"
+      },
       "since": "1.0.0"
     },
     {
       "id": "inf-make-others-look-good",
       "title": "Make other people look good",
+      "highlight": "look good",
       "summary": "Generous, specific credit is one of the cheapest ways to build influence.",
       "why": "People remember who championed them. Publicly crediting a colleague's contribution, and naming exactly what they did, builds goodwill that comes back when you need help. It also shows leaders that you think beyond yourself, which is a core leadership trait.",
       "try": [
@@ -59,11 +71,16 @@
         "relationships",
         "visibility"
       ],
+      "art": {
+        "scene": "spotlight",
+        "icon": "heart"
+      },
       "since": "1.0.0"
     },
     {
       "id": "inf-relationships-before-needed",
       "title": "Build relationships before you need them",
+      "highlight": "relationships",
       "summary": "The worst time to meet a partner team is when you need a favor from them.",
       "why": "Cross-team work runs on trust, and trust takes repeated low-stakes contact to build. A 20-minute coffee chat with no agenda now makes the urgent ask later feel natural instead of transactional. Over time this network is also how you hear about opportunities early.",
       "try": [
@@ -76,11 +93,17 @@
         "relationships",
         "networking"
       ],
+      "art": {
+        "scene": "hallway",
+        "icon": "heart",
+        "icon2": "dots"
+      },
       "since": "1.0.0"
     },
     {
       "id": "inf-find-a-sponsor",
       "title": "Find a sponsor, not just a mentor",
+      "highlight": "sponsor",
       "summary": "Mentors talk to you. Sponsors talk about you, and spend their reputation to open doors.",
       "why": "Advice is valuable, but promotions and stretch assignments are decided in rooms you're not in. A sponsor is a senior person who has seen your work and is willing to put your name forward. You earn sponsorship by delivering for someone senior and making your goals clear to them.",
       "try": [
@@ -93,6 +116,10 @@
         "career",
         "relationships"
       ],
+      "art": {
+        "scene": "stairs",
+        "icon": "star"
+      },
       "since": "1.0.0"
     }
   ],

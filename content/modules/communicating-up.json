@@ -13,6 +13,7 @@
     {
       "id": "com-three-sentence-update",
       "title": "Use the three-sentence update",
+      "highlight": "three-sentence",
       "summary": "What happened, why it matters, what's next. If it doesn't fit in three sentences, it isn't clear yet.",
       "why": "Leaders read updates between meetings, often on a phone. A predictable shape — What / So what / Now what — lets them take in your status in seconds, and it forces you to decide what actually matters. Detail can go below the fold for anyone who wants it.",
       "try": [
@@ -25,11 +26,16 @@
         "managing-up",
         "writing"
       ],
+      "art": {
+        "scene": "desk",
+        "icon": "list"
+      },
       "since": "1.0.0"
     },
     {
       "id": "com-bad-news-early",
       "title": "Bring bad news early, with a plan",
+      "highlight": "early",
       "summary": "Leaders forgive problems. They don't forgive surprises.",
       "why": "Problems found late shrink your manager's options and make them look unprepared in front of their own boss. Raising a risk early, even before you're sure, gives everyone room to react. Pairing it with a proposed plan turns you from the bearer of bad news into the person handling it.",
       "try": [
@@ -42,11 +48,17 @@
         "trust",
         "ownership"
       ],
+      "art": {
+        "scene": "phone",
+        "icon": "exclaim",
+        "icon2": "check"
+      },
       "since": "1.0.0"
     },
     {
       "id": "com-write-for-skimmers",
       "title": "Write for the skimmer",
+      "highlight": "skimmer",
       "summary": "Assume your reader will only see the subject line and the first two lines. Put the ask there.",
       "why": "Senior inboxes are brutal. Messages that bury the ask in paragraph four get skimmed and forgotten. A subject line that states the action and deadline, plus a bolded ask up top, dramatically increases your response rate and makes you look organized.",
       "try": [
@@ -58,11 +70,16 @@
         "communication",
         "writing"
       ],
+      "art": {
+        "scene": "desk",
+        "icon": "mail"
+      },
       "since": "1.0.0"
     },
     {
       "id": "com-know-your-numbers",
       "title": "Know your numbers",
+      "highlight": "numbers",
       "summary": "\"It went well\" is an opinion. \"Cycle time dropped 30%\" is a fact leaders can use.",
       "why": "Leaders defend budgets and headcount with numbers. When you put your impact in measurable terms — time saved, cost avoided, revenue protected, errors reduced — you hand them something they can use in their own conversations. Even a rough estimate beats an adjective.",
       "try": [
@@ -75,11 +92,16 @@
         "impact",
         "visibility"
       ],
+      "art": {
+        "scene": "presenting",
+        "icon": "chart"
+      },
       "since": "1.0.0"
     },
     {
       "id": "com-i-dont-know",
       "title": "Say \"I don't know — I'll find out by…\"",
+      "highlight": "find out",
       "summary": "Guessing in front of leaders costs trust. A confident follow-up builds it.",
       "why": "Leaders quickly spot an improvised answer, and once they catch one, they discount everything else you say. Admitting what you don't know, along with a specific time you'll come back, shows integrity and reliability. The follow-up then becomes a second chance to be visible.",
       "try": [
@@ -92,6 +114,10 @@
         "trust",
         "presence"
       ],
+      "art": {
+        "scene": "calendar",
+        "icon": "clock"
+      },
       "since": "1.0.0"
     }
   ],

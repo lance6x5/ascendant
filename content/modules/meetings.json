@@ -13,6 +13,7 @@
     {
       "id": "mtg-should-it-be-a-meeting",
       "title": "Decide if it should be a meeting at all",
+      "highlight": "at all",
       "summary": "Meetings are for decisions and debate. Status updates and FYIs belong in writing.",
       "why": "Every meeting costs the combined time of everyone in the room. Leaders notice who respects that and who doesn't. If nothing needs live discussion, a short written update gets the same result faster, and people will take your meetings seriously when you do call them.",
       "try": [
@@ -20,12 +21,21 @@
         "What decision do we need to make together that we can't make async?"
       ],
       "action": "Look at your recurring meetings. Cancel, shorten, or replace one with a written update this week.",
-      "tags": ["meetings", "focus", "communication"],
+      "tags": [
+        "meetings",
+        "focus",
+        "communication"
+      ],
+      "art": {
+        "scene": "thinking",
+        "icon": "question"
+      },
       "since": "1.1.0"
     },
     {
       "id": "mtg-agenda-with-outcome",
       "title": "Send an agenda with the outcome you want",
+      "highlight": "outcome",
       "summary": "An agenda lists topics. A great agenda states what will be decided by the end.",
       "why": "When people know the goal in advance, they show up prepared, with data, opinions, and the right questions. Stating the outcome also gives you a clear test for whether the meeting succeeded, and makes it easy to end early once you reach it.",
       "try": [
@@ -33,12 +43,21 @@
         "Pre-read attached (5 min). We'll skip the walkthrough and go straight to discussion."
       ],
       "action": "For your next meeting invite, write one sentence starting \"By the end of this meeting we will…\"",
-      "tags": ["meetings", "preparation", "decisions"],
+      "tags": [
+        "meetings",
+        "preparation",
+        "decisions"
+      ],
+      "art": {
+        "scene": "notebook",
+        "icon": "target"
+      },
       "since": "1.1.0"
     },
     {
       "id": "mtg-invite-deciders",
       "title": "Invite the deciders, not the audience",
+      "highlight": "deciders",
       "summary": "Small rooms decide. Big rooms present. Keep the invite list to the people who must be there.",
       "why": "Every extra attendee makes it harder to have a candid conversation and reach a decision. Invite the people who decide, the people who have essential input, and the people who will do the work. Keep everyone else informed with notes, which they'll often prefer.",
       "try": [
@@ -46,12 +65,21 @@
         "Do you need to be in this one, or would a summary afterwards work better for you?"
       ],
       "action": "Remove at least one optional attendee from your next meeting, and promise them a recap instead.",
-      "tags": ["meetings", "decisions", "influence"],
+      "tags": [
+        "meetings",
+        "decisions",
+        "influence"
+      ],
+      "art": {
+        "scene": "meeting",
+        "icon": "people"
+      },
       "since": "1.1.0"
     },
     {
       "id": "mtg-protect-the-time",
       "title": "Protect the time with a parking lot",
+      "highlight": "time",
       "summary": "Tangents eat meetings. Capture them kindly so you can keep moving.",
       "why": "Most meetings run over because of one interesting side topic. Cutting someone off feels rude, but letting the tangent run costs everyone. A visible \"parking lot\" honors the point, keeps you on the agenda, and shows leaders you can run a room.",
       "try": [
@@ -59,12 +87,21 @@
         "We have 10 minutes left. Let's make sure we land the decision on [X]."
       ],
       "action": "In your next meeting, keep a visible parking lot and use it at least once.",
-      "tags": ["meetings", "presence", "focus"],
+      "tags": [
+        "meetings",
+        "presence",
+        "focus"
+      ],
+      "art": {
+        "scene": "calendar",
+        "icon": "clock"
+      },
       "since": "1.1.0"
     },
     {
       "id": "mtg-quiet-voices",
       "title": "Draw out the quiet voices",
+      "highlight": "quiet voices",
       "summary": "The best idea in the room often belongs to the person who hasn't spoken yet.",
       "why": "Meetings naturally favor the fastest and loudest talkers. Deliberately inviting quieter colleagues, especially people with relevant expertise, leads to better decisions and builds loyalty. It's also one of the clearest signs of leadership that senior people notice.",
       "try": [
@@ -72,12 +109,21 @@
         "Before we decide, let's hear from anyone who hasn't weighed in yet."
       ],
       "action": "Before your next meeting, pick one person whose view you'll explicitly invite, and do it.",
-      "tags": ["meetings", "influence", "leadership"],
+      "tags": [
+        "meetings",
+        "influence",
+        "leadership"
+      ],
+      "art": {
+        "scene": "meeting",
+        "icon": "bulb"
+      },
       "since": "1.1.0"
     },
     {
       "id": "mtg-owners-and-dates",
       "title": "End with owners and dates",
+      "highlight": "owners",
       "summary": "A meeting without clear next steps is just a conversation. Close the loop out loud, then in writing.",
       "why": "\"Let's follow up on that\" is where good decisions go to die. Saying who will do what by when, in the room, creates accountability. A short recap within 24 hours makes the decision real and makes you the person who gets things done.",
       "try": [
@@ -85,7 +131,15 @@
         "Recap: Decided [X]. Next steps: [owner] → [action] by [date]."
       ],
       "action": "Reserve the last 5 minutes of your next meeting for owners and dates, and send the recap the same day.",
-      "tags": ["meetings", "ownership", "communication"],
+      "tags": [
+        "meetings",
+        "ownership",
+        "communication"
+      ],
+      "art": {
+        "scene": "notebook",
+        "icon": "check"
+      },
       "since": "1.1.0"
     }
   ],

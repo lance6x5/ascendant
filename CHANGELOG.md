@@ -7,6 +7,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-02
+
+### Added
+- **Every lesson infographic is now unique.** Each of the 39 lessons has its own illustration, with a scene chosen to fit (presenting, 1:1, hallway chat, thinking, spotlight, checklist, calendar, phone, saying no, and more), a matching icon, and its own cast of people.
+- 13 lesson scene templates and 18 icons in the illustration engine.
+- 5 color themes (red, teal, plum, gold, blue) and 3 layouts (illustration beside the text, on the left, or as a large hero image), rotating so neighboring lessons never look alike.
+- Large lesson-number watermark and a highlighted headline word on each lesson poster.
+- Optional per-lesson `art` settings (`scene`, `icon`, `icon2`, `theme`, `layout`) and `highlight`, all checked by `npm run validate`. Lessons without `art` get a fitting scene picked from their title.
+
+### Fixed
+- Lesson infographics reused their module's illustration and colors, so lessons in the same module looked almost identical.
+
 ## [1.5.0] - 2026-12-02
 
 ### Added

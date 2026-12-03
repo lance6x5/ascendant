@@ -1,6 +1,7 @@
 // Flat-style office scenes for infographics, drawn with plain canvas calls (no image files,
 // so exported PNGs never get "tainted"). Each scene draws in a 400×400 box and is clipped
-// to a circle by drawScene(). Add a scene by writing a function and adding it to SCENES.
+// to a circle. Module posters use SCENES (one per module). Lesson posters use TEMPLATES,
+// which are filled in per lesson (icon, people, colors) so every lesson looks different.
 
 const P = {
   wall: '#f1e4cf', wallShade: '#e8d6ba', floor: '#d9c19d',
@@ -11,6 +12,7 @@ const P = {
   metal: '#cdd3dd', metalDark: '#aab2c0', screen: '#2d3753',
   leaf: '#4f8a5b', leafDark: '#3a6b45', pot: '#c8693f',
   pants: '#2a3550',
+  plum: '#7a3e65', blue: '#3f6fa8',
 };
 const SKIN = ['#f2c9a8', '#d39a6f', '#8f5b3c', '#e8b48c'];
 const HAIR = ['#2b2118', '#6b3e26', '#151515', '#b8732f'];
@@ -154,28 +156,7 @@ function bubble(ctx, x, y, w, h, { fill = P.cream, tail = 'left', icon = 'dots' 
   const tx = tail === 'left' ? x + 18 : x + w - 18;
   poly(ctx, [[tx - 8, y + h - 2], [tx + 8, y + h - 2], [tx + (tail === 'left' ? -10 : 10), y + h + 14]], fill);
   ctx.restore();
-  const cx = x + w / 2;
-  const cy = y + h / 2;
-  if (icon === 'dots') [-14, 0, 14].forEach(dx => circle(ctx, cx + dx, cy, 4.5, P.navy));
-  if (icon === 'check') line(ctx, [[cx - 12, cy], [cx - 3, cy + 9], [cx + 13, cy - 9]], P.teal, 6);
-  if (icon === 'lines') [[-12, 30], [0, 22], [12, 30]].forEach(([dy, lw]) => line(ctx, [[cx - lw / 2, cy + dy * 0.7], [cx + lw / 2, cy + dy * 0.7]], P.navy, 4));
-  if (icon === 'star') sparkle(ctx, cx, cy, 15, P.mustard);
-  if (icon === 'heart') {
-    ctx.beginPath();
-    ctx.moveTo(cx, cy + 10);
-    ctx.bezierCurveTo(cx - 20, cy - 4, cx - 8, cy - 18, cx, cy - 7);
-    ctx.bezierCurveTo(cx + 8, cy - 18, cx + 20, cy - 4, cx, cy + 10);
-    ctx.fillStyle = P.red;
-    ctx.fill();
-  }
-  if (icon === 'bulb') {
-    circle(ctx, cx, cy - 3, 11, P.mustard);
-    rr(ctx, cx - 6, cy + 7, 12, 8, 2, P.metalDark);
-  }
-  if (icon === 'mail') {
-    rr(ctx, cx - 18, cy - 12, 36, 24, 3, P.paper);
-    line(ctx, [[cx - 16, cy - 10], [cx, cy + 2], [cx + 16, cy - 10]], P.red, 3);
-  }
+  drawIcon(ctx, icon, x + w / 2, y + h / 2, Math.min(w, h) / 56);
 }
 function stairs(ctx) {
   const steps = 4;
@@ -221,11 +202,11 @@ function person(ctx, { x, y, s = 1, skin = 0, hair = 0, style = 'short', shirt =
   }
 
   // arms that hang behind the torso
-  if (['down', 'cup', 'point'].includes(arms)) {
+  if (['down', 'cup', 'point', 'raise'].includes(arms)) {
     rr(ctx, -50, 10, 17, 74, 9, shirt);
     circle(ctx, -41, 86, 8, SK);
   }
-  if (arms === 'down') {
+  if (arms === 'down' || arms === 'point-left') {
     rr(ctx, 33, 10, 17, 74, 9, shirt);
     circle(ctx, 41, 86, 8, SK);
   }
@@ -243,7 +224,10 @@ function person(ctx, { x, y, s = 1, skin = 0, hair = 0, style = 'short', shirt =
   }
   if (arms === 'cup') {
     rr(ctx, 8, 40, 40, 17, 8, shirt);                    // forearm across body
-    if (holding === 'clipboard') {
+    if (holding === 'phone') {
+      rr(ctx, -4, 14, 22, 38, 4, P.navy);
+      rr(ctx, -1, 18, 16, 28, 2, P.sky);
+    } else if (holding === 'clipboard') {
       rr(ctx, -14, 6, 36, 48, 4, P.woodTop);
       rr(ctx, -10, 12, 28, 38, 2, P.cream);
       rr(ctx, -2, 3, 12, 7, 2, P.metalDark);
@@ -255,14 +239,17 @@ function person(ctx, { x, y, s = 1, skin = 0, hair = 0, style = 'short', shirt =
     }
     circle(ctx, 10, 50, 7, SK);
   }
-  if (arms === 'point') {            // right arm raised up and to the right
+  // Raised arms: right arm up-right (point), near vertical (raise), or left arm up-left (point-left)
+  const raised = { point: [34, -2.3], raise: [34, -2.85], 'point-left': [-34, 2.3] }[arms];
+  if (raised) {
     ctx.save();
-    ctx.translate(34, 14);
-    ctx.rotate(-2.3);
+    ctx.translate(raised[0], 14);
+    ctx.rotate(raised[1]);
     rr(ctx, -8, 0, 17, 70, 9, shirt);
-    circle(ctx, 0, 74, 8, SK);
+    circle(ctx, 0, 74, arms === 'raise' ? 10 : 8, SK);
     ctx.restore();
   }
+
 
   ellipse(ctx, 0, -34, 22, 25, back ? HR : SK);          // head
   if (!back) {
@@ -389,36 +376,468 @@ const SCENES = {
 
 export const sceneNames = Object.keys(SCENES);
 
-/** Draws a scene clipped to a circle of diameter d centered at (cx, cy). */
-export function drawScene(ctx, name, cx, cy, d) {
-  const scene = SCENES[name] || SCENES.desk;
-  ctx.save();
-  // soft drop shadow under the medallion
-  ctx.shadowColor = 'rgba(29,42,68,.18)';
-  ctx.shadowBlur = 30;
-  ctx.shadowOffsetY = 10;
-  circle(ctx, cx, cy, d / 2, P.wall);
-  ctx.restore();
+// ---------- icons (bubbles, boards, badges) ----------
+// Each icon is drawn centered on (cx, cy) at roughly 40×40 × s.
 
+function star5(ctx, cx, cy, r, fill) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    const rad = i % 2 ? r * 0.45 : r;
+    ctx.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+  }
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+
+const ICONS = {
+  dots: (ctx, x, y) => [-14, 0, 14].forEach(dx => circle(ctx, x + dx, y, 4.5, P.navy)),
+  check: (ctx, x, y) => line(ctx, [[x - 13, y], [x - 3, y + 10], [x + 14, y - 10]], P.teal, 6),
+  lines: (ctx, x, y) => [[-9, 30], [0, 22], [9, 30]].forEach(([dy, lw]) => line(ctx, [[x - lw / 2, y + dy], [x + lw / 2, y + dy]], P.navy, 4)),
+  star: (ctx, x, y) => star5(ctx, x, y, 17, P.mustard),
+  heart: (ctx, x, y) => {
+    ctx.beginPath();
+    ctx.moveTo(x, y + 12);
+    ctx.bezierCurveTo(x - 22, y - 3, x - 9, y - 20, x, y - 7);
+    ctx.bezierCurveTo(x + 9, y - 20, x + 22, y - 3, x, y + 12);
+    ctx.fillStyle = P.red;
+    ctx.fill();
+  },
+  bulb: (ctx, x, y) => {
+    circle(ctx, x, y - 4, 12, P.mustard);
+    rr(ctx, x - 6, y + 7, 12, 9, 2, P.metalDark);
+    [[-20, -14, -14, -10], [20, -14, 14, -10], [0, -26, 0, -20]].forEach(([x1, y1, x2, y2]) => line(ctx, [[x + x1, y + y1], [x + x2, y + y2]], P.mustard, 3));
+  },
+  mail: (ctx, x, y) => {
+    rr(ctx, x - 19, y - 13, 38, 26, 3, P.paper);
+    ctx.strokeStyle = P.metalDark;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(x - 19, y - 13, 38, 26);
+    line(ctx, [[x - 17, y - 11], [x, y + 2], [x + 17, y - 11]], P.red, 3);
+  },
+  question: (ctx, x, y) => glyph(ctx, '?', x, y, P.red),
+  exclaim: (ctx, x, y) => glyph(ctx, '!', x, y, P.red),
+  target: (ctx, x, y) => {
+    circle(ctx, x, y, 17, P.red);
+    circle(ctx, x, y, 12, P.cream);
+    circle(ctx, x, y, 7, P.red);
+    line(ctx, [[x, y], [x + 18, y - 16]], P.navy, 3);
+    poly(ctx, [[x + 18, y - 16], [x + 12, y - 17], [x + 17, y - 11]], P.navy);
+  },
+  chart: (ctx, x, y) => [[-15, 12, P.teal], [-3, 20, P.mustard], [9, 30, P.red]].forEach(([dx, h, c]) => rr(ctx, x + dx, y + 14 - h, 9, h, 2, c)),
+  clock: (ctx, x, y) => clock(ctx, x, y, 14),
+  list: (ctx, x, y) => [-11, 0, 11].forEach((dy, i) => {
+    rr(ctx, x - 17, y + dy - 4, 8, 8, 2, i < 2 ? P.teal : P.metalDark);
+    line(ctx, [[x - 4, y + dy], [x + 17, y + dy]], P.navy, 3);
+  }),
+  up: (ctx, x, y) => {
+    line(ctx, [[x, y + 16], [x, y - 12]], P.teal, 6);
+    poly(ctx, [[x - 13, y - 6], [x, y - 20], [x + 13, y - 6]], P.teal);
+  },
+  stop: (ctx, x, y) => {
+    const pts = [];
+    for (let i = 0; i < 8; i++) {
+      const a = Math.PI / 8 + (i * Math.PI) / 4;
+      pts.push([x + Math.cos(a) * 18, y + Math.sin(a) * 18]);
+    }
+    poly(ctx, pts, P.red);
+    rr(ctx, x - 10, y - 3, 20, 6, 2, P.cream);
+  },
+  people: (ctx, x, y) => [[-14, P.teal], [14, P.mustard], [0, P.navy]].forEach(([dx, c]) => {
+    circle(ctx, x + dx, y - 6, 6, c);
+    rr(ctx, x + dx - 9, y + 2, 18, 12, [8, 8, 2, 2], c);
+  }),
+  calendar: (ctx, x, y) => {
+    rr(ctx, x - 17, y - 14, 34, 30, 4, P.paper);
+    rr(ctx, x - 17, y - 14, 34, 9, [4, 4, 0, 0], P.red);
+    rr(ctx, x + 2, y + 1, 8, 8, 2, P.mustard);
+  },
+  flag: (ctx, x, y) => {
+    line(ctx, [[x - 8, y + 16], [x - 8, y - 16]], P.navy, 3);
+    poly(ctx, [[x - 7, y - 16], [x + 15, y - 9], [x - 7, y - 2]], P.red);
+  },
+};
+
+function glyph(ctx, ch, x, y, color) {
+  ctx.font = '700 34px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = color;
+  ctx.fillText(ch, x, y + 2);
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+}
+
+export const iconNames = Object.keys(ICONS);
+
+function drawIcon(ctx, name, cx, cy, s = 1) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(s, s);
+  (ICONS[name] || ICONS.dots)(ctx, 0, 0);
+  ctx.restore();
+}
+
+// ---------- extra props for lesson scenes ----------
+
+function iconBoard(ctx, x, y, w, h, icon, frame = P.navy) {
+  rr(ctx, x - 6, y - 6, w + 12, h + 12, 8, frame);
+  rr(ctx, x, y, w, h, 5, P.cream);
+  drawIcon(ctx, icon, x + w / 2, y + h / 2, Math.min(w, h) / 46);
+}
+function easel(ctx, x, y, w, h, icon, frame) {
+  line(ctx, [[x + w * 0.2, y + h], [x + w * 0.1, y + h + 80]], P.wood, 6);
+  line(ctx, [[x + w * 0.8, y + h], [x + w * 0.9, y + h + 80]], P.wood, 6);
+  iconBoard(ctx, x, y, w, h, icon, frame);
+}
+function checklist(ctx, x, y, w, rows, icon, frame) {
+  const h = 34 + rows * 30;
+  rr(ctx, x - 6, y - 6, w + 12, h + 12, 8, frame);
+  rr(ctx, x, y, w, h, 5, P.cream);
+  rr(ctx, x + 14, y + 12, w * 0.5, 7, 3, frame);
+  for (let i = 0; i < rows; i++) {
+    const ry = y + 38 + i * 30;
+    rr(ctx, x + 14, ry - 8, 16, 16, 3, i < rows - 1 ? P.teal : P.wallShade);
+    if (i < rows - 1) line(ctx, [[x + 17, ry], [x + 21, ry + 4], [x + 28, ry - 4]], P.cream, 2.5);
+    line(ctx, [[x + 42, ry], [x + w - 20 - (i % 2) * 30, ry]], P.metalDark, 4);
+  }
+  badge(ctx, x + w - 8, y + 4, 24, icon);
+}
+function badge(ctx, x, y, r, icon) {
+  ctx.save();
+  ctx.shadowColor = 'rgba(29,42,68,.18)';
+  ctx.shadowBlur = 6;
+  circle(ctx, x, y, r, P.cream);
+  ctx.restore();
+  drawIcon(ctx, icon, x, y, r / 26);
+}
+function bigCalendar(ctx, x, y, frame) {
+  rr(ctx, x, y, 150, 132, 8, P.cream);
+  rr(ctx, x, y, 150, 30, [8, 8, 0, 0], frame);
+  [x + 34, x + 116].forEach(rx => rr(ctx, rx - 4, y - 8, 8, 18, 4, P.navy));
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 6; c++) {
+      const marked = r === 2 && c === 3;
+      rr(ctx, x + 12 + c * 22, y + 42 + r * 21, 17, 15, 3, marked ? P.mustard : P.wallShade);
+    }
+  }
+  line(ctx, [[x + 76, y + 92], [x + 82, y + 98], [x + 92, y + 86]], P.navy, 3);
+}
+function thoughtCloud(ctx, x, y, w, h, icon) {
+  ctx.save();
+  ctx.shadowColor = 'rgba(29,42,68,.12)';
+  ctx.shadowBlur = 8;
+  ctx.fillStyle = P.cream;
+  ctx.beginPath();
+  [[0.25, 0.55, 0.28], [0.5, 0.4, 0.34], [0.75, 0.55, 0.28], [0.5, 0.68, 0.3]].forEach(([fx, fy, fr]) => {
+    ctx.moveTo(x + fx * w + fr * h, y + fy * h);
+    ctx.arc(x + fx * w, y + fy * h, fr * h, 0, Math.PI * 2);
+  });
+  ctx.fill();
+  ctx.restore();
+  drawIcon(ctx, icon, x + w / 2, y + h * 0.53, h / 60);
+}
+function paperStack(ctx, x, y) {
+  [[0, P.mustard], [1, P.teal], [2, P.cream], [3, P.red], [4, P.cream], [5, P.sage]].forEach(([i, c]) => {
+    ctx.save();
+    ctx.translate(x, y - i * 17);
+    ctx.rotate((i % 2 ? 1 : -1) * 0.05);
+    rr(ctx, -40, -14, 80, 15, 2, c);
+    ctx.restore();
+  });
+}
+function podium(ctx, x, y, color) {
+  poly(ctx, [[x - 50, y], [x + 50, y], [x + 40, y + 90], [x - 40, y + 90]], color);
+  rr(ctx, x - 58, y - 10, 116, 14, 4, P.navy);
+  line(ctx, [[x + 16, y - 10], [x + 30, y - 42]], P.metalDark, 3);
+  circle(ctx, x + 31, y - 46, 6, P.navy);
+}
+
+// ---------- lesson scene templates ----------
+// v = { icon, icon2, people: [p0, p1, p2, p3], accent, wall, variant }
+
+const pp = (v, i, extra) => ({ ...v.people[i], ...extra });
+
+const TEMPLATES = {
+  desk(ctx, v) {
+    wall(ctx, v.wall);
+    if (v.variant % 2) bigCalendar(ctx, 40, 50, v.accent); else windowView(ctx, 48, 52, 150, 128);
+    bubble(ctx, 236, 56, 112, 72, { tail: 'left', icon: v.icon });
+    person(ctx, pp(v, 0, { x: 200, y: 176, arms: 'type' }));
+    desk(ctx, 264);
+    laptopBack(ctx, 200, 264);
+    mug(ctx, 304, 236, v.accent);
+    notebook(ctx, 68, 254);
+  },
+
+  presenting(ctx, v) {
+    wall(ctx, v.wall);
+    floor(ctx, 330);
+    easel(ctx, 196, 74, 150, 112, v.icon, v.accent);
+    sparkle(ctx, 372, 64, 9, P.mustard);
+    person(ctx, pp(v, 0, { x: 118, y: 132, s: 0.95, standing: true, arms: 'point' }));
+    person(ctx, pp(v, 1, { x: 72, y: 352, s: 0.8, back: true, arms: 'none' }));
+    person(ctx, pp(v, 2, { x: 200, y: 360, s: 0.85, back: true, arms: 'none' }));
+    person(ctx, pp(v, 3, { x: 330, y: 352, s: 0.8, back: true, arms: 'none' }));
+  },
+
+  'one-on-one'(ctx, v) {
+    wall(ctx, v.wall);
+    if (v.variant % 2) clock(ctx, 200, 70, 26); else windowView(ctx, 140, 36, 120, 100);
+    bubble(ctx, 34, 76, 88, 60, { tail: 'right', icon: v.icon });
+    bubble(ctx, 278, 76, 88, 60, { tail: 'left', icon: v.icon2 || 'dots' });
+    person(ctx, pp(v, 0, { x: 112, y: 200, s: 0.88, arms: 'down' }));
+    person(ctx, pp(v, 1, { x: 288, y: 200, s: 0.88, arms: 'down' }));
+    desk(ctx, 284, 70, 330);
+    mug(ctx, 140, 256, v.accent);
+    notebook(ctx, 214, 274);
+  },
+
+  meeting(ctx, v) {
+    wall(ctx, v.wall);
+    clock(ctx, 84, 84, 26);
+    iconBoard(ctx, 244, 44, 104, 76, v.icon, v.accent);
+    person(ctx, pp(v, 1, { x: 100, y: 196, s: 0.85, arms: 'down' }));
+    person(ctx, pp(v, 2, { x: 300, y: 196, s: 0.85, arms: 'down' }));
+    person(ctx, pp(v, 0, { x: 200, y: 182, s: 0.9, arms: 'down' }));
+    ellipse(ctx, 200, 312, 190, 50, P.wood);
+    ellipse(ctx, 200, 302, 186, 46, P.woodTop);
+    notebook(ctx, 90, 292);
+    notebook(ctx, 250, 296);
+    mug(ctx, 196, 276, v.accent);
+  },
+
+  hallway(ctx, v) {
+    wall(ctx, v.wall);
+    floor(ctx, 336);
+    windowView(ctx, 128, 40, 144, 110);
+    bubble(ctx, 40, 70, 84, 56, { tail: 'right', icon: v.icon });
+    bubble(ctx, 278, 74, 84, 56, { tail: 'left', icon: v.icon2 || 'dots' });
+    person(ctx, pp(v, 0, { x: 128, y: 162, s: 0.9, standing: true, arms: 'cup' }));
+    person(ctx, pp(v, 1, { x: 272, y: 162, s: 0.9, standing: true, arms: 'cup' }));
+    plant(ctx, 362, 330, 0.8);
+  },
+
+  stairs(ctx, v) {
+    wall(ctx, v.wall);
+    windowView(ctx, 40, 56, 120, 104);
+    stairs(ctx);
+    flag(ctx, 336, 190);
+    bubble(ctx, 236, 74, 78, 54, { tail: 'left', icon: v.icon });
+    sparkle(ctx, 352, 78, 8, P.mustard);
+    person(ctx, pp(v, 0, { x: 172, y: 136, s: 0.72, standing: true, arms: 'point' }));
+  },
+
+  'manager-desk'(ctx, v) {
+    wall(ctx, v.wall);
+    floor(ctx, 334);
+    calendar(ctx, 166, 44);
+    bubble(ctx, 96, 40, 80, 54, { tail: 'left', icon: v.icon });
+    sparkle(ctx, 300, 70, 8, P.mustard);
+    person(ctx, pp(v, 1, { x: 294, y: 182, s: 0.9, arms: 'type' }));
+    desk(ctx, 266, 180, 390);
+    laptopBack(ctx, 296, 266);
+    mug(ctx, 352, 238, v.accent);
+    person(ctx, pp(v, 0, { x: 112, y: 150, s: 0.86, standing: true, arms: 'cup', holding: 'clipboard' }));
+  },
+
+  thinking(ctx, v) {
+    wall(ctx, v.wall);
+    windowView(ctx, 36, 70, 104, 92);
+    thoughtCloud(ctx, 214, 44, 150, 104, v.icon);
+    circle(ctx, 204, 160, 9, P.cream);
+    circle(ctx, 190, 178, 6, P.cream);
+    person(ctx, pp(v, 0, { x: 160, y: 200, s: 0.95, arms: 'down' }));
+    desk(ctx, 282, 40, 300);
+    notebook(ctx, 70, 272);
+    mug(ctx, 240, 254, v.accent);
+    plant(ctx, 344, 300, 0.85);
+  },
+
+  calendar(ctx, v) {
+    wall(ctx, v.wall);
+    floor(ctx, 334);
+    bigCalendar(ctx, 196, 70, v.accent);
+    badge(ctx, 346, 70, 26, v.icon);
+    clock(ctx, 92, 82, 24);
+    person(ctx, pp(v, 0, { x: 132, y: 150, s: 0.9, standing: true, arms: 'point' }));
+    plant(ctx, 336, 322, 0.75);
+  },
+
+  phone(ctx, v) {
+    wall(ctx, v.wall);
+    floor(ctx, 334);
+    windowView(ctx, 34, 60, 110, 96);
+    bubble(ctx, 222, 90, 132, 58, { tail: 'left', icon: v.icon });
+    bubble(ctx, 236, 172, 112, 50, { tail: 'left', icon: v.icon2 || 'dots' });
+    person(ctx, pp(v, 0, { x: 150, y: 150, s: 0.9, standing: true, arms: 'cup', holding: 'phone' }));
+  },
+
+  stop(ctx, v) {
+    wall(ctx, v.wall);
+    floor(ctx, 334);
+    paperStack(ctx, 300, 318);
+    bubble(ctx, 40, 66, 92, 64, { tail: 'right', icon: v.icon });
+    person(ctx, pp(v, 0, { x: 176, y: 150, s: 0.9, standing: true, arms: 'raise' }));
+    sparkle(ctx, 330, 140, 7, P.mustard);
+  },
+
+  spotlight(ctx, v) {
+    wall(ctx, '#2a3550');
+    const g = ctx.createLinearGradient(200, 0, 200, 340);
+    g.addColorStop(0, 'rgba(255,240,200,.65)');
+    g.addColorStop(1, 'rgba(255,240,200,.12)');
+    poly(ctx, [[170, 0], [230, 0], [320, 340], [80, 340]], g);
+    ellipse(ctx, 200, 344, 160, 30, '#3a4766');
+    ellipse(ctx, 200, 338, 150, 24, 'rgba(255,240,200,.35)');
+    [[70, 80, 10], [330, 100, 8], [110, 170, 6], [300, 200, 9]].forEach(([x, y, r]) => sparkle(ctx, x, y, r, P.mustard));
+    person(ctx, pp(v, 0, { x: 200, y: 150, s: 0.9, standing: true, arms: 'raise' }));
+    badge(ctx, 292, 70, 28, v.icon);
+  },
+
+  notebook(ctx, v) {
+    wall(ctx, v.wall);
+    floor(ctx, 336);
+    checklist(ctx, 52, 58, 196, 4, v.icon, v.accent);
+    person(ctx, pp(v, 0, { x: 318, y: 152, s: 0.86, standing: true, arms: 'point-left' }));
+    plant(ctx, 92, 330, 0.8);
+  },
+};
+
+export const lessonSceneNames = Object.keys(TEMPLATES);
+
+// ---------- themes, layouts and per-lesson art ----------
+
+export const THEMES = {
+  red: { accent: '#c8322b', bg: '#f6eee1', bgLight: '#fcf7ee', fleck: '#ebe0cd', wall: '#f1e4cf', action: '#1d2a44' },
+  teal: { accent: '#2b6f73', bg: '#edf1e8', bgLight: '#f7f9f3', fleck: '#dde4d6', wall: '#e5ece0', action: '#1e4547' },
+  plum: { accent: '#8a3b68', bg: '#f6ece9', bgLight: '#fcf6f4', fleck: '#e9dbd6', wall: '#f2e1dd', action: '#362039' },
+  gold: { accent: '#9c6a0e', bg: '#f7f0de', bgLight: '#fcf9ee', fleck: '#eadfc4', wall: '#f3e6c7', action: '#2b2a36' },
+  blue: { accent: '#2f5f9e', bg: '#ecf0f4', bgLight: '#f7f9fb', fleck: '#dbe2ea', wall: '#e2e9f0', action: '#1b2945' },
+};
+export const themeNames = Object.keys(THEMES);
+export const LAYOUTS = ['split', 'hero', 'mirror'];
+
+const SHIRTS = [P.navy, P.red, P.teal, P.mustard, P.sage, P.plum, P.blue];
+const STYLES = ['short', 'long', 'bun', 'curly'];
+
+function hashString(text) {
+  let h = 2166136261;
+  for (const ch of text) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  return h;
+}
+function seeded(seed) {
+  return () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+}
+
+// Keyword fallbacks so lessons without an "art" block still get a fitting scene.
+const AUTO = [
+  [/present|stage|spotlight/i, 'spotlight', 'star'],
+  [/meeting|agenda|room/i, 'meeting', 'list'],
+  [/feedback|praise/i, 'one-on-one', 'heart'],
+  [/number|data|metric|chart/i, 'presenting', 'chart'],
+  [/email|write|update|message/i, 'desk', 'mail'],
+  [/time|date|deadline|early/i, 'calendar', 'clock'],
+  [/career|level|promot|grow/i, 'stairs', 'up'],
+  [/\bno\b|focus|priorit/i, 'stop', 'stop'],
+  [/question|ask|why/i, 'thinking', 'question'],
+  [/manager|boss/i, 'manager-desk', 'check'],
+];
+
+/**
+ * Resolves the visual identity of a lesson: scene, icons, theme, layout and cast.
+ * `index` is the lesson's position across all modules, so neighbors never share a theme.
+ */
+export function lessonArt(lesson, index = 0) {
+  const art = lesson.art || {};
+  const rand = seeded(hashString(lesson.id));
+  const text = `${lesson.title} ${(lesson.tags || []).join(' ')}`;
+  const auto = AUTO.find(([re]) => re.test(text));
+  const scene = art.scene || (auto ? auto[1] : lessonSceneNames[hashString(lesson.id) % lessonSceneNames.length]);
+  const theme = THEMES[art.theme] ? art.theme : themeNames[index % themeNames.length];
+  const t = THEMES[theme];
+  const people = [0, 1, 2, 3].map(i => ({
+    skin: Math.floor(rand() * 4),
+    hair: Math.floor(rand() * 4),
+    style: STYLES[Math.floor(rand() * STYLES.length)],
+    shirt: i === 0 ? t.accent : SHIRTS[Math.floor(rand() * SHIRTS.length)],
+  }));
+  return {
+    scene,
+    theme,
+    layout: LAYOUTS.includes(art.layout) ? art.layout : LAYOUTS[index % LAYOUTS.length],
+    v: {
+      icon: art.icon || (auto ? auto[2] : 'bulb'),
+      icon2: art.icon2,
+      people,
+      accent: t.accent,
+      wall: t.wall,
+      variant: Math.floor(rand() * 4),
+    },
+  };
+}
+
+// ---------- medallion rendering ----------
+
+function hexToRgb(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+}
+
+/**
+ * Draws `paint(ctx)` (a 400×400 scene) clipped to a circle of diameter d at (cx, cy).
+ * opts: { ring, shadow, edge (hex of the surrounding paper), ringColor }
+ */
+function medallion(ctx, cx, cy, d, paint, { ring = true, shadow = true, edge = '#f7f1e6', ringColor = 'rgba(200,50,43,.35)' } = {}) {
+  if (shadow) {
+    ctx.save();
+    ctx.shadowColor = 'rgba(29,42,68,.18)';
+    ctx.shadowBlur = d * 0.09;
+    ctx.shadowOffsetY = d * 0.03;
+    circle(ctx, cx, cy, d / 2, P.wall);
+    ctx.restore();
+  }
   ctx.save();
   ctx.beginPath();
   ctx.arc(cx, cy, d / 2, 0, Math.PI * 2);
   ctx.clip();
   ctx.translate(cx - d / 2, cy - d / 2);
   ctx.scale(d / 400, d / 400);
-  scene(ctx);
+  paint(ctx);
   ctx.restore();
 
   // fade the edge into the paper, like a vignette photo
+  const rgb = hexToRgb(edge);
   const g = ctx.createRadialGradient(cx, cy, d * 0.36, cx, cy, d / 2);
-  g.addColorStop(0, 'rgba(247,241,230,0)');
-  g.addColorStop(1, 'rgba(247,241,230,.55)');
+  g.addColorStop(0, `rgba(${rgb},0)`);
+  g.addColorStop(1, `rgba(${rgb},.5)`);
   circle(ctx, cx, cy, d / 2, g);
-  ctx.beginPath();
-  ctx.arc(cx, cy, d / 2 + 8, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(200,50,43,.35)';
-  ctx.lineWidth = 2;
-  ctx.setLineDash([2, 7]);
-  ctx.stroke();
-  ctx.setLineDash([]);
+  if (ring) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, d / 2 + 8, 0, Math.PI * 2);
+    ctx.strokeStyle = ringColor;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([2, 7]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
 }
+
+/** Module scene (used on module posters and module cards). */
+export function drawScene(ctx, name, cx, cy, d, opts) {
+  medallion(ctx, cx, cy, d, SCENES[name] || SCENES.desk, opts);
+}
+
+/** Lesson scene: a template filled in with this lesson's icon, cast and theme. */
+export function drawLessonScene(ctx, lesson, index, cx, cy, d, opts = {}) {
+  const { scene, theme, v } = lessonArt(lesson, index);
+  const t = THEMES[theme];
+  medallion(ctx, cx, cy, d, c => TEMPLATES[scene](c, v), {
+    edge: t.bg,
+    ringColor: `rgba(${hexToRgb(t.accent)},.4)`,
+    ...opts,
+  });
+}
+
+export const moduleSceneName = mod => mod.infographic?.scene || (sceneNames.includes(mod.id) ? mod.id : 'desk');

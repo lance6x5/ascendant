@@ -13,6 +13,7 @@
     {
       "id": "own-wins-log",
       "title": "Keep a wins log",
+      "highlight": "wins",
       "summary": "You will forget your best work by review time. Write it down weekly.",
       "why": "When review or promotion season arrives, most people scramble to remember what they did, and they undersell themselves. A running log of wins, with their impact and any numbers, makes self-reviews easy, arms your manager to advocate for you, and helps you spot patterns in what you do best.",
       "try": [
@@ -25,11 +26,16 @@
         "visibility",
         "habits"
       ],
+      "art": {
+        "scene": "notebook",
+        "icon": "star"
+      },
       "since": "1.0.0"
     },
     {
       "id": "own-specific-feedback",
       "title": "Ask for feedback that's specific",
+      "highlight": "specific",
       "summary": "\"Any feedback?\" gets \"You're doing great.\" Ask a sharper question to get a useful answer.",
       "why": "Generic requests let people off the hook. They default to polite reassurance. A narrow, forward-looking question makes it safe and easy for someone to give you real input, and it shows you're serious about growing.",
       "try": [
@@ -42,11 +48,17 @@
         "feedback",
         "growth"
       ],
+      "art": {
+        "scene": "one-on-one",
+        "icon": "bulb",
+        "icon2": "question"
+      },
       "since": "1.0.0"
     },
     {
       "id": "own-career-conversation",
       "title": "Have the career conversation out loud",
+      "highlight": "out loud",
       "summary": "Your manager can't read your mind. Say where you want to go and ask what's in the way.",
       "why": "Many people assume good work will automatically be noticed and rewarded. In practice, managers prioritize people who have stated clear goals, because they know how to help them. A direct conversation about your target and your gaps turns your manager into a partner on your plan.",
       "try": [
@@ -59,11 +71,16 @@
         "managing-up",
         "growth"
       ],
+      "art": {
+        "scene": "manager-desk",
+        "icon": "up"
+      },
       "since": "1.0.0"
     },
     {
       "id": "own-next-level",
       "title": "Operate at the next level before the title",
+      "highlight": "next level",
       "summary": "Promotions usually recognize work you're already doing. They rarely predict it.",
       "why": "Most promotion committees ask, \"Is this person already performing at the next level?\" Study what the next role does differently: wider scope, longer time horizons, more ambiguity, developing others. Then deliberately take on a slice of it. That gives your manager concrete evidence to point to.",
       "try": [
@@ -76,11 +93,16 @@
         "growth",
         "ownership"
       ],
+      "art": {
+        "scene": "stairs",
+        "icon": "up"
+      },
       "since": "1.0.0"
     },
     {
       "id": "own-strategic-no",
       "title": "Say no strategically",
+      "highlight": "no",
       "summary": "Saying yes to everything spreads you thin and buries your highest-impact work.",
       "why": "Being reliable doesn't mean taking on every request. When you protect your focus for the work that matters most, you deliver better results on the things leaders actually notice. Framing a \"no\" as a question about priorities keeps the relationship intact and puts the trade-off where it belongs.",
       "try": [
@@ -93,6 +115,10 @@
         "focus",
         "ownership"
       ],
+      "art": {
+        "scene": "stop",
+        "icon": "stop"
+      },
       "since": "1.0.0"
     }
   ],

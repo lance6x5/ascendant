@@ -3,7 +3,8 @@
 //   --next X.Y.Z   (used by release.mjs) lessons not yet released must have "since": "X.Y.Z"
 
 import { SEMVER_RE, compareVersions, bumpVersion } from '../assets/js/semver.js';
-import { sceneNames } from '../assets/js/illustrations.js';
+import { sceneNames, lessonSceneNames, iconNames, themeNames, LAYOUTS } from '../assets/js/illustrations.js';
+import { highlightSet } from '../assets/js/infographic.js';
 import { readJSON, readText, parseChangelog, hasEntries, cacheBustedFiles, CACHE_BUST_RE } from './lib/project.mjs';
 
 const nextArg = process.argv.indexOf('--next');
@@ -87,6 +88,15 @@ for (const moduleId of index.modules) {
     if (lessonIds.has(lesson.id)) err(`${where}: duplicate lesson id`);
     if (lesson.id && !/^[a-z0-9-]+$/.test(lesson.id)) err(`${where}: id must be lowercase letters, digits and dashes`);
     lessonIds.add(lesson.id);
+    if (lesson.highlight) {
+      const titleWords = highlightSet(lesson.title);
+      for (const w of highlightSet(lesson.highlight)) if (!titleWords.has(w)) err(`${where}: highlight word "${w}" is not in the title`);
+    }
+    const art = lesson.art || {};
+    const allowed = { scene: lessonSceneNames, icon: iconNames, icon2: iconNames, theme: themeNames, layout: LAYOUTS };
+    for (const [key, names] of Object.entries(allowed)) {
+      if (art[key] && !names.includes(art[key])) err(`${where}: art.${key} "${art[key]}" must be one of: ${names.join(', ')}`);
+    }
     lessonCount++;
   }
 

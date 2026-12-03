@@ -1,8 +1,8 @@
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, withPlaceholders } from './html.js?v=1.5.0';
-import { renderMarkdown } from './markdown.js?v=1.5.0';
-import { compareVersions } from './semver.js?v=1.5.0';
-import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.5.0';
+import { html, raw, render, withPlaceholders } from './html.js?v=1.6.0';
+import { renderMarkdown } from './markdown.js?v=1.6.0';
+import { compareVersions } from './semver.js?v=1.6.0';
+import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.6.0';
 
 const STORAGE_KEY = 'ascendant';
 const main = document.getElementById('main');
@@ -483,7 +483,7 @@ function renderPoster(canvas) {
   const opts = { version: state.version, siteUrl: siteUrl(), scale: canvas.classList.contains('thumb') ? 0.5 : 2 };
   if (kind === 'lesson') {
     const lesson = state.lessonById.get(id);
-    renderLessonInfographic(canvas, { ...opts, lesson, mod: state.moduleById.get(lesson.moduleId) });
+    renderLessonInfographic(canvas, { ...opts, lesson, index: state.lessons.indexOf(lesson), mod: state.moduleById.get(lesson.moduleId) });
   } else {
     renderInfographic(canvas, { ...opts, mod: state.moduleById.get(id) });
   }

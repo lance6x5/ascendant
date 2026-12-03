@@ -3,7 +3,7 @@
 // paper texture and a follow footer. Always uses the light palette so the PNG looks the same
 // in any theme. Records each tip's position so clicks can open the matching lesson.
 
-import { drawScene, sceneNames } from './illustrations.js?v=1.5.0';
+import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES } from './illustrations.js?v=1.6.0';
 
 const W = 1080;            // logical width (px); height grows with content
 const SCALE = 2;           // render at 2x so downloads stay crisp
@@ -26,6 +26,17 @@ const C = {
   mark: '#ffe6a0',
   rule: '#d9cbb3',
 };
+// Swaps the theme-dependent colors (accent, paper, flecks, action box) into the palette.
+// Rendering is synchronous, so one shared palette is safe.
+function applyTheme(name) {
+  const t = THEMES[name] || THEMES.red;
+  Object.assign(C, { accent: t.accent, bg: t.bg, bgLight: t.bgLight, fleckDark: t.fleck, action: t.action });
+}
+
+// Same normalization as toWords(), so "three-sentence" or "situation," still match.
+const normalizeWord = w => w.toLowerCase().replace(/[^\p{L}\p{N}']/gu, '');
+export const highlightSet = text => new Set((text || '').split(/\s+/).map(normalizeWord).filter(Boolean));
+
 const SERIF = 'Georgia, "Times New Roman", serif';
 const SANS = '"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif';
 
@@ -72,7 +83,7 @@ function toWords(text, { accentWords } = {}) {
       }
     }
     if (cur) segs.push({ t: cur, mark: curMark });
-    const accent = accentWords?.has(word.toLowerCase().replace(/[^\p{L}\p{N}']/gu, ''));
+    const accent = accentWords?.has(normalizeWord(word));
     return { segs, accent };
   });
 }
@@ -154,7 +165,7 @@ function planRows(lessons) {
 
 function layout(ctx, mod) {
   const ig = mod.infographic || {};
-  const accentWords = new Set((ig.highlight || '').toLowerCase().split(/\s+/).filter(Boolean));
+  const accentWords = highlightSet(ig.highlight);
   const title = wrap(ctx, ig.title || mod.title, F.title, W - PAD * 2, { accentWords });
   const subtitle = wrap(ctx, ig.subtitle || `${mod.lessons.length} habits to practice this week`, F.subtitle, W - PAD * 2 - 80);
 
@@ -317,7 +328,6 @@ function begin(canvas, height, scale) {
   return ctx;
 }
 
-const sceneFor = mod => mod.infographic?.scene || (sceneNames.includes(mod.id) ? mod.id : 'desk');
 
 // ---------- Module poster ----------
 
@@ -327,6 +337,7 @@ const sceneFor = mod => mod.infographic?.scene || (sceneNames.includes(mod.id) ?
  * `scale` sets the pixel density: 2 for crisp downloads, lower for thumbnails.
  */
 export function renderInfographic(canvas, { mod, version, siteUrl, scale = SCALE }) {
+  applyTheme('red');
   const L = layout(canvas.getContext('2d'), mod);
   const ctx = begin(canvas, L.height, scale);
   const hits = [];
@@ -350,7 +361,7 @@ export function renderInfographic(canvas, { mod, version, siteUrl, scale = SCALE
     } else if (row.type === 'single') {
       drawTip(ctx, row.tips[0], PAD, top, hits);
     } else {
-      drawScene(ctx, sceneFor(mod), W / 2, top + row.height / 2, ART_D);
+      drawScene(ctx, moduleSceneName(mod), W / 2, top + row.height / 2, ART_D, { edge: C.bg });
       const [left, right] = row.tips;
       if (left) drawTip(ctx, left, PAD, top + (row.height - left.height) / 2, hits);
       if (right) drawTip(ctx, right, W - PAD - SIDE_W, top + (row.height - right.height) / 2, hits);
@@ -374,33 +385,52 @@ const ig = mod => ({
 });
 
 // ---------- Lesson poster ----------
+// Every lesson gets its own look: illustration (scene + icon + cast), color theme and one of
+// three layouts, all resolved by lessonArt() so neighboring lessons never look alike.
 
-const LESSON_ART_D = 290;
-const WHY_W = W - PAD * 2 - LESSON_ART_D - 48;
 const CARD_PAD = 22;
 const QUOTE_INDENT = 46;
+const SIDE_ART_D = 290;
+const HERO_ART_D = 400;
 
-function layoutLesson(ctx, mod, lesson) {
-  const accentWords = new Set((lesson.highlight || '').toLowerCase().split(/\s+/).filter(Boolean));
-  const title = wrap(ctx, lesson.title, F.lessonTitle, W - PAD * 2, { accentWords });
+function layoutLesson(ctx, mod, lesson, layoutName) {
+  const hero = layoutName === 'hero';
+  const whyW = hero ? W - PAD * 2 : W - PAD * 2 - SIDE_ART_D - 48;
+  const title = wrap(ctx, lesson.title, F.lessonTitle, W - PAD * 2 - 40, { accentWords: highlightSet(lesson.highlight) });
   const summary = wrap(ctx, lesson.summary, F.lessonSummary, W - PAD * 2 - 80);
-  const why = wrap(ctx, lesson.why, F.why, WHY_W);
+  const why = wrap(ctx, lesson.why, F.why, whyW);
   const scripts = lesson.try.map(t => wrap(ctx, t, F.quote, W - PAD * 2 - CARD_PAD * 2 - QUOTE_INDENT));
   const action = wrap(ctx, lesson.action, F.action, W - PAD * 2 - 64);
 
   const headerH = 50 + 52 + 40 + blockHeight(title, LH.lessonTitle) + 16 + blockHeight(summary, LH.lessonSummary) + 62;
-  const whyH = Math.max(34 + blockHeight(why, LH.why), LESSON_ART_D + 10);
+  const whyTextH = 34 + blockHeight(why, LH.why);
+  const whyH = hero ? HERO_ART_D + 44 + whyTextH : Math.max(whyTextH, SIDE_ART_D + 10);
   const scriptsH = 34 + scripts.reduce((sum, b) => sum + blockHeight(b, LH.quote) + CARD_PAD * 2 + 14, 0);
   const actionH = 88 + blockHeight(action, LH.action) + 30;
   const height = headerH + 36 + whyH + 40 + scriptsH + 26 + actionH + 40 + 34 + FOOTER_H + (mod.credit ? CREDIT_H : 0);
-  return { title, summary, why, scripts, action, headerH, whyH, actionH, height };
+  return { hero, whyW, title, summary, why, whyTextH, scripts, action, headerH, whyH, actionH, height };
 }
 
-/** Renders a single lesson as a poster: why it matters, scripts to try, and this week's action. */
-export function renderLessonInfographic(canvas, { mod, lesson, version, siteUrl, scale = SCALE }) {
-  const L = layoutLesson(canvas.getContext('2d'), mod, lesson);
+/**
+ * Renders a single lesson as a poster: why it matters, scripts to try, and this week's action.
+ * `index` is the lesson's position across all modules (drives theme and layout rotation).
+ */
+export function renderLessonInfographic(canvas, { mod, lesson, index = 0, version, siteUrl, scale = SCALE }) {
+  const art = lessonArt(lesson, index);
+  applyTheme(art.theme);
+  const L = layoutLesson(canvas.getContext('2d'), mod, lesson, art.layout);
   const ctx = begin(canvas, L.height, scale);
   const n = mod.lessons.indexOf(lesson) + 1;
+
+  // Oversized lesson number watermark in the top corner
+  ctx.save();
+  ctx.font = `700 260px ${SERIF}`;
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = C.accent;
+  ctx.globalAlpha = 0.07;
+  ctx.textAlign = n % 2 ? 'left' : 'right';
+  ctx.fillText(String(n).padStart(2, '0'), n % 2 ? PAD - 24 : W - PAD + 24, 4);
+  ctx.restore();
 
   // Header
   let y = 50;
@@ -408,19 +438,28 @@ export function renderLessonInfographic(canvas, { mod, lesson, version, siteUrl,
   y += 52;
   label(ctx, `Lesson ${n} of ${mod.lessons.length} · ${mod.title}`, W / 2, y, C.accent, 'center');
   y += 40;
-  y += drawLines(ctx, L.title, PAD, y, LH.lessonTitle, { color: C.ink, align: 'center', width: W - PAD * 2 }) + 16;
+  y += drawLines(ctx, L.title, PAD + 20, y, LH.lessonTitle, { color: C.ink, align: 'center', width: W - PAD * 2 - 40 }) + 16;
   y += drawLines(ctx, L.summary, PAD + 40, y, LH.lessonSummary, { color: C.soft, align: 'center', width: W - PAD * 2 - 80 });
   ornament(ctx, y + 30);
 
-  // Why it matters + illustration
+  // Why it matters + this lesson's illustration (beside it, or as a hero above it)
   y = L.headerH;
   rule(ctx, PAD, y, W - PAD, y);
   y += 36;
-  const whyTextH = 34 + blockHeight(L.why, LH.why);
-  const whyTop = y + (L.whyH - whyTextH) / 2;
-  label(ctx, 'Why it matters', PAD, whyTop);
-  drawLines(ctx, L.why, PAD, whyTop + 34, LH.why, { color: C.soft });
-  drawScene(ctx, sceneFor(mod), W - PAD - LESSON_ART_D / 2, y + L.whyH / 2, LESSON_ART_D);
+  if (L.hero) {
+    drawLessonScene(ctx, lesson, index, W / 2, y + HERO_ART_D / 2 + 4, HERO_ART_D);
+    const top = y + HERO_ART_D + 44;
+    label(ctx, 'Why it matters', PAD, top);
+    drawLines(ctx, L.why, PAD, top + 34, LH.why, { color: C.soft });
+  } else {
+    const artLeft = art.layout === 'mirror';
+    const textX = artLeft ? W - PAD - L.whyW : PAD;
+    const top = y + (L.whyH - L.whyTextH) / 2;
+    label(ctx, 'Why it matters', textX, top);
+    drawLines(ctx, L.why, textX, top + 34, LH.why, { color: C.soft });
+    const artX = artLeft ? PAD + SIDE_ART_D / 2 : W - PAD - SIDE_ART_D / 2;
+    drawLessonScene(ctx, lesson, index, artX, y + L.whyH / 2, SIDE_ART_D);
+  }
   y += L.whyH + 40;
   rule(ctx, PAD, y - 20, W - PAD, y - 20);
 
@@ -435,7 +474,7 @@ export function renderLessonInfographic(canvas, { mod, lesson, version, siteUrl,
     ctx.shadowOffsetY = 3;
     ctx.beginPath();
     ctx.roundRect(PAD, y, W - PAD * 2, h, 14);
-    ctx.fillStyle = 'rgba(255,253,248,.92)';
+    ctx.fillStyle = 'rgba(255,253,248,.94)';
     ctx.fill();
     ctx.restore();
     ctx.beginPath();
@@ -451,10 +490,10 @@ export function renderLessonInfographic(canvas, { mod, lesson, version, siteUrl,
   }
   y += 26;
 
-  // Do this week: dark call-to-action box with a check badge
+  // Do this week: dark call-to-action box in the theme's deep color, with a check badge
   ctx.beginPath();
   ctx.roundRect(PAD, y, W - PAD * 2, L.actionH, 20);
-  ctx.fillStyle = C.ink;
+  ctx.fillStyle = C.action;
   ctx.fill();
   ctx.beginPath();
   ctx.arc(PAD + 50, y + 50, 20, 0, Math.PI * 2);

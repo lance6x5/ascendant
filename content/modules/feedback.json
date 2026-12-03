@@ -14,6 +14,7 @@
     {
       "id": "fb-early-and-small",
       "title": "Give it early, and keep it small",
+      "highlight": "early",
       "summary": "Feedback is a gift with an expiry date. Two minutes today beats a surprise at review time.",
       "why": "Feedback saved up for a review arrives too late to be useful, and it lands as a verdict instead of help. Small, timely observations are easier to give and easier to hear, and they make feedback a normal part of working together rather than a big event that everyone dreads.",
       "try": [
@@ -21,12 +22,22 @@
         "Small thing while it's fresh: [observation]."
       ],
       "action": "Give one piece of feedback within 24 hours of noticing it this week, positive or constructive.",
-      "tags": ["feedback", "communication", "habits"],
+      "tags": [
+        "feedback",
+        "communication",
+        "habits"
+      ],
+      "art": {
+        "scene": "hallway",
+        "icon": "clock",
+        "icon2": "dots"
+      },
       "since": "1.2.0"
     },
     {
       "id": "fb-sbi",
       "title": "Describe the situation, behavior and impact",
+      "highlight": "situation behavior impact",
       "summary": "Stick to what you saw and what it caused, not what you think it says about them.",
       "why": "\"You're disorganized\" is a judgment people will argue with. \"In Tuesday's client call, when the numbers weren't ready, we lost ten minutes\" is a fact they can act on. The Situation–Behavior–Impact structure keeps feedback specific and fair, and it lowers defensiveness because it's about the work, not the person.",
       "try": [
@@ -34,12 +45,21 @@
         "Here's what I noticed: [behavior]. Here's the effect I saw: [impact]."
       ],
       "action": "Write your next piece of feedback in Situation–Behavior–Impact form before you deliver it.",
-      "tags": ["feedback", "communication", "trust"],
+      "tags": [
+        "feedback",
+        "communication",
+        "trust"
+      ],
+      "art": {
+        "scene": "presenting",
+        "icon": "list"
+      },
       "since": "1.2.0"
     },
     {
       "id": "fb-specific-praise",
       "title": "Praise in specifics, not generalities",
+      "highlight": "specifics",
       "summary": "\"Great job\" feels nice for a second. Specific praise tells people what to repeat.",
       "why": "Generic praise is easy to forget and impossible to learn from. Naming exactly what someone did and why it mattered reinforces the behavior, builds real confidence, and shows you were paying attention. It also makes your constructive feedback more credible, because people know you notice the good too.",
       "try": [
@@ -47,12 +67,21 @@
         "I want to call out how you handled [moment]. That's exactly what we need more of."
       ],
       "action": "Replace one \"great job\" this week with a specific sentence about what was great and why.",
-      "tags": ["feedback", "relationships", "leadership"],
+      "tags": [
+        "feedback",
+        "relationships",
+        "leadership"
+      ],
+      "art": {
+        "scene": "spotlight",
+        "icon": "heart"
+      },
       "since": "1.2.0"
     },
     {
       "id": "fb-conversation-not-verdict",
       "title": "Make it a conversation, not a verdict",
+      "highlight": "conversation",
       "summary": "You saw one side. Ask for theirs before you decide what it means.",
       "why": "You rarely have the full picture. There may be a constraint, a misunderstanding, or a reason you couldn't see. Asking for their perspective turns a lecture into problem-solving, often surfaces a better fix, and keeps their dignity intact. People commit to solutions they helped shape.",
       "try": [
@@ -60,12 +89,22 @@
         "Am I missing something about what was going on there?"
       ],
       "action": "After your next piece of constructive feedback, ask one open question and listen without rebutting.",
-      "tags": ["feedback", "listening", "trust"],
+      "tags": [
+        "feedback",
+        "listening",
+        "trust"
+      ],
+      "art": {
+        "scene": "one-on-one",
+        "icon": "question",
+        "icon2": "heart"
+      },
       "since": "1.2.0"
     },
     {
       "id": "fb-agree-next-step",
       "title": "Agree on one next step",
+      "highlight": "next step",
       "summary": "Feedback without a next step is just criticism. End with what will change and how you'll help.",
       "why": "Even well-delivered feedback fades if nothing concrete follows. Agreeing on one specific action, plus any support you can offer, turns the conversation into progress. Checking in later shows you meant it and gives you a natural moment to recognize the improvement.",
       "try": [
@@ -73,12 +112,21 @@
         "Let's check in after [next event] and see how it went."
       ],
       "action": "Close your next feedback conversation by agreeing on one action and a check-in date.",
-      "tags": ["feedback", "ownership", "growth"],
+      "tags": [
+        "feedback",
+        "ownership",
+        "growth"
+      ],
+      "art": {
+        "scene": "notebook",
+        "icon": "up"
+      },
       "since": "1.2.0"
     },
     {
       "id": "fb-feedback-upward",
       "title": "Give feedback upward, with care",
+      "highlight": "upward",
       "summary": "Managers rarely get honest feedback. Offer it privately, with permission, and tie it to shared goals.",
       "why": "Senior people often hear only what others think they want to hear, so thoughtful upward feedback is valuable, and memorable. Asking permission first, keeping it private, and framing it around a goal you both care about makes it safe to receive. Done well, it builds trust and marks you as someone with judgment.",
       "try": [
@@ -86,7 +134,15 @@
         "I think [change] could help us hit [shared goal] faster. Can I explain what I've seen?"
       ],
       "action": "In your next 1:1, ask your manager: \"Is there anything you'd like feedback on from my side?\"",
-      "tags": ["feedback", "managing-up", "trust"],
+      "tags": [
+        "feedback",
+        "managing-up",
+        "trust"
+      ],
+      "art": {
+        "scene": "manager-desk",
+        "icon": "heart"
+      },
       "since": "1.2.0"
     }
   ],

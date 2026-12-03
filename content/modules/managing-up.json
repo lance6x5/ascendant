@@ -14,6 +14,7 @@
     {
       "id": "mu-learn-their-style",
       "title": "Learn how your manager likes to work",
+      "highlight": "likes",
       "summary": "Some managers want detail, others want headlines. Ask, don't guess.",
       "why": "Every manager has preferences: chat or email, daily notes or a weekly summary, data first or conclusion first. When you adapt to their style, your updates get read, your requests get answered faster, and working with you feels effortless. Asking directly is far quicker than learning by trial and error.",
       "try": [
@@ -21,12 +22,22 @@
         "When something urgent comes up, what's the best way to reach you?"
       ],
       "action": "Ask your manager one question about how they like to work, and adjust your next update to match.",
-      "tags": ["managing-up", "communication", "relationships"],
+      "tags": [
+        "managing-up",
+        "communication",
+        "relationships"
+      ],
+      "art": {
+        "scene": "one-on-one",
+        "icon": "question",
+        "icon2": "check"
+      },
       "since": "1.3.0"
     },
     {
       "id": "mu-know-their-goals",
       "title": "Know what your manager is measured on",
+      "highlight": "measured",
       "summary": "Your manager has a boss too. Understand their goals, and your work becomes easier to prioritize.",
       "why": "Your manager's priorities are shaped by what they're accountable for. When you know those two or three goals, you can tie your work to them, make smarter trade-offs without asking, and frame your updates in terms that matter upstairs. It also shows you think beyond your own task list.",
       "try": [
@@ -34,12 +45,21 @@
         "How does [my project] help with what your leadership is asking of you?"
       ],
       "action": "Write down your manager's top three goals. If you can't, ask in your next 1:1.",
-      "tags": ["managing-up", "strategy", "impact"],
+      "tags": [
+        "managing-up",
+        "strategy",
+        "impact"
+      ],
+      "art": {
+        "scene": "presenting",
+        "icon": "target"
+      },
       "since": "1.3.0"
     },
     {
       "id": "mu-own-the-1on1",
       "title": "Own your 1:1 agenda",
+      "highlight": "own",
       "summary": "Your 1:1 is your meeting. Arrive with an agenda instead of waiting to be asked.",
       "why": "When managers have to drive every 1:1, the time drifts into status updates. Bringing a short agenda, with decisions you need, blockers, wins, and growth, makes the time useful, signals ownership, and makes sure the things that matter to you actually get discussed.",
       "try": [
@@ -47,12 +67,21 @@
         "Can we save the last five minutes for my development goals?"
       ],
       "action": "Before your next 1:1, share a three-line agenda at least an hour in advance.",
-      "tags": ["managing-up", "meetings", "ownership"],
+      "tags": [
+        "managing-up",
+        "meetings",
+        "ownership"
+      ],
+      "art": {
+        "scene": "notebook",
+        "icon": "list"
+      },
       "since": "1.3.0"
     },
     {
       "id": "mu-solutions-not-problems",
       "title": "Bring options, not just problems",
+      "highlight": "options",
       "summary": "\"We have a problem\" adds to their load. \"Here are two options, and I'd pick A\" takes it off.",
       "why": "Managers spend much of their day solving other people's problems. Arriving with a clear problem statement, a couple of options, and your recommendation shows judgment and makes a quick decision possible. Even if they pick a different option, you've done most of the thinking for them.",
       "try": [
@@ -60,12 +89,21 @@
         "I can handle this with [option A] or [option B]. I'd go with A because [reason]. OK?"
       ],
       "action": "Next time you need to escalate, write down two options and your pick before you raise it.",
-      "tags": ["managing-up", "decisions", "ownership"],
+      "tags": [
+        "managing-up",
+        "decisions",
+        "ownership"
+      ],
+      "art": {
+        "scene": "manager-desk",
+        "icon": "bulb"
+      },
       "since": "1.3.0"
     },
     {
       "id": "mu-clarify-done",
       "title": "Clarify what \"done\" looks like",
+      "highlight": "done",
       "summary": "Vague requests lead to rework. Agree on the outcome, the format, and the deadline up front.",
       "why": "\"Can you look into this?\" can mean a two-line answer or a two-week analysis. Misreading it wastes your time and frustrates your manager. A 30-second check on outcome, depth, and timing saves days of rework and shows you're thinking about what they really need.",
       "try": [
@@ -73,12 +111,21 @@
         "Is this a quick gut-check or a full analysis? Who's it for?"
       ],
       "action": "For your next new task, confirm the outcome, the format, and the deadline in one short reply.",
-      "tags": ["managing-up", "communication", "focus"],
+      "tags": [
+        "managing-up",
+        "communication",
+        "focus"
+      ],
+      "art": {
+        "scene": "thinking",
+        "icon": "check"
+      },
       "since": "1.3.0"
     },
     {
       "id": "mu-new-manager",
       "title": "Get off to a fast start with a new manager",
+      "highlight": "fast start",
       "summary": "A new manager doesn't know your history. Give them a quick briefing in the first two weeks.",
       "why": "New managers form impressions quickly, and they're starting from zero on what you've achieved. A short, proactive briefing on what you own, your recent wins, how you work best, and what you need resets the relationship on your terms. It also makes their onboarding easier, which they'll remember.",
       "try": [
@@ -86,7 +133,16 @@
         "What should I know about how you like to work, and what you expect from me?"
       ],
       "action": "Prepare a one-page \"me in brief\" (scope, wins, goals, working style). Use it with your next new manager or skip-level.",
-      "tags": ["managing-up", "relationships", "career"],
+      "tags": [
+        "managing-up",
+        "relationships",
+        "career"
+      ],
+      "art": {
+        "scene": "hallway",
+        "icon": "people",
+        "icon2": "heart"
+      },
       "since": "1.3.0"
     }
   ],

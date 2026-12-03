@@ -16,6 +16,7 @@
     {
       "id": "vis-line-to-repeat",
       "title": "Give your boss a line to repeat, not a status update",
+      "highlight": "repeat",
       "summary": "Your manager talks about you in meetings you never attend. Hand them a sentence they can carry into that room.",
       "why": "A task list doesn't travel. When your manager is asked \"How's it going with your team?\", they reach for whatever is easiest to repeat. If all they have is a list of activities, that's what gets said — and activities don't earn promotions. A crisp result paired with its business impact is memorable, quotable, and makes your manager look good for repeating it.",
       "try": [
@@ -28,11 +29,17 @@
         "managing-up",
         "communication"
       ],
+      "art": {
+        "scene": "hallway",
+        "icon": "star",
+        "icon2": "lines"
+      },
       "since": "1.0.0"
     },
     {
       "id": "vis-lead-with-recommendation",
       "title": "Lead with your recommendation, not the backstory",
+      "highlight": "recommendation",
       "summary": "Senior leaders decide quickly whether they trust your judgment. Open with what you think, then justify it.",
       "why": "Leaders juggle dozens of decisions a day. A long run-up of context sounds like you haven't settled on a point yet — and it pushes the one thing they need (your call) to the end, where attention is lowest. Leading with a recommendation signals confidence and respects their time. If they want the backstory, they'll ask.",
       "try": [
@@ -45,11 +52,16 @@
         "communication",
         "decisions"
       ],
+      "art": {
+        "scene": "presenting",
+        "icon": "check"
+      },
       "since": "1.0.0"
     },
     {
       "id": "vis-before-the-decision",
       "title": "Get in before the decision, not after it",
+      "highlight": "before",
       "summary": "Most decisions are shaped before the meeting. If the meeting is the first time they hear your view, you're late.",
       "why": "By the time a decision reaches a formal review, the key people have usually formed an opinion in hallway chats and 1:1s. Arguing your case cold in the meeting can feel like an ambush and rarely changes minds. A short conversation beforehand lets you hear objections early, adjust, and walk in with allies instead of surprises.",
       "try": [
@@ -62,11 +74,17 @@
         "influence",
         "decisions"
       ],
+      "art": {
+        "scene": "one-on-one",
+        "icon": "question",
+        "icon2": "bulb"
+      },
       "since": "1.0.0"
     },
     {
       "id": "vis-next-question",
       "title": "Answer the next question before they ask it",
+      "highlight": "next question",
       "summary": "Leaders trust people who think one step ahead. Raise the risk or likely pushback before anyone else does.",
       "why": "When a leader has to pull the obvious follow-up out of you — \"What's the risk?\", \"What does it cost?\", \"What happens if it slips?\" — it signals you haven't thought it through. When you raise it first, you show ownership and judgment, and you control how the risk is framed.",
       "try": [
@@ -79,11 +97,16 @@
         "communication",
         "ownership"
       ],
+      "art": {
+        "scene": "thinking",
+        "icon": "question"
+      },
       "since": "1.0.0"
     },
     {
       "id": "vis-solve-their-problems",
       "title": "Solve the problems leaders worry about",
+      "highlight": "problems",
       "summary": "Visibility comes from working on what keeps your leaders up at night — not just from working hard.",
       "why": "Great work on low-priority problems is invisible. Every leader has a handful of issues they keep coming back to in meetings. If you quietly take a piece of one off their plate and deliver, you become the person they think of first. Pay attention to what they repeat: that's the signal.",
       "try": [
@@ -96,11 +119,16 @@
         "ownership",
         "managing-up"
       ],
+      "art": {
+        "scene": "manager-desk",
+        "icon": "bulb"
+      },
       "since": "1.0.0"
     },
     {
       "id": "vis-ask-to-present",
       "title": "Ask to present, not just prepare",
+      "highlight": "present",
       "summary": "When someone else presents your results, leaders remember them — not you.",
       "why": "Building the deck is invisible work. Standing up and walking leaders through the results is what creates the association between you and the outcome. Most managers are happy to share the stage — they just need to be asked. Even five minutes is enough to be seen.",
       "try": [
@@ -113,6 +141,10 @@
         "presence",
         "managing-up"
       ],
+      "art": {
+        "scene": "spotlight",
+        "icon": "star"
+      },
       "since": "1.0.0"
     }
   ],
