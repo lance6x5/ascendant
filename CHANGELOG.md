@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.22.0] - 2026-12-03
+
+### Added
+- Module **Mentor and Coach Others** (6 lessons, 2 practice scenarios): ask questions that unlock thinking, start with their goals, offer a stretch with support, coach don't rescue, share your story, and follow up and celebrate progress.
+
 ## [1.21.0] - 2026-12-03
 
 ### Added

@@ -1,0 +1,143 @@
+{
+  "id": "mentoring-coaching",
+  "title": "Mentor and Coach Others",
+  "icon": "🌳",
+  "description": "Help people grow by asking better questions, listening for their goals, stretching them with support, and stepping back so they find their own answers.",
+  "infographic": {
+    "title": "How to Mentor and Coach Others Well",
+    "highlight": "Coach",
+    "subtitle": "6 habits that help people find their own answers",
+    "scene": "influence"
+  },
+  "since": "1.22.0",
+  "lessons": [
+    {
+      "id": "mc-ask-great-questions",
+      "title": "Ask questions that unlock thinking",
+      "highlight": "questions",
+      "summary": "A good question does more for someone than a good answer. Ask the one that makes them think.",
+      "why": "Advice tells people what you think. A well-timed question helps them work out what they think, which sticks far longer. Open questions like \"what have you tried?\" or \"what would success look like?\" show respect for their judgment and reveal the real issue faster than any answer you could give.",
+      "try": [
+        "What have you already tried, and what did you learn from it?",
+        "If this went perfectly, what would be different a month from now?"
+      ],
+      "action": "In your next mentoring conversation, ask two open questions before you offer any suggestion.",
+      "tags": ["coaching", "mentoring", "listening"],
+      "since": "1.22.0"
+    },
+    {
+      "id": "mc-start-with-goals",
+      "title": "Start with their goals, not your advice",
+      "highlight": "goals",
+      "summary": "Find out where they want to go before you decide what to tell them about the route.",
+      "why": "Mentors often jump to solutions for problems the mentee doesn't actually have. Starting with their goals, what they want in 1 year, 3 years, shows what matters to them and keeps your guidance relevant. It also builds the trust needed for honest conversations later.",
+      "try": [
+        "Where do you want to be in two years, and what's pulling you there?",
+        "What's the goal behind this question?"
+      ],
+      "action": "Before your next mentoring session, ask the mentee to share one goal they're working toward, then build the conversation around it.",
+      "tags": ["coaching", "mentoring", "growth"],
+      "since": "1.22.0"
+    },
+    {
+      "id": "mc-stretch-with-support",
+      "title": "Offer a stretch, with support",
+      "highlight": "stretch",
+      "summary": "Growth happens just beyond comfort. Give a task that challenges them, and make sure they know you're there.",
+      "why": "People grow fastest when they're stretched a little more than feels comfortable. Without support the stretch becomes a failure. The right mix is a clear challenge, agreed check-ins and permission to ask for help. That combination builds real confidence, not just effort.",
+      "try": [
+        "I'd like you to lead [project] this quarter. Let's agree on two check-ins so you're not on your own.",
+        "This is a stretch for you. What would make it feel manageable?"
+      ],
+      "action": "Choose one assignment that stretches a mentee, and set a check-in date before they start.",
+      "tags": ["coaching", "growth", "leadership"],
+      "since": "1.22.0"
+    },
+    {
+      "id": "mc-coach-dont-rescue",
+      "title": "Coach, don't rescue",
+      "highlight": "Coach",
+      "summary": "When someone is stuck, your job is to help them find the way out, not to carry them out.",
+      "why": "Rescuing solves today's problem and teaches the person to wait for help next time. Coaching keeps the struggle in their hands, with you asking the questions that unlock progress. It takes longer in the moment, but people build problem-solving skills that last.",
+      "try": [
+        "What options do you see? Let's pick the one you'd try first.",
+        "You've got good instincts here. What would you do if I weren't in the room?"
+      ],
+      "action": "The next time someone brings you a problem, ask for their proposed solution before you offer yours.",
+      "tags": ["coaching", "mentoring", "ownership"],
+      "since": "1.22.0"
+    },
+    {
+      "id": "mc-share-your-story",
+      "title": "Share your story, not just your rules",
+      "highlight": "story",
+      "summary": "Tell the mentee what you learned the hard way. Stories help people adapt your lessons to their own situation.",
+      "why": "A rule like \"always document decisions\" is easy to forget. A story about a decision you didn't document, and what it cost, is memorable and shows them how to adapt the lesson. Being open about your mistakes also makes it safer for them to share theirs.",
+      "try": [
+        "I made a similar mistake early on. Here's what happened and what I'd do differently.",
+        "When I was in your position, I found that [approach] helped. It may not fit your situation, but it's worth considering."
+      ],
+      "action": "Share one real story from your career with a mentee this month, including what went wrong.",
+      "tags": ["coaching", "mentoring", "trust"],
+      "since": "1.22.0"
+    },
+    {
+      "id": "mc-follow-up-celebrate",
+      "title": "Follow up and celebrate progress",
+      "highlight": "follow up",
+      "summary": "Coaching sticks when it's revisited. Check on the commitments you made and notice the wins.",
+      "why": "Most development plans fade because nobody asks about them again. A short follow-up shows you're invested, reinforces what was agreed, and gives you a natural moment to recognize progress. Celebrating small wins builds momentum and motivates people to keep going.",
+      "try": [
+        "Last time you planned to [action]. How did it go, and what did you learn?",
+        "I've noticed real progress on [skill]. What do you think made the difference?"
+      ],
+      "action": "Write down the commitments from your last mentoring session, then check in on one of them this week.",
+      "tags": ["coaching", "mentoring", "recognition"],
+      "since": "1.22.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mc-sc-just-tell-me",
+      "prompt": "A mentee brings you a problem with a client and says, \"Just tell me what to do.\" You know the answer.",
+      "options": [
+        {
+          "text": "Tell them the answer. They're asking, and it saves time.",
+          "correct": false,
+          "feedback": "It solves today's problem, but they'll come back with the next one. Build their judgment too."
+        },
+        {
+          "text": "Ask what they've already considered, and help them compare options before sharing your view.",
+          "correct": true,
+          "feedback": "You keep the thinking in their hands, and you still add your experience when it helps most."
+        },
+        {
+          "text": "Tell them to figure it out alone.",
+          "correct": false,
+          "feedback": "Leaving them without support isn't coaching. Guide them with questions and stay available."
+        }
+      ]
+    },
+    {
+      "id": "mc-sc-career-question",
+      "prompt": "A mentee asks, \"Should I apply for the team lead role?\" You think they'd be good at it, but you aren't sure they want it.",
+      "options": [
+        {
+          "text": "Say yes. You're confident they're ready.",
+          "correct": false,
+          "feedback": "Your confidence doesn't replace their own goals. They need to decide what they want."
+        },
+        {
+          "text": "Ask what they want from the role and what worries them, then talk through how each path fits their goals.",
+          "correct": true,
+          "feedback": "Goals first. You help them make a decision they can own."
+        },
+        {
+          "text": "Say it's too early and tell them to wait.",
+          "correct": false,
+          "feedback": "A blanket answer ignores their ambition. Explore their goals before advising on timing."
+        }
+      ]
+    }
+  ]
+}
