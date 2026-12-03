@@ -1,11 +1,11 @@
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, withPlaceholders } from './html.js?v=1.15.1';
-import { renderMarkdown } from './markdown.js?v=1.15.1';
-import { compareVersions } from './semver.js?v=1.15.1';
-import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.15.1';
-import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES, themeNames } from './illustrations.js?v=1.15.1';
-import { enhance, transition, confetti, initGlobalMotion, motionOK, toast } from './motion.js?v=1.15.1';
-import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.15.1';
+import { html, raw, render, withPlaceholders } from './html.js?v=1.16.0';
+import { renderMarkdown } from './markdown.js?v=1.16.0';
+import { compareVersions } from './semver.js?v=1.16.0';
+import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.16.0';
+import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES, themeNames } from './illustrations.js?v=1.16.0';
+import { enhance, transition, confetti, initGlobalMotion, motionOK, toast } from './motion.js?v=1.16.0';
+import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.16.0';
 
 const STORAGE_KEY = 'ascendant';
 const main = document.getElementById('main');
@@ -46,6 +46,13 @@ function learningStreak() {
   while (days.has(day.toLocaleDateString('en-CA'))) { streak++; day.setDate(day.getDate() - 1); }
   return streak;
 }
+
+const MILESTONES = {
+  1: 'First lesson practiced. A great start!',
+  10: '10 lessons practiced. You are building a habit!',
+  25: '25 lessons practiced. Quarter of the way there, and then some!',
+  50: '50 lessons practiced. That is serious commitment!',
+};
 
 const isPracticed = id => Boolean(state.store.practiced[id]);
 const isSaved = id => Boolean(state.store.saved[id]);
@@ -187,8 +194,62 @@ function lessonRow(lesson, { showModule = false } = {}) {
     </li>`;
 }
 
+// Each script is a button: click to copy it, then paste it into a real message.
 function scripts(list) {
-  return html`<div class="scripts">${list.map(s => html`<p class="script">${withPlaceholders(s)}</p>`)}</div>`;
+  return html`<div class="scripts">${list.map(s => html`
+    <button type="button" class="script" data-action="copy-script" data-text="${s}" title="Click to copy">
+      ${withPlaceholders(s)}<span class="copy-hint" aria-hidden="true">Copy</span>
+    </button>`)}</div>`;
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    // Fallback for browsers or contexts without the async clipboard API.
+    const area = Object.assign(document.createElement('textarea'), { value: text });
+    area.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(area);
+    area.select();
+    document.execCommand('copy');
+    area.remove();
+  }
+}
+
+// Rough reading time, at ~180 words a minute for short, practical text.
+function readingMinutes(lesson) {
+  const words = [lesson.summary, lesson.why, ...lesson.try, lesson.action].join(' ').split(/\s+/).length;
+  return Math.max(1, Math.round(words / 180));
+}
+
+// ---------- Topics (tags) ----------
+
+const prettyTag = tag => tag.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+
+function tagCounts() {
+  const counts = new Map();
+  for (const lesson of state.lessons) for (const t of lesson.tags || []) counts.set(t, (counts.get(t) || 0) + 1);
+  return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
+function viewTag(tag) {
+  const lessons = state.lessons.filter(l => (l.tags || []).includes(tag));
+  if (!lessons.length) return viewNotFound();
+  const moduleCount = new Set(lessons.map(l => l.moduleId)).size;
+  return html`
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Learn</a> / Topics / ${prettyTag(tag)}</nav>
+    <div class="stack">
+      ${pageHero({
+        eyebrow: '🏷️ Topic',
+        title: prettyTag(tag),
+        lead: `${lessons.length} lessons across ${moduleCount} module${moduleCount === 1 ? '' : 's'} touch on this.`,
+        art: artCanvas(`module:${lessons[0].moduleId}`, 160, 'page-hero-art'),
+      })}
+      <ul class="lesson-list">${lessons.map(l => lessonRow(l, { showModule: true }))}</ul>
+      <nav class="chips" aria-label="Other topics">
+        ${tagCounts().filter(([t]) => t !== tag).slice(0, 10).map(([t]) => html`<a href="#/tag/${t}">#${t}</a>`)}
+      </nav>
+    </div>`;
 }
 
 function updateBanner() {
@@ -289,6 +350,13 @@ function viewHome() {
       <section class="search"  aria-label="Search lessons">
         <input type="search" id="search" placeholder="🔍  Search lessons, e.g. feedback, presenting, bad news…" autocomplete="off">
         <ul class="lesson-list" id="search-results" style="margin-top:12px"></ul>
+      </section>
+
+      <section aria-labelledby="topics-title">
+        ${sectionHead('Browse by topic', 'topics-title')}
+        <div class="topics">
+          ${tagCounts().slice(0, 14).map(([t, n]) => html`<a class="topic" href="#/tag/${t}">#${t} <span>${n}</span></a>`)}
+        </div>
       </section>
 
       <section aria-labelledby="modules-title">
@@ -543,7 +611,7 @@ function viewLesson(id, tab = 'infographic') {
     <article class="stack">
       <header class="page-hero rise" style="--accent-local:${lessonAccent(lesson)}">
         <div class="page-hero-copy">
-        <p class="eyebrow">${mod.icon} Lesson ${lesson.index + 1} of ${mod.lessons.length}
+        <p class="eyebrow">${mod.icon} Lesson ${lesson.index + 1} of ${mod.lessons.length} · ${readingMinutes(lesson)} min read
           ${isNew(lesson) ? html`<span class="badge badge-new">New</span>` : ''}
           ${practiced ? html`<span class="badge badge-done">Practiced</span>` : ''}</p>
         <h1 data-vt="title-lesson-${lesson.id}">${lesson.title}</h1>
@@ -577,7 +645,7 @@ function viewLesson(id, tab = 'infographic') {
           <p>${lesson.action}</p>
         </section>`}
 
-      ${lesson.tags?.length ? html`<ul class="tags" aria-label="Tags">${lesson.tags.map(t => html`<li>#${t}</li>`)}</ul>` : ''}
+      ${lesson.tags?.length ? html`<ul class="tags" aria-label="Tags">${lesson.tags.map(t => html`<li><a href="#/tag/${t}">#${t}</a></li>`)}</ul>` : ''}
 
       <div class="btn-row">
         <button type="button" class="btn btn-practice" data-action="toggle-practiced" data-id="${id}" aria-pressed="${practiced}">
@@ -586,6 +654,7 @@ function viewLesson(id, tab = 'infographic') {
         <button type="button" class="btn btn-save" data-action="toggle-saved" data-id="${id}" aria-pressed="${saved}">
           ${saved ? '★ Saved' : '☆ Save for later'}
         </button>
+        <button type="button" class="btn" data-action="copy-link">🔗 Copy link</button>
       </div>
 
       <nav class="pager" aria-label="Lesson navigation">
@@ -718,7 +787,8 @@ function paletteItems() {
     const m = state.moduleById.get(l.moduleId);
     return { title: l.title, href: `#/lesson/${l.id}`, icon: m.icon, sub: `Lesson · ${m.title} · ${l.summary}` };
   });
-  return [...modules, ...pages, ...lessons];
+  const topics = tagCounts().map(([t, n]) => ({ title: `#${t}`, href: `#/tag/${t}`, icon: '🏷️', sub: `Topic · ${n} lessons` }));
+  return [...modules, ...pages, ...topics, ...lessons];
 }
 
 const showPalette = () => openPalette(paletteItems);
@@ -768,6 +838,7 @@ const routes = [
   [/^\/?$/, viewHome, 'home'],
   [/^\/module\/([\w-]+)(?:\/(lessons|practice))?$/, viewModule, 'home'],
   [/^\/lesson\/([\w-]+)(?:\/(read))?$/, (id, tab) => viewLesson(id, tab || 'infographic'), 'home'],
+  [/^\/tag\/([\w-]+)$/, viewTag, 'home'],
   [/^\/saved$/, viewSaved, 'saved'],
   [/^\/changelog$/, viewChangelog, 'changelog'],
   [/^\/infographics$/, viewInfographics, 'infographics'],
@@ -818,8 +889,18 @@ main.addEventListener('click', event => {
     if (isPracticed(id)) delete state.store.practiced[id];
     else {
       state.store.practiced[id] = new Date().toISOString();
-      confetti(el);
-      toast('Marked as practiced. Nice work!', '🎉');
+      const done = state.lessons.filter(l => isPracticed(l.id)).length;
+      const milestone = MILESTONES[done];
+      if (done === state.lessons.length) {
+        confetti(null, 240);
+        toast(`You finished all ${done} lessons! 🎓`, '🏆');
+      } else if (milestone) {
+        confetti(el, 150);
+        toast(milestone, '🏅');
+      } else {
+        confetti(el);
+        toast('Marked as practiced. Nice work!', '🎉');
+      }
     }
     saveStore();
     route({ keepScroll: true });
@@ -833,6 +914,16 @@ main.addEventListener('click', event => {
     }
     saveStore();
     route({ keepScroll: true });
+  } else if (action === 'copy-script') {
+    copyText(el.dataset.text);
+    const hint = el.querySelector('.copy-hint');
+    el.classList.add('copied');
+    if (hint) hint.textContent = '✓ Copied';
+    toast('Copied. Paste it into your message.', '📋');
+    setTimeout(() => { el.classList.remove('copied'); if (hint) hint.textContent = 'Copy'; }, 1800);
+  } else if (action === 'copy-link') {
+    copyText(location.href);
+    toast('Link copied', '🔗');
   } else if (action === 'answer') {
     answerScenario(el.dataset.scenario, Number(el.dataset.option), el);
   } else if (action === 'reset-practice') {
@@ -899,6 +990,7 @@ window.addEventListener('hashchange', () => transition(() => route()));
     initGlobalMotion();
     initTheme(document.getElementById('theme-toggle'));
     document.getElementById('open-palette').addEventListener('click', showPalette);
+    document.getElementById('open-palette-mobile')?.addEventListener('click', showPalette);
     await loadContent();
     document.getElementById('footer-version').textContent = `v${state.version}`;
     await route();

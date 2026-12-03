@@ -693,3 +693,93 @@ html.theme-switching .site-header, html.theme-switching .site-nav a, html.theme-
   .hero-medallion { transition: none; }
   .palette-box, .palette-backdrop, .theme-btn svg { transition: none; }
 }
+
+/* ==========================================================================
+   UX pass: copyable scripts, topics, mobile tab bar, skeleton, polish
+   ========================================================================== */
+
+/* "Try saying" scripts are buttons: click to copy */
+button.script { display: block; width: 100%; text-align: left; color: inherit; line-height: inherit; cursor: pointer; padding-right: 84px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+button.script:hover { transform: translateX(4px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+button.script:active { transform: scale(.995); }
+.script .copy-hint {
+  position: absolute; right: 12px; top: 50%; translate: 0 -50%; font: 700 .72rem var(--sans); font-style: normal; letter-spacing: .04em;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+  opacity: .55; transition: opacity .2s, background .2s, color .2s;
+}
+button.script:hover .copy-hint, button.script:focus-visible .copy-hint { opacity: 1; }
+button.script.copied { border-color: var(--ok); }
+button.script.copied .copy-hint { background: var(--ok-soft); color: var(--ok); opacity: 1; }
+
+/* Topics */
+.topics { display: flex; flex-wrap: wrap; gap: 10px; }
+.topic {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .9rem;
+  background: var(--surface); border: 1px solid var(--border); color: var(--ink-soft); transition: transform .2s, border-color .2s, color .2s, box-shadow .2s;
+}
+.topic span { font-size: .75rem; background: var(--bg); border-radius: 999px; padding: 0 8px; color: var(--muted); }
+.topic:hover { transform: translateY(-3px); border-color: var(--accent); color: var(--accent); box-shadow: var(--shadow); }
+.tags li { transition: border-color .2s, color .2s, transform .2s; }
+.tags li a { color: inherit; text-decoration: none; display: block; margin: -2px -10px; padding: 2px 10px; }
+.tags li:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+/* Skeleton loading screen */
+.skeleton { display: grid; gap: 14px; max-width: 760px; padding-top: 8px; }
+.sk { border-radius: 10px; background: linear-gradient(100deg, var(--border) 30%, color-mix(in srgb, var(--surface) 70%, var(--border)) 50%, var(--border) 70%); background-size: 300% 100%; animation: sk-shimmer 1.4s linear infinite; }
+.sk-eyebrow { height: 14px; width: 180px; }
+.sk-title { height: 44px; width: 90%; }
+.sk-title.short { width: 55%; }
+.sk-line { height: 16px; width: 80%; }
+.sk-line.short { width: 50%; }
+.sk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+.sk-card { height: 150px; border-radius: 18px; }
+@keyframes sk-shimmer { to { background-position: -300% 0; } }
+
+/* Module cards: an animated gradient border on hover */
+@property --angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.module-card:hover {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    conic-gradient(from var(--angle), var(--accent-local), #dca543, #2f6f73, var(--accent-local)) border-box;
+  animation: angle-spin 3.5s linear infinite;
+}
+@keyframes angle-spin { to { --angle: 360deg; } }
+
+/* Primary buttons get a shine sweep */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-130%);
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .35) 50%, transparent 70%);
+}
+.btn-primary:hover::after { transform: translateX(130%); transition: transform .8s ease; }
+
+/* Mobile: thumb-friendly bottom tab bar */
+.bottom-nav { display: none; }
+@media (max-width: 760px) {
+  .site-nav { display: none; }
+  .bottom-nav {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  }
+  .bottom-nav a, .bottom-nav button {
+    display: grid; justify-items: center; gap: 2px; padding: 6px 2px; border: none; border-radius: 12px; background: none;
+    color: var(--muted); font: 600 .68rem var(--sans); text-decoration: none; transition: background .2s, color .2s, transform .15s;
+  }
+  .bottom-nav span { font-size: 1.25rem; line-height: 1.2; transition: transform .25s cubic-bezier(.2, .9, .3, 1.4); }
+  .bottom-nav a:active span, .bottom-nav button:active span { transform: scale(.85); }
+  .bottom-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+  .bottom-nav a[aria-current="page"] span { transform: translateY(-2px) scale(1.12); }
+  body { padding-bottom: 72px; }
+  .to-top { bottom: 88px; }
+  .toasts { bottom: 90px; }
+  .sk-grid { grid-template-columns: 1fr; }
+  .header-inner { flex-wrap: nowrap; }
+  .brand-name { font-size: 1.15rem; letter-spacing: .1em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk, .module-card:hover { animation: none !important; }
+  .btn-primary:hover::after { transition: none; }
+}

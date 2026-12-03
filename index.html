@@ -8,9 +8,9 @@
   <meta property="og:title" content="Ascendant: Lead before you're asked">
   <meta property="og:description" content="Short, practical lessons with exact words to try and one small action for this week.">
   <meta name="theme-color" content="#1d2a44">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1.15.1">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1.16.0">
   <!-- ?v= is rewritten by scripts/release.mjs so browsers fetch fresh assets after each release -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=1.15.1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=1.16.0">
   <script>
     // Apply a saved light/dark choice before first paint so the page never flashes the wrong theme.
     try { var t = localStorage.getItem('ascendant-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -47,7 +47,15 @@
   </header>
 
   <main id="main" class="wrap" tabindex="-1">
-    <p class="loading">Loading…</p>
+    <p class="sr-only">Loading…</p>
+    <div class="skeleton" aria-hidden="true">
+      <div class="sk sk-eyebrow"></div>
+      <div class="sk sk-title"></div>
+      <div class="sk sk-title short"></div>
+      <div class="sk sk-line"></div>
+      <div class="sk sk-line short"></div>
+      <div class="sk-grid"><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div></div>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -70,6 +78,14 @@
     </div>
   </footer>
 
-  <script type="module" src="assets/js/app.js?v=1.15.1"></script>
+  <nav class="bottom-nav" aria-label="Quick navigation">
+    <a href="#/" data-nav="home"><span aria-hidden="true">🏠</span>Learn</a>
+    <a href="#/infographics" data-nav="infographics"><span aria-hidden="true">🖼️</span>Posters</a>
+    <button type="button" id="open-palette-mobile"><span aria-hidden="true">🔍</span>Search</button>
+    <a href="#/saved" data-nav="saved"><span aria-hidden="true">📌</span>Mine</a>
+    <a href="#/changelog" data-nav="changelog"><span aria-hidden="true">✨</span>New</a>
+  </nav>
+
+  <script type="module" src="assets/js/app.js?v=1.16.0"></script>
 </body>
 </html>

@@ -7,6 +7,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-03
+
+### Added
+- **Click any "Try saying" script to copy it**, ready to paste into a real message. A "Copy" label shows on each one, and a toast confirms it.
+- **Copy link** button on every lesson.
+- **Topics**: lesson tags are now links to topic pages that list every lesson on that theme across modules. A "Browse by topic" section on the home page shows the most common ones, and topics are searchable in the Ctrl+K palette.
+- **Reading time** on each lesson ("2 min read").
+- **Milestone celebrations** when you practice your 1st, 10th, 25th and 50th lesson, and a bigger one when you finish them all.
+- **Mobile bottom tab bar** (Learn, Posters, Search, Mine, New) that replaces the header menu on phones, so everything is reachable by thumb.
+- **Skeleton loading screen** instead of plain text while the app loads.
+- Module cards get an animated gradient border on hover, and primary buttons get a shine sweep.
+
+### Changed
+- On phones, the header is slimmer, and the back-to-top button and pop-up messages sit above the tab bar.
+
 ## [1.15.1] - 2026-12-03
 
 ### Fixed
