@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.31.0] - 2026-12-03
+
+### Added
+- Module **Lead Through Change** (5 lessons, 1 practice scenario): explain the why before the what, expect resistance and listen to it, create early visible wins, be honest about what you don't know yet, and check in often and adjust.
+
 ## [1.30.0] - 2026-12-03
 
 ### Added

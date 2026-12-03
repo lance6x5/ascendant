@@ -1,0 +1,108 @@
+{
+  "id": "lead-change",
+  "title": "Lead Through Change",
+  "icon": "🔄",
+  "description": "Help people understand, adjust to and commit to change, even when the change is unwelcome or unclear.",
+  "infographic": {
+    "title": "How to Lead Your Team Through Change",
+    "highlight": "Change",
+    "subtitle": "5 habits that turn uncertainty into momentum",
+    "scene": "owning-growth"
+  },
+  "since": "1.31.0",
+  "lessons": [
+    {
+      "id": "lc-explain-the-why",
+      "title": "Explain the why before the what",
+      "highlight": "why",
+      "summary": "People accept change more readily when they understand the reason behind it.",
+      "why": "Announcements that lead with the new process invite resistance. Starting with the problem the change solves, and why now, helps people see it as sensible rather than arbitrary. The why is what people hold onto when the details shift.",
+      "try": [
+        "We're changing [process] because [problem]. Here's what that means for you.",
+        "I know this is a lot. The reason it matters is [why]."
+      ],
+      "action": "Before your next change announcement, write the reason in one sentence and lead with it.",
+      "tags": ["change", "communication", "leadership"],
+      "since": "1.31.0"
+    },
+    {
+      "id": "lc-expect-resistance",
+      "title": "Expect resistance and listen to it",
+      "highlight": "resistance",
+      "summary": "Resistance usually signals a concern that hasn't been heard. Treat it as useful information.",
+      "why": "People who push back often see a risk the plan missed. Dismissing resistance pushes concerns underground, where they quietly undermine the change. Listening, separating valid concerns from misunderstandings, and responding openly builds buy-in.",
+      "try": [
+        "What's your biggest concern about this? I want to understand before we move.",
+        "That's a fair point. Here's what we've planned for it, and what we haven't yet."
+      ],
+      "action": "Hold one open conversation this week with someone who resists the change, and ask what they see that you might be missing.",
+      "tags": ["change", "listening", "influence"],
+      "since": "1.31.0"
+    },
+    {
+      "id": "lc-small-wins",
+      "title": "Create early, visible wins",
+      "highlight": "wins",
+      "summary": "Momentum builds when people see the change working in small, real ways.",
+      "why": "Big changes feel abstract until people see results. Identifying a quick, tangible improvement early and sharing it makes the change feel worthwhile and gives skeptics evidence to weigh.",
+      "try": [
+        "The first pilot saved us [time or effort]. Here's how that felt in practice.",
+        "We already see one improvement. Let's build on it."
+      ],
+      "action": "Identify one quick improvement a change could deliver in the first two weeks, and make sure everyone sees it.",
+      "tags": ["change", "momentum", "communication"],
+      "since": "1.31.0"
+    },
+    {
+      "id": "lc-admit-uncertainty",
+      "title": "Be honest about what you don't know yet",
+      "highlight": "don't know",
+      "summary": "Pretending certainty during change erodes trust. Say what's unknown and when you'll know more.",
+      "why": "People can handle uncertainty. What they can't handle is feeling misled. Being clear about what is decided, what is open and when answers will come keeps trust intact while the details are worked out.",
+      "try": [
+        "Here's what we know for sure, here's what we're still deciding, and we'll update you by [date].",
+        "I don't have that answer yet. I'll find out and get back to you."
+      ],
+      "action": "In your next update about a change, add a short section titled \"still open\" listing what's undecided and when it will be answered.",
+      "tags": ["change", "trust", "communication"],
+      "since": "1.31.0"
+    },
+    {
+      "id": "lc-check-in-often",
+      "title": "Check in often and adjust",
+      "highlight": "adjust",
+      "summary": "Change plans rarely survive contact with reality. Regular check-ins let you adapt and keep people on side.",
+      "why": "Adjusting in response to feedback shows people their input matters. Regular, brief check-ins catch problems early, surface new concerns and reinforce that the change is a shared effort, not a one-time announcement.",
+      "try": [
+        "How is the new process going for you? What's getting in the way?",
+        "Based on what you've told me, we're changing [step]. Thanks for raising it."
+      ],
+      "action": "Set a recurring 15-minute change check-in with your team for the next month, and act on at least one piece of feedback.",
+      "tags": ["change", "feedback", "leadership"],
+      "since": "1.31.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lc-sc-rollout-pushback",
+      "prompt": "A new tool rollout is meeting strong resistance. Your leader wants it done by month end, and the team is frustrated.",
+      "options": [
+        {
+          "text": "Tell the team the deadline is fixed and they need to adapt.",
+          "correct": false,
+          "feedback": "Pressure without listening deepens resistance and hides problems that will surface later."
+        },
+        {
+          "text": "Gather the team's specific concerns, share them with your leader, and agree on which ones to address before the deadline.",
+          "correct": true,
+          "feedback": "You keep the timeline honest, respect the concerns, and give your leader a realistic path forward."
+        },
+        {
+          "text": "Quietly delay the rollout without telling anyone.",
+          "correct": false,
+          "feedback": "Silent delays damage trust. Be transparent about the trade-offs and the plan."
+        }
+      ]
+    }
+  ]
+}
