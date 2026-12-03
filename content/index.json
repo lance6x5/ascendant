@@ -2,6 +2,7 @@
   "modules": [
     "visibility",
     "communicating-up",
+    "managing-up",
     "meetings",
     "feedback",
     "influence",

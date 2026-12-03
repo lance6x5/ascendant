@@ -186,6 +186,17 @@ function stairs(ctx) {
     rr(ctx, x, top, 400 - x, 6, [6, 0, 0, 0], P.cream);
   }
 }
+function calendar(ctx, x, y) {
+  rr(ctx, x, y, 100, 92, 6, P.cream);
+  rr(ctx, x, y, 100, 22, [6, 6, 0, 0], P.red);
+  [x + 24, x + 76].forEach(rx => rr(ctx, rx - 3, y - 6, 6, 14, 3, P.navy));
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 5; c++) {
+      const marked = r === 1 && c === 3;
+      rr(ctx, x + 10 + c * 17, y + 32 + r * 18, 13, 12, 2, marked ? P.mustard : P.wallShade);
+    }
+  }
+}
 function flag(ctx, x, y) {
   line(ctx, [[x, y], [x, y - 70]], P.navy, 4);
   poly(ctx, [[x + 2, y - 70], [x + 44, y - 58], [x + 2, y - 44]], P.red);
@@ -194,7 +205,7 @@ function flag(ctx, x, y) {
 // ---------- people ----------
 // (x, y) is the base of the neck. Seated people are drawn waist-up; desks drawn after them hide the rest.
 
-function person(ctx, { x, y, s = 1, skin = 0, hair = 0, style = 'short', shirt = P.navy, standing = false, arms = 'down', back = false }) {
+function person(ctx, { x, y, s = 1, skin = 0, hair = 0, style = 'short', shirt = P.navy, standing = false, arms = 'down', back = false, holding = 'cup' }) {
   const SK = SKIN[skin];
   const HR = HAIR[hair];
   ctx.save();
@@ -232,8 +243,16 @@ function person(ctx, { x, y, s = 1, skin = 0, hair = 0, style = 'short', shirt =
   }
   if (arms === 'cup') {
     rr(ctx, 8, 40, 40, 17, 8, shirt);                    // forearm across body
-    rr(ctx, -2, 22, 20, 26, [3, 3, 6, 6], P.cream);
-    rr(ctx, -2, 30, 20, 8, 0, P.red);
+    if (holding === 'clipboard') {
+      rr(ctx, -14, 6, 36, 48, 4, P.woodTop);
+      rr(ctx, -10, 12, 28, 38, 2, P.cream);
+      rr(ctx, -2, 3, 12, 7, 2, P.metalDark);
+      [20, 28, 36].forEach(ly => line(ctx, [[-5, ly], [12, ly]], P.metalDark, 2));
+      line(ctx, [[-6, 43], [-2, 47], [6, 39]], P.teal, 2.5);
+    } else {
+      rr(ctx, -2, 22, 20, 26, [3, 3, 6, 6], P.cream);
+      rr(ctx, -2, 30, 20, 8, 0, P.red);
+    }
     circle(ctx, 10, 50, 7, SK);
   }
   if (arms === 'point') {            // right arm raised up and to the right
@@ -340,6 +359,19 @@ const SCENES = {
     sparkle(ctx, 360, 66, 6, P.red);
     sparkle(ctx, 250, 120, 6, P.teal);
     person(ctx, { x: 172, y: 136, s: 0.72, skin: 3, hair: 1, style: 'bun', shirt: P.teal, standing: true, arms: 'point' });
+  },
+
+  'managing-up'(ctx) {
+    wall(ctx);
+    floor(ctx, 334);
+    calendar(ctx, 166, 44);
+    bubble(ctx, 96, 40, 80, 54, { tail: 'left', icon: 'check' });
+    sparkle(ctx, 300, 70, 8, P.mustard);
+    person(ctx, { x: 294, y: 182, s: 0.9, skin: 1, hair: 2, style: 'short', shirt: P.navy, arms: 'type' });
+    desk(ctx, 266, 180, 390);
+    laptopBack(ctx, 296, 266);
+    mug(ctx, 352, 238, P.red);
+    person(ctx, { x: 112, y: 150, s: 0.86, skin: 0, hair: 3, style: 'long', shirt: P.teal, standing: true, arms: 'cup', holding: 'clipboard' });
   },
 
   feedback(ctx) {

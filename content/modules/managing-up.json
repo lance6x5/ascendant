@@ -1,0 +1,137 @@
+{
+  "id": "managing-up",
+  "title": "Manage Up Effectively",
+  "icon": "🧭",
+  "description": "Build a strong working relationship with your manager: understand what they need, make their job easier, and get the support you need in return.",
+  "infographic": {
+    "title": "How to Manage Up Like a Pro",
+    "highlight": "Manage Up",
+    "subtitle": "6 habits that turn your manager into your biggest ally",
+    "scene": "managing-up"
+  },
+  "since": "1.3.0",
+  "lessons": [
+    {
+      "id": "mu-learn-their-style",
+      "title": "Learn how your manager likes to work",
+      "summary": "Some managers want detail, others want headlines. Ask, don't guess.",
+      "why": "Every manager has preferences: chat or email, daily notes or a weekly summary, data first or conclusion first. When you adapt to their style, your updates get read, your requests get answered faster, and working with you feels effortless. Asking directly is far quicker than learning by trial and error.",
+      "try": [
+        "How do you prefer to get updates from me: quick messages, or a weekly summary?",
+        "When something urgent comes up, what's the best way to reach you?"
+      ],
+      "action": "Ask your manager one question about how they like to work, and adjust your next update to match.",
+      "tags": ["managing-up", "communication", "relationships"],
+      "since": "1.3.0"
+    },
+    {
+      "id": "mu-know-their-goals",
+      "title": "Know what your manager is measured on",
+      "summary": "Your manager has a boss too. Understand their goals, and your work becomes easier to prioritize.",
+      "why": "Your manager's priorities are shaped by what they're accountable for. When you know those two or three goals, you can tie your work to them, make smarter trade-offs without asking, and frame your updates in terms that matter upstairs. It also shows you think beyond your own task list.",
+      "try": [
+        "What are the two or three things you most need to deliver this quarter?",
+        "How does [my project] help with what your leadership is asking of you?"
+      ],
+      "action": "Write down your manager's top three goals. If you can't, ask in your next 1:1.",
+      "tags": ["managing-up", "strategy", "impact"],
+      "since": "1.3.0"
+    },
+    {
+      "id": "mu-own-the-1on1",
+      "title": "Own your 1:1 agenda",
+      "summary": "Your 1:1 is your meeting. Arrive with an agenda instead of waiting to be asked.",
+      "why": "When managers have to drive every 1:1, the time drifts into status updates. Bringing a short agenda, with decisions you need, blockers, wins, and growth, makes the time useful, signals ownership, and makes sure the things that matter to you actually get discussed.",
+      "try": [
+        "I've put three things on our agenda: [decision], [blocker], and a quick win.",
+        "Can we save the last five minutes for my development goals?"
+      ],
+      "action": "Before your next 1:1, share a three-line agenda at least an hour in advance.",
+      "tags": ["managing-up", "meetings", "ownership"],
+      "since": "1.3.0"
+    },
+    {
+      "id": "mu-solutions-not-problems",
+      "title": "Bring options, not just problems",
+      "summary": "\"We have a problem\" adds to their load. \"Here are two options, and I'd pick A\" takes it off.",
+      "why": "Managers spend much of their day solving other people's problems. Arriving with a clear problem statement, a couple of options, and your recommendation shows judgment and makes a quick decision possible. Even if they pick a different option, you've done most of the thinking for them.",
+      "try": [
+        "Here's the problem, two options I see, and my recommendation: [option].",
+        "I can handle this with [option A] or [option B]. I'd go with A because [reason]. OK?"
+      ],
+      "action": "Next time you need to escalate, write down two options and your pick before you raise it.",
+      "tags": ["managing-up", "decisions", "ownership"],
+      "since": "1.3.0"
+    },
+    {
+      "id": "mu-clarify-done",
+      "title": "Clarify what \"done\" looks like",
+      "summary": "Vague requests lead to rework. Agree on the outcome, the format, and the deadline up front.",
+      "why": "\"Can you look into this?\" can mean a two-line answer or a two-week analysis. Misreading it wastes your time and frustrates your manager. A 30-second check on outcome, depth, and timing saves days of rework and shows you're thinking about what they really need.",
+      "try": [
+        "Before I start: what would a great outcome look like, and when do you need it?",
+        "Is this a quick gut-check or a full analysis? Who's it for?"
+      ],
+      "action": "For your next new task, confirm the outcome, the format, and the deadline in one short reply.",
+      "tags": ["managing-up", "communication", "focus"],
+      "since": "1.3.0"
+    },
+    {
+      "id": "mu-new-manager",
+      "title": "Get off to a fast start with a new manager",
+      "summary": "A new manager doesn't know your history. Give them a quick briefing in the first two weeks.",
+      "why": "New managers form impressions quickly, and they're starting from zero on what you've achieved. A short, proactive briefing on what you own, your recent wins, how you work best, and what you need resets the relationship on your terms. It also makes their onboarding easier, which they'll remember.",
+      "try": [
+        "Here's what I own, what I've delivered recently, and where I could use your help.",
+        "What should I know about how you like to work, and what you expect from me?"
+      ],
+      "action": "Prepare a one-page \"me in brief\" (scope, wins, goals, working style). Use it with your next new manager or skip-level.",
+      "tags": ["managing-up", "relationships", "career"],
+      "since": "1.3.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mu-sc-micromanage",
+      "prompt": "Your manager has started checking on your project every day and asking for detailed updates. It's slowing you down.",
+      "options": [
+        {
+          "text": "Ignore some of the requests so they get the hint.",
+          "correct": false,
+          "feedback": "Going quiet usually makes things worse. Micromanagement often comes from anxiety about missing information."
+        },
+        {
+          "text": "Propose a rhythm: \"Would a short written update every Tuesday and Thursday give you what you need? I'll flag anything urgent immediately.\"",
+          "correct": true,
+          "feedback": "You address their need for visibility on your terms. Predictable updates build the trust that reduces checking."
+        },
+        {
+          "text": "Tell them you'd work better with more autonomy.",
+          "correct": false,
+          "feedback": "Fair, but it doesn't solve their worry. Offer a better way for them to stay informed first."
+        }
+      ]
+    },
+    {
+      "id": "mu-sc-vague-task",
+      "prompt": "Your manager messages: \"Can you look into our churn numbers?\" and goes into back-to-back meetings.",
+      "options": [
+        {
+          "text": "Spend the next three days building a detailed churn analysis.",
+          "correct": false,
+          "feedback": "That might be exactly right, or a lot of wasted effort. You don't know yet."
+        },
+        {
+          "text": "Reply: \"Happy to. Is this a quick read for a meeting, or a deeper analysis? When do you need it?\"",
+          "correct": true,
+          "feedback": "A 30-second question saves days of rework and shows you're focused on what they actually need."
+        },
+        {
+          "text": "Wait until they're free so you can discuss it in person.",
+          "correct": false,
+          "feedback": "That delays the work for no reason. A quick written question lets them answer between meetings."
+        }
+      ]
+    }
+  ]
+}
