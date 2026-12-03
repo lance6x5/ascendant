@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-02
+
+### Added
+- **Everywhere:** a slowly drifting aurora background, ripples on every button and tab, and toast messages when you save, practice, copy or download. A back-to-top button appears as you scroll, and large panels get a soft glow that follows your cursor.
+- **Shared-element page transitions:** a module card's illustration and title morph into the module page header, lesson rows morph into the lesson page, gallery posters morph into the full poster, and the active menu item and tab glide to their new position. The header stays put while pages change.
+- **Home:** the headline rises in word by word, a scrolling ticker of all modules runs under the hero (it pauses on hover), and the main call-to-action leans toward your cursor.
+- **Practice tab:** a live score ring and score ("1 of 2 answered · 1 best answer"), confetti on a best answer, a bigger celebration when you finish a module's scenarios, and a "Try again" button. Your answers are kept while you switch tabs.
+- **Lesson pages:** "Try saying" scripts type themselves in, the "Do this week" check pulses, and previous/next buttons nudge in their direction.
+- **Infographics page:** an illustrated header, and hovering a poster thumbnail slowly scrolls through the whole poster.
+- **My lessons:** an illustrated header with an animated progress ring, plus floating illustrations and a "Start a lesson" button when a list is empty.
+- **What's new:** the changelog is now an animated timeline with a pulsing marker on the latest release.
+- **Not found page:** a floating illustration and a shimmering "404".
+
+### Changed
+- All new motion is turned off when your system asks for reduced motion.
+
 ## [1.10.0] - 2026-12-02
 
 ### Added
