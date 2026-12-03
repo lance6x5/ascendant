@@ -1,0 +1,149 @@
+{
+  "id": "negotiating-raise",
+  "title": "Negotiate Your Raise",
+  "icon": "💰",
+  "description": "Prepare, ask, and negotiate for the pay you've earned, with evidence, good timing and a clear number, while keeping the relationship strong.",
+  "infographic": {
+    "title": "How to Negotiate the Raise You've Earned",
+    "highlight": "Raise",
+    "subtitle": "6 steps to ask with confidence and get to yes",
+    "scene": "negotiating-raise"
+  },
+  "since": "1.8.0",
+  "lessons": [
+    {
+      "id": "raise-know-your-market",
+      "title": "Know your market value",
+      "highlight": "market value",
+      "summary": "Don't guess what you're worth. Research the range for your role, level and location before you ask.",
+      "why": "A request based on data is far harder to dismiss than one based on feelings. Salary surveys, job postings, recruiter conversations and trusted peers tell you what the market pays for your role. Knowing the range keeps you from asking too little, and gives your manager something concrete to take to HR.",
+      "try": [
+        "Based on market data for [role] at [level] in [location], the range is [low]–[high].",
+        "I've looked at a few sources, including [source], and I'd like to make sure I'm paid in line with the market."
+      ],
+      "action": "Collect three data points on pay for your role this week: a salary survey, a job posting, and one conversation.",
+      "tags": ["negotiation", "career", "preparation"],
+      "art": { "scene": "presenting", "icon": "chart" },
+      "since": "1.8.0"
+    },
+    {
+      "id": "raise-build-your-case",
+      "title": "Build your case on impact, not need",
+      "highlight": "impact",
+      "summary": "\"I need more\" is about you. \"Here's the value I've delivered\" is about the business.",
+      "why": "Raises are approved by people who must justify the cost. Personal reasons like rent or a new baby are real, but they don't give a decision-maker anything to defend. Results do: revenue earned, costs saved, risks avoided, scope taken on. Your wins log is your evidence.",
+      "try": [
+        "Over the last [period] I've [result], which [business impact].",
+        "My role has grown to include [new scope], which is usually done at [level]."
+      ],
+      "action": "Write a one-page case: your top three results with numbers, any new scope you've taken on, and the market range.",
+      "tags": ["negotiation", "impact", "visibility"],
+      "art": { "scene": "notebook", "icon": "list" },
+      "since": "1.8.0"
+    },
+    {
+      "id": "raise-time-it-right",
+      "title": "Time the ask well",
+      "highlight": "Time",
+      "summary": "Ask when budgets are being set and your wins are fresh, not in the middle of a crisis.",
+      "why": "Most pay decisions happen in a budget cycle, often months before they're announced. Raising it early in that cycle, or right after a visible win, gives your manager time and ammunition to fight for you. Asking during a reorg or a bad quarter makes \"no\" the easy answer.",
+      "try": [
+        "When do compensation decisions get made for next year? I'd like to talk before then.",
+        "Can we set aside time next week to talk about my compensation?"
+      ],
+      "action": "Find out when your company's compensation cycle runs, and put a reminder in your calendar six weeks before it.",
+      "tags": ["negotiation", "career", "timing"],
+      "art": { "scene": "calendar", "icon": "calendar" },
+      "since": "1.8.0"
+    },
+    {
+      "id": "raise-name-your-number",
+      "title": "Name your number first",
+      "highlight": "number",
+      "summary": "A specific, well-researched number sets the anchor for the whole conversation.",
+      "why": "Whoever names a number first tends to anchor the negotiation. A precise figure at the upper end of your researched range signals preparation and leaves room to meet in the middle. Asking for \"a bit more\" invites a token increase. Say your number calmly, then stop talking and let it land.",
+      "try": [
+        "Based on my results and the market range, I'm asking for [specific number].",
+        "I'd like to get to [number]. What would it take to make that happen?"
+      ],
+      "action": "Pick your number (ambitious but defensible) and practice saying it out loud, then staying silent, three times.",
+      "tags": ["negotiation", "communication", "confidence"],
+      "art": { "scene": "one-on-one", "icon": "money", "icon2": "question" },
+      "since": "1.8.0"
+    },
+    {
+      "id": "raise-turn-no-into-plan",
+      "title": "Turn a \"no\" into a plan",
+      "highlight": "plan",
+      "summary": "If the answer is \"not now\", agree on exactly what would make it \"yes\", and by when.",
+      "why": "A \"no\" is often about timing or budget, not your value. Leaving with clear criteria, a date to revisit, and your manager's commitment to advocate for you turns a disappointing meeting into a roadmap. Put it in writing so the plan survives reorgs and manager changes.",
+      "try": [
+        "I understand. What would I need to show for this to be a yes, and can we revisit it by [date]?",
+        "Can we put those goals in writing so we're both clear on what success looks like?"
+      ],
+      "action": "If you hear \"not now\", send a follow-up email within 24 hours summarizing the criteria and the date to revisit.",
+      "tags": ["negotiation", "managing-up", "ownership"],
+      "art": { "scene": "manager-desk", "icon": "up" },
+      "since": "1.8.0"
+    },
+    {
+      "id": "raise-beyond-salary",
+      "title": "Negotiate beyond base salary",
+      "highlight": "beyond",
+      "summary": "When pay is capped, other things often aren't: bonus, equity, title, training, flexibility or time off.",
+      "why": "Salary bands can be rigid, but many other forms of value are easier to approve. A title change, a training budget, an extra week of leave, a remote-work arrangement or a signing bonus might be worth as much to you, and cost the company less. Knowing what matters most to you gives you room to trade.",
+      "try": [
+        "If base salary is fixed right now, can we look at [bonus / equity / title / training]?",
+        "Flexibility matters a lot to me. Could we discuss [remote days / extra leave] as part of this?"
+      ],
+      "action": "Rank the five non-salary benefits that matter most to you, so you're ready if base pay is capped.",
+      "tags": ["negotiation", "career", "strategy"],
+      "art": { "scene": "hallway", "icon": "star", "icon2": "money" },
+      "since": "1.8.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "raise-sc-budget-frozen",
+      "prompt": "You ask for a raise and your manager says: \"Budgets are frozen this year. There's nothing I can do.\"",
+      "options": [
+        {
+          "text": "Accept it and drop the subject until next year.",
+          "correct": false,
+          "feedback": "You leave with nothing, not even a plan. A freeze on salary rarely freezes everything."
+        },
+        {
+          "text": "\"Understood. Can we agree on what I'd need to show for a raise when budgets open, and look at non-salary options now, like title or training?\"",
+          "correct": true,
+          "feedback": "You turn a \"no\" into a plan and explore other value. Your manager gets an easy way to help you."
+        },
+        {
+          "text": "Say you'll start interviewing elsewhere if nothing changes.",
+          "correct": false,
+          "feedback": "Ultimatums damage trust and can backfire. Only use one if you're truly ready to leave."
+        }
+      ]
+    },
+    {
+      "id": "raise-sc-low-counter",
+      "prompt": "You asked for a 12% increase. Your manager offers 4% and says it's the best they can do.",
+      "options": [
+        {
+          "text": "Take it right away so you don't seem difficult.",
+          "correct": false,
+          "feedback": "Accepting immediately leaves value on the table and signals the first offer was always enough."
+        },
+        {
+          "text": "Thank them, restate your impact and market data, and ask what flexibility exists on timing, bonus or a review in six months.",
+          "correct": true,
+          "feedback": "Calm, evidence-based, and open to creative options. That's how you close the gap without straining the relationship."
+        },
+        {
+          "text": "Tell them 4% is insulting.",
+          "correct": false,
+          "feedback": "Emotional reactions end negotiations. Stay on the facts and keep looking for options."
+        }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-02
+
+### Added
+- Module **Negotiate Your Raise** (6 lessons, 2 practice scenarios): know your market value, build your case on impact, time the ask, name your number, turn a "no" into a plan, and negotiate beyond base salary.
+- Module illustration for a pay conversation across the desk, and a new `money` icon (a stack of coins).
+- Each lesson in the module has its own illustration and highlighted headline word.
+
 ## [1.7.0] - 2026-12-02
 
 ### Added

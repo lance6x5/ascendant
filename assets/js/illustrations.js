@@ -361,6 +361,19 @@ const SCENES = {
     person(ctx, { x: 112, y: 150, s: 0.86, skin: 0, hair: 3, style: 'long', shirt: P.teal, standing: true, arms: 'cup', holding: 'clipboard' });
   },
 
+  'negotiating-raise'(ctx) {
+    wall(ctx);
+    windowView(ctx, 140, 34, 120, 100);
+    bubble(ctx, 30, 72, 92, 62, { tail: 'right', icon: 'money' });
+    bubble(ctx, 278, 72, 92, 62, { tail: 'left', icon: 'chart' });
+    sparkle(ctx, 200, 156, 9, P.mustard);
+    person(ctx, { x: 112, y: 198, s: 0.88, skin: 2, hair: 1, style: 'bun', shirt: P.teal, arms: 'down' });
+    person(ctx, { x: 288, y: 198, s: 0.88, skin: 0, hair: 0, style: 'short', shirt: P.navy, arms: 'down' });
+    desk(ctx, 282, 60, 340);
+    notebook(ctx, 120, 272);
+    mug(ctx, 262, 254, P.red);
+  },
+
   feedback(ctx) {
     wall(ctx);
     windowView(ctx, 140, 36, 120, 100);
@@ -452,6 +465,13 @@ const ICONS = {
     rr(ctx, x - 17, y - 14, 34, 30, 4, P.paper);
     rr(ctx, x - 17, y - 14, 34, 9, [4, 4, 0, 0], P.red);
     rr(ctx, x + 2, y + 1, 8, 8, 2, P.mustard);
+  },
+  money: (ctx, x, y) => {
+    [12, 4, -4].forEach(dy => {
+      ellipse(ctx, x, y + dy + 3, 17, 7, '#b8862a');
+      ellipse(ctx, x, y + dy, 17, 7, P.mustard);
+    });
+    glyph(ctx, '$', x, y - 13, '#8a5d12');
   },
   flag: (ctx, x, y) => {
     line(ctx, [[x - 8, y + 16], [x - 8, y - 16]], P.navy, 3);
