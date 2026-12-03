@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.32.0] - 2026-12-03
+
+### Added
+- Module **Lead Inclusively** (5 lessons, 1 practice scenario): notice who gets heard, build structures that invite input, credit ideas to the people who had them, challenge bias respectfully, and make opportunities visible and fair.
+
 ## [1.31.0] - 2026-12-03
 
 ### Added

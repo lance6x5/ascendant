@@ -1,0 +1,108 @@
+{
+  "id": "inclusive-leadership",
+  "title": "Lead Inclusively",
+  "icon": "🌈",
+  "description": "Build teams where everyone can contribute fully, by noticing who gets heard, designing fair processes and challenging bias when you see it.",
+  "infographic": {
+    "title": "How to Lead Inclusively",
+    "highlight": "Inclusively",
+    "subtitle": "5 habits that make room for every voice",
+    "scene": "difficult-conversations"
+  },
+  "since": "1.32.0",
+  "lessons": [
+    {
+      "id": "il-notice-who-speaks",
+      "title": "Notice who gets heard",
+      "highlight": "heard",
+      "summary": "In most meetings, a few voices dominate. Notice patterns before you decide what to do about them.",
+      "why": "Inclusion starts with awareness. Confident, senior or frequent speakers often shape decisions without meaning to exclude anyone. Simply tracking whose ideas are discussed and adopted reveals gaps you can then address.",
+      "try": [
+        "I notice we've heard mostly from [group] today. Let's hear from others before deciding.",
+        "Who hasn't shared yet? I'd like your view."
+      ],
+      "action": "In your next meeting, count how often each person speaks and whose ideas are picked up.",
+      "tags": ["inclusion", "meetings", "awareness"],
+      "since": "1.32.0"
+    },
+    {
+      "id": "il-structure-for-input",
+      "title": "Build structures that invite input",
+      "highlight": "structures",
+      "summary": "Good intentions don't include anyone. Use methods that give everyone a chance to contribute.",
+      "why": "Open discussion favors people who are fast, comfortable or senior. Techniques like written input before a meeting, round-robin turns or anonymous polls give quieter or newer colleagues a fair chance to shape the outcome.",
+      "try": [
+        "Before we discuss, please each add one idea to the doc. We'll go through them together.",
+        "Let's go around the room so everyone has a turn."
+      ],
+      "action": "Use one structured input method, such as written pre-reads or round-robin turns, in your next decision meeting.",
+      "tags": ["inclusion", "meetings", "decisions"],
+      "since": "1.32.0"
+    },
+    {
+      "id": "il-credit-ideas",
+      "title": "Credit ideas to the people who had them",
+      "highlight": "credit",
+      "summary": "Ideas from underrepresented colleagues are often repeated by others without credit. Name the source.",
+      "why": "When a quieter person's idea is later presented by someone else, the originator loses visibility and the team loses trust. Explicitly crediting the originator corrects that and encourages more people to speak up.",
+      "try": [
+        "I think [name]'s point about [idea] is key. Can you say more about it?",
+        "That's a great idea, and it came from [name] earlier. Let's build on it together."
+      ],
+      "action": "The next time a colleague's idea is discussed, name its origin out loud.",
+      "tags": ["inclusion", "recognition", "trust"],
+      "since": "1.32.0"
+    },
+    {
+      "id": "il-challenge-bias",
+      "title": "Challenge bias respectfully",
+      "highlight": "bias",
+      "summary": "Biased comments or decisions can slip by unnoticed. Name what you see calmly and redirect toward fairness.",
+      "why": "Bias often shows up as offhand remarks, assumptions about who can do what, or unequal opportunities. Gently pointing it out in the moment, focusing on the impact and the facts, helps people see it without a public fight, and protects the people affected.",
+      "try": [
+        "I want to push back on that. The assumption is that [group] can't handle [task], and I'm not sure that's based on evidence.",
+        "Let's check whether we'd make the same call if this were someone else."
+      ],
+      "action": "Next time you hear an assumption about someone's ability based on their background, respond with one calm question.",
+      "tags": ["inclusion", "courage", "fairness"],
+      "since": "1.32.0"
+    },
+    {
+      "id": "il-fair-opportunities",
+      "title": "Make opportunities visible and fair",
+      "highlight": "fair",
+      "summary": "Stretch assignments often go to the same people. Widen the pool and make criteria explicit.",
+      "why": "When opportunities are shared informally, they tend to flow to people who are already visible. Posting openings, stating criteria and asking for interest from a wider group of people makes advancement fairer and grows more talent.",
+      "try": [
+        "We're looking for someone for [project]. I'd like to hear from anyone who's interested, not just the usual names.",
+        "Here are the skills this role needs. Let's make sure we consider everyone who has them."
+      ],
+      "action": "For your next stretch opportunity, invite at least three people beyond your usual choices to express interest.",
+      "tags": ["inclusion", "growth", "fairness"],
+      "since": "1.32.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "il-sc-idea-taken",
+      "prompt": "In a meeting, a quieter colleague's idea gets dismissed. Ten minutes later, a senior peer presents the same idea as their own, and it's praised.",
+      "options": [
+        {
+          "text": "Say nothing. Raising it would look petty.",
+          "correct": false,
+          "feedback": "Silence lets the credit shift and tells the originator their ideas don't count."
+        },
+        {
+          "text": "In the moment, say, \"That's the idea [name] shared earlier. Let's make sure we give them credit.\"",
+          "correct": true,
+          "feedback": "A calm, factual credit correction protects the originator without turning the meeting into a confrontation."
+        },
+        {
+          "text": "Confront the senior peer publicly in the meeting.",
+          "correct": false,
+          "feedback": "Public confrontation escalates tension. Name the origin calmly and follow up privately if needed."
+        }
+      ]
+    }
+  ]
+}
