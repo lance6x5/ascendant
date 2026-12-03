@@ -1,0 +1,137 @@
+{
+  "id": "feedback",
+  "title": "Give Feedback That Lands",
+  "icon": "💬",
+  "description": "Give feedback people can hear and act on, to your peers, your team, and even your boss, without damaging the relationship.",
+  "infographic": {
+    "title": "How to Give Feedback That Actually Lands",
+    "highlight": "Lands",
+    "subtitle": "6 habits that make feedback useful, not painful",
+    "scene": "feedback"
+  },
+  "since": "1.2.0",
+  "lessons": [
+    {
+      "id": "fb-early-and-small",
+      "title": "Give it early, and keep it small",
+      "summary": "Feedback is a gift with an expiry date. Two minutes today beats a surprise at review time.",
+      "why": "Feedback saved up for a review arrives too late to be useful, and it lands as a verdict instead of help. Small, timely observations are easier to give and easier to hear, and they make feedback a normal part of working together rather than a big event that everyone dreads.",
+      "try": [
+        "Got two minutes? I have a quick observation from [meeting].",
+        "Small thing while it's fresh: [observation]."
+      ],
+      "action": "Give one piece of feedback within 24 hours of noticing it this week, positive or constructive.",
+      "tags": ["feedback", "communication", "habits"],
+      "since": "1.2.0"
+    },
+    {
+      "id": "fb-sbi",
+      "title": "Describe the situation, behavior and impact",
+      "summary": "Stick to what you saw and what it caused, not what you think it says about them.",
+      "why": "\"You're disorganized\" is a judgment people will argue with. \"In Tuesday's client call, when the numbers weren't ready, we lost ten minutes\" is a fact they can act on. The Situation–Behavior–Impact structure keeps feedback specific and fair, and it lowers defensiveness because it's about the work, not the person.",
+      "try": [
+        "In [situation], when you [behavior], the impact was [impact].",
+        "Here's what I noticed: [behavior]. Here's the effect I saw: [impact]."
+      ],
+      "action": "Write your next piece of feedback in Situation–Behavior–Impact form before you deliver it.",
+      "tags": ["feedback", "communication", "trust"],
+      "since": "1.2.0"
+    },
+    {
+      "id": "fb-specific-praise",
+      "title": "Praise in specifics, not generalities",
+      "summary": "\"Great job\" feels nice for a second. Specific praise tells people what to repeat.",
+      "why": "Generic praise is easy to forget and impossible to learn from. Naming exactly what someone did and why it mattered reinforces the behavior, builds real confidence, and shows you were paying attention. It also makes your constructive feedback more credible, because people know you notice the good too.",
+      "try": [
+        "The way you [specific action] in [situation] made [impact]. Keep doing that.",
+        "I want to call out how you handled [moment]. That's exactly what we need more of."
+      ],
+      "action": "Replace one \"great job\" this week with a specific sentence about what was great and why.",
+      "tags": ["feedback", "relationships", "leadership"],
+      "since": "1.2.0"
+    },
+    {
+      "id": "fb-conversation-not-verdict",
+      "title": "Make it a conversation, not a verdict",
+      "summary": "You saw one side. Ask for theirs before you decide what it means.",
+      "why": "You rarely have the full picture. There may be a constraint, a misunderstanding, or a reason you couldn't see. Asking for their perspective turns a lecture into problem-solving, often surfaces a better fix, and keeps their dignity intact. People commit to solutions they helped shape.",
+      "try": [
+        "That's what I saw. How did it look from your side?",
+        "Am I missing something about what was going on there?"
+      ],
+      "action": "After your next piece of constructive feedback, ask one open question and listen without rebutting.",
+      "tags": ["feedback", "listening", "trust"],
+      "since": "1.2.0"
+    },
+    {
+      "id": "fb-agree-next-step",
+      "title": "Agree on one next step",
+      "summary": "Feedback without a next step is just criticism. End with what will change and how you'll help.",
+      "why": "Even well-delivered feedback fades if nothing concrete follows. Agreeing on one specific action, plus any support you can offer, turns the conversation into progress. Checking in later shows you meant it and gives you a natural moment to recognize the improvement.",
+      "try": [
+        "What would you try differently next time? How can I help?",
+        "Let's check in after [next event] and see how it went."
+      ],
+      "action": "Close your next feedback conversation by agreeing on one action and a check-in date.",
+      "tags": ["feedback", "ownership", "growth"],
+      "since": "1.2.0"
+    },
+    {
+      "id": "fb-feedback-upward",
+      "title": "Give feedback upward, with care",
+      "summary": "Managers rarely get honest feedback. Offer it privately, with permission, and tie it to shared goals.",
+      "why": "Senior people often hear only what others think they want to hear, so thoughtful upward feedback is valuable, and memorable. Asking permission first, keeping it private, and framing it around a goal you both care about makes it safe to receive. Done well, it builds trust and marks you as someone with judgment.",
+      "try": [
+        "Would it be helpful if I shared an observation about [meeting/project]?",
+        "I think [change] could help us hit [shared goal] faster. Can I explain what I've seen?"
+      ],
+      "action": "In your next 1:1, ask your manager: \"Is there anything you'd like feedback on from my side?\"",
+      "tags": ["feedback", "managing-up", "trust"],
+      "since": "1.2.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fb-sc-interrupting",
+      "prompt": "A teammate keeps interrupting clients in calls. It's happened three times this week, and a client looked annoyed.",
+      "options": [
+        {
+          "text": "Save it for their performance review so it's documented.",
+          "correct": false,
+          "feedback": "By then it's happened dozens more times, and the review becomes an ambush. Feedback has an expiry date."
+        },
+        {
+          "text": "Right after the next call: \"In that call, when you jumped in while [client] was explaining, she stopped sharing. How did it feel from your side?\"",
+          "correct": true,
+          "feedback": "Timely, specific, focused on impact, and it opens a conversation. This is feedback they can actually use."
+        },
+        {
+          "text": "Tell them \"You need to be more respectful with clients.\"",
+          "correct": false,
+          "feedback": "That's a judgment about their character. Describe the behavior and its impact instead."
+        }
+      ]
+    },
+    {
+      "id": "fb-sc-manager",
+      "prompt": "Your manager often sends urgent requests at 6pm, and the team is burning out. You have a 1:1 tomorrow.",
+      "options": [
+        {
+          "text": "Say nothing. It's not your place to give your boss feedback.",
+          "correct": false,
+          "feedback": "Managers rarely hear this kind of thing, and the team pays the cost. Thoughtful upward feedback is a sign of leadership."
+        },
+        {
+          "text": "Raise it in the next team meeting so everyone can weigh in.",
+          "correct": false,
+          "feedback": "Feedback to your manager belongs in private first. In public it can feel like a pile-on."
+        },
+        {
+          "text": "Ask in your 1:1 whether you can share an observation, then link late requests to the team's energy and delivery goals.",
+          "correct": true,
+          "feedback": "Permission, privacy and a shared goal make it safe for your manager to hear, and to act on."
+        }
+      ]
+    }
+  ]
+}

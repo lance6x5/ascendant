@@ -159,9 +159,22 @@ main { flex: 1; padding-top: 32px; padding-bottom: 48px; }
 .option.wrong { background: var(--accent-soft); border-color: var(--accent); }
 .option .feedback { display: block; margin-top: 6px; font-size: .9rem; color: var(--ink-soft); }
 
+/* Module tabs */
+.tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--border); flex-wrap: wrap; }
+.tabs a { padding: 10px 16px; margin-bottom: -2px; border-bottom: 3px solid transparent; color: var(--ink-soft); text-decoration: none; font-weight: 600; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
+.tab-count { font-size: .75rem; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 0 7px; margin-left: 2px; color: var(--ink-soft); }
+.hint { font-size: .85rem; align-self: center; }
+
 /* Infographics */
 canvas.infographic { display: block; width: 100%; height: auto; }
-canvas.infographic.full { max-width: 760px; margin: 0 auto; padding: 0; overflow: hidden; }
+canvas.infographic.full { max-width: 820px; margin: 0 auto; padding: 0; overflow: hidden; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.chips a { font-size: .85rem; padding: 4px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--ink-soft); text-decoration: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chips a:hover { border-color: var(--ink-soft); color: var(--ink); }
+.chips a.done { border-color: var(--ok); color: var(--ok); }
+.chips a.done::before { content: "✓ "; }
 .infographic-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .infographic-card canvas.thumb { aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--border); }
 .infographic-card h3 { font-size: 1rem; }

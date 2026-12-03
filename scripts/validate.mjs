@@ -3,6 +3,7 @@
 //   --next X.Y.Z   (used by release.mjs) lessons not yet released must have "since": "X.Y.Z"
 
 import { SEMVER_RE, compareVersions, bumpVersion } from '../assets/js/semver.js';
+import { sceneNames } from '../assets/js/illustrations.js';
 import { readJSON, readText, parseChangelog, hasEntries, cacheBustedFiles, CACHE_BUST_RE } from './lib/project.mjs';
 
 const nextArg = process.argv.indexOf('--next');
@@ -72,7 +73,8 @@ for (const moduleId of index.modules) {
   requireFields(mod, ['title', 'icon', 'description', 'lessons'], file);
   checkSince(mod.since, file);
   if (mod.infographic) {
-    const { title = mod.title, highlight } = mod.infographic;
+    const { title = mod.title, highlight, scene } = mod.infographic;
+    if (scene && !sceneNames.includes(scene)) err(`${file}: infographic.scene "${scene}" is not one of: ${sceneNames.join(', ')}`);
     if (highlight && !title.toLowerCase().includes(highlight.toLowerCase())) {
       err(`${file}: infographic.highlight "${highlight}" does not appear in its title "${title}"`);
     }

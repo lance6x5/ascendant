@@ -1,8 +1,8 @@
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, withPlaceholders } from './html.js?v=1.1.0';
-import { renderMarkdown } from './markdown.js?v=1.1.0';
-import { compareVersions } from './semver.js?v=1.1.0';
-import { renderInfographic, canvasToBlob } from './infographic.js?v=1.1.0';
+import { html, raw, render, withPlaceholders } from './html.js?v=1.2.0';
+import { renderMarkdown } from './markdown.js?v=1.2.0';
+import { compareVersions } from './semver.js?v=1.2.0';
+import { renderInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.2.0';
 
 const STORAGE_KEY = 'ascendant';
 const main = document.getElementById('main');
@@ -208,35 +208,64 @@ function bindSearch() {
   });
 }
 
-function viewModule(id) {
+const MODULE_TABS = [
+  ['infographic', '🖼️ Infographic'],
+  ['lessons', '📚 Lessons'],
+  ['practice', '🎯 Practice'],
+];
+
+function viewModule(id, tab = 'infographic') {
   const mod = state.moduleById.get(id);
   if (!mod) return viewNotFound();
   const done = mod.lessons.filter(l => isPracticed(l.id)).length;
+  const tabs = MODULE_TABS.filter(([key]) => key !== 'practice' || mod.scenarios?.length);
+  const count = { lessons: mod.lessons.length, practice: mod.scenarios?.length };
 
   return html`
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Learn</a> / ${mod.title}</nav>
     <div class="stack">
       <header>
-        <p class="eyebrow">${mod.icon} Module</p>
+        <p class="eyebrow">${mod.icon} Module ${mod.lessons.some(isNew) ? html`<span class="badge badge-new">New</span>` : ''}</p>
         <h1>${mod.title}</h1>
         <p class="lead">${mod.description}</p>
         ${mod.credit ? html`<p class="muted"><small>${mod.credit.url
           ? html`<a href="${mod.credit.url}" target="_blank" rel="noopener">${mod.credit.text}</a>`
           : mod.credit.text}</small></p>` : ''}
         ${progressBar(done, mod.lessons.length)}
-        <p class="btn-row" style="margin-top:16px">
-          <a class="btn" href="#/infographic/${mod.id}">🖼️ View infographic</a>
-        </p>
       </header>
 
-      <ol class="lesson-list">${mod.lessons.map(l => lessonRow(l))}</ol>
+      <nav class="tabs" aria-label="Module views">
+        ${tabs.map(([key, label]) => html`
+          <a href="#/module/${mod.id}${key === 'infographic' ? '' : '/' + key}" ${raw(key === tab ? 'aria-current="page"' : '')}>
+            ${label}${count[key] ? html` <span class="tab-count">${count[key]}</span>` : ''}
+          </a>`)}
+      </nav>
 
-      ${mod.scenarios?.length ? html`
+      ${tab === 'lessons' ? html`<ol class="lesson-list">${mod.lessons.map(l => lessonRow(l))}</ol>` : ''}
+      ${tab === 'practice' ? html`
         <section aria-labelledby="practice-title">
-          <h2 id="practice-title">Practice: what would you do?</h2>
-          <div class="stack">${mod.scenarios.map(scenarioCard)}</div>
+          <h2 id="practice-title">What would you do?</h2>
+          <div class="stack">${(mod.scenarios || []).map(scenarioCard)}</div>
         </section>` : ''}
+      ${tab === 'infographic' ? infographicPanel(mod) : ''}
     </div>`;
+}
+
+function infographicPanel(mod) {
+  const canCopy = Boolean(window.ClipboardItem && navigator.clipboard?.write);
+  return html`
+    <section class="stack" aria-label="Infographic">
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" data-action="download-infographic" data-id="${mod.id}">⬇ Download PNG</button>
+        ${canCopy ? html`<button type="button" class="btn" data-action="copy-infographic" data-id="${mod.id}">📋 Copy image</button>` : ''}
+        <span class="muted hint">Tip: click any tip on the poster to open that lesson.</span>
+      </div>
+      ${infographicCanvas(mod, 'full card')}
+      <nav class="chips" aria-label="Lessons in this infographic">
+        ${mod.lessons.map((l, i) => html`
+          <a href="#/lesson/${l.id}" class="${isPracticed(l.id) ? 'done' : ''}" title="${l.title}">${i + 1}. ${l.title}</a>`)}
+      </nav>
+    </section>`;
 }
 
 function scenarioCard(sc) {
@@ -282,7 +311,7 @@ function viewLesson(id) {
 
   return html`
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="#/">Learn</a> / <a href="#/module/${mod.id}">${mod.title}</a>
+      <a href="#/">Learn</a> / <a href="#/module/${mod.id}/lessons">${mod.title}</a>
     </nav>
     <article class="stack">
       <header>
@@ -323,7 +352,7 @@ function viewLesson(id) {
         ${prev ? html`<a class="btn" href="#/lesson/${prev.id}" data-pager="prev">← ${prev.title}</a>` : html`<span></span>`}
         ${next
           ? html`<a class="btn btn-primary" href="#/lesson/${next.id}" data-pager="next">${next.title} →</a>`
-          : html`<a class="btn btn-primary" href="#/module/${mod.id}" data-pager="next">Back to module & practice →</a>`}
+          : html`<a class="btn btn-primary" href="#/module/${mod.id}/practice" data-pager="next">Practice what you learned →</a>`}
       </nav>
       <p class="kbd-hint">Tip: use ← and → keys to move between lessons.</p>
     </article>`;
@@ -384,34 +413,12 @@ function viewInfographics() {
       </header>
       <div class="grid infographic-grid">
         ${state.modules.map(mod => html`
-          <a class="card module-card infographic-card" href="#/infographic/${mod.id}">
+          <a class="card module-card infographic-card" href="#/module/${mod.id}">
             ${infographicCanvas(mod, 'thumb')}
             <h3>${mod.infographic?.title || mod.title} ${mod.lessons.some(isNew) ? html`<span class="badge badge-new">New</span>` : ''}</h3>
             <span class="meta">${mod.icon} ${mod.title}</span>
           </a>`)}
       </div>
-    </div>`;
-}
-
-function viewInfographic(id) {
-  const mod = state.moduleById.get(id);
-  if (!mod) return viewNotFound();
-  const canCopy = Boolean(window.ClipboardItem && navigator.clipboard?.write);
-  return html`
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="#/infographics">Infographics</a> / ${mod.title}
-    </nav>
-    <div class="stack">
-      <header>
-        <p class="eyebrow">${mod.icon} Infographic</p>
-        <h1>${mod.infographic?.title || mod.title}</h1>
-        <div class="btn-row">
-          <button type="button" class="btn btn-primary" data-action="download-infographic" data-id="${mod.id}">⬇ Download PNG</button>
-          ${canCopy ? html`<button type="button" class="btn" data-action="copy-infographic" data-id="${mod.id}">📋 Copy image</button>` : ''}
-          <a class="btn" href="#/module/${mod.id}">Open the full module →</a>
-        </div>
-      </header>
-      ${infographicCanvas(mod, 'full card')}
     </div>`;
 }
 
@@ -423,12 +430,12 @@ function viewNotFound() {
 
 const routes = [
   [/^\/?$/, viewHome, 'home'],
-  [/^\/module\/([\w-]+)$/, viewModule, 'home'],
+  [/^\/module\/([\w-]+)(?:\/(lessons|practice))?$/, viewModule, 'home'],
   [/^\/lesson\/([\w-]+)$/, viewLesson, 'home'],
   [/^\/saved$/, viewSaved, 'saved'],
   [/^\/changelog$/, viewChangelog, 'changelog'],
   [/^\/infographics$/, viewInfographics, 'infographics'],
-  [/^\/infographic\/([\w-]+)$/, viewInfographic, 'infographics'],
+  [/^\/infographic\/([\w-]+)$/, id => viewModule(id), 'home'],   // links from v1.1.0
 ];
 
 async function route({ keepScroll = false } = {}) {
@@ -458,6 +465,11 @@ async function route({ keepScroll = false } = {}) {
 // ---------- Events ----------
 
 main.addEventListener('click', event => {
+  if (event.target.matches('canvas.infographic.full')) {
+    const lessonId = hitTest(event.target, event);
+    if (lessonId) location.hash = `#/lesson/${lessonId}`;
+    return;
+  }
   const el = event.target.closest('[data-action]');
   if (!el) return;
   const { action, id } = el.dataset;
@@ -509,6 +521,12 @@ async function shareInfographic(action, id, button) {
   }
   setTimeout(() => { button.textContent = label; }, 2000);
 }
+
+main.addEventListener('mousemove', event => {
+  if (event.target.matches('canvas.infographic.full')) {
+    event.target.style.cursor = hitTest(event.target, event) ? 'pointer' : 'default';
+  }
+});
 
 document.addEventListener('keydown', event => {
   if (event.target.closest?.('input, textarea, select') || event.metaKey || event.ctrlKey || event.altKey) return;

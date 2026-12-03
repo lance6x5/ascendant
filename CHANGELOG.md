@@ -7,6 +7,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-02
+
+### Added
+- Module **Give Feedback That Lands** (6 lessons, 2 practice scenarios).
+- Illustrations: each infographic now has a flat-style office scene in the middle, a different one per module.
+- Click any tip on an infographic to open that lesson. Lesson shortcuts also appear under the poster.
+- Optional `infographic.scene` setting to pick an illustration (checked by `npm run validate`).
+
+### Changed
+- Module pages now open on the **infographic** by default, with **Lessons** and **Practice** tabs.
+- Redesigned infographics to look more like a printed one-pager: tips 3 and 4 sit either side of the illustration, with textured paper, larger headline type, a decorative divider and a "Follow Ascendant" footer.
+- Links to the old `#/infographic/<module>` pages now open the module's infographic tab.
+
 ## [1.1.0] - 2026-12-02
 
 ### Added
