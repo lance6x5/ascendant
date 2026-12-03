@@ -1,0 +1,108 @@
+{
+  "id": "networking",
+  "title": "Network With Purpose",
+  "icon": "🕸️",
+  "description": "Build relationships that help you learn, grow and get things done, through genuine connection rather than transactional networking.",
+  "infographic": {
+    "title": "How to Network With Purpose",
+    "highlight": "Purpose",
+    "subtitle": "5 habits for relationships that matter in both directions",
+    "scene": "personal-brand"
+  },
+  "since": "1.33.0",
+  "lessons": [
+    {
+      "id": "nw-know-who-to-meet",
+      "title": "Decide who you want to know, and why",
+      "highlight": "why",
+      "summary": "Random networking feels busy but rarely pays off. Pick a few people whose work or perspective would help you.",
+      "why": "Purposeful networking starts with a clear reason, learning a skill, understanding another function, finding a mentor. Naming two or three people or groups that would help you focus your time and make outreach feel natural.",
+      "try": [
+        "I'm trying to understand how [function] makes decisions. Would you be open to a short conversation?",
+        "I've been following your work on [topic], and I'd value your perspective."
+      ],
+      "action": "List three people or groups you'd like to know better in the next six months, and write why for each.",
+      "tags": ["networking", "relationships", "career"],
+      "since": "1.33.0"
+    },
+    {
+      "id": "nw-give-first",
+      "title": "Give before you ask",
+      "highlight": "give",
+      "summary": "People remember who helped them. Offer something useful before you need anything.",
+      "why": "Relationships built on exchange last longer than those built on requests. Sharing an article, making an introduction or offering feedback creates goodwill and makes future conversations feel natural rather than transactional.",
+      "try": [
+        "I saw this and thought of your work on [topic]. No need to reply.",
+        "I'd be happy to introduce you to [person] if that would help."
+      ],
+      "action": "Send one useful resource or introduction to someone in your network this week, with no ask attached.",
+      "tags": ["networking", "relationships", "generosity"],
+      "since": "1.33.0"
+    },
+    {
+      "id": "nw-follow-up",
+      "title": "Follow up after every good conversation",
+      "highlight": "follow up",
+      "summary": "Most networking fades after the first meeting. A short follow-up keeps the connection alive.",
+      "why": "A thoughtful follow-up within a few days shows you valued the conversation and gives the relationship a second step. Mentioning a specific point from the discussion makes it personal and memorable.",
+      "try": [
+        "Thanks for the chat about [topic]. The point about [detail] stuck with me, and I've started [action].",
+        "Great talking with you. I'd love to keep in touch. Could we check in next month?"
+      ],
+      "action": "After your next networking conversation, send a follow-up within 48 hours that mentions one specific thing you discussed.",
+      "tags": ["networking", "follow-up", "relationships"],
+      "since": "1.33.0"
+    },
+    {
+      "id": "nw-ask-well",
+      "title": "Ask for advice, not a favor",
+      "highlight": "advice",
+      "summary": "People are more willing to help when the request is small, specific and respects their time.",
+      "why": "\"Can you help me find a job?\" is hard to answer. \"What would you look for in someone applying for this role?\" is easy and generous. Specific, bounded requests make it simple for people to say yes and often lead to deeper support.",
+      "try": [
+        "I have one question about [topic]. Do you have 15 minutes sometime this month?",
+        "If you were in my position, what would you do first?"
+      ],
+      "action": "Make one specific, small request this week, such as a question you can ask in a 15-minute call.",
+      "tags": ["networking", "communication", "influence"],
+      "since": "1.33.0"
+    },
+    {
+      "id": "nw-cross-the-lines",
+      "title": "Connect across teams and levels",
+      "highlight": "across",
+      "summary": "Your most useful connections are often outside your immediate team or level.",
+      "why": "People in your own team think like you. Connections across functions, levels and locations bring new information, opportunities and perspectives. Reaching across these lines is one of the fastest ways to widen your view and your influence.",
+      "try": [
+        "I'm trying to learn more about how your team works. Could we grab a coffee?",
+        "Our teams overlap on [project]. Would you like to compare notes?"
+      ],
+      "action": "Schedule a 20-minute conversation with someone from a team you rarely work with this month.",
+      "tags": ["networking", "collaboration", "visibility"],
+      "since": "1.33.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "nw-sc-conference-mixer",
+      "prompt": "At an industry event, you meet a senior leader you'd like to learn from. You have about two minutes.",
+      "options": [
+        {
+          "text": "Hand over your résumé and ask for a job referral.",
+          "correct": false,
+          "feedback": "A job request in a two-minute encounter feels transactional and puts them on the spot."
+        },
+        {
+          "text": "Mention something specific you admire about their work, ask one thoughtful question, and suggest a follow-up conversation.",
+          "correct": true,
+          "feedback": "Specific praise, a single good question and a light next step make a memorable and natural start."
+        },
+        {
+          "text": "Talk about yourself for the full two minutes so they know who you are.",
+          "correct": false,
+          "feedback": "Networking is a two-way exchange. Showing interest in them builds the connection faster."
+        }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.33.0] - 2026-12-03
+
+### Added
+- Module **Network With Purpose** (5 lessons, 1 practice scenario): decide who you want to know and why, give before you ask, follow up after every good conversation, ask for advice not a favor, and connect across teams and levels.
+
 ## [1.32.0] - 2026-12-03
 
 ### Added
