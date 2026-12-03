@@ -401,6 +401,17 @@ const SCENES = {
     person(ctx, { x: 330, y: 372, s: 0.78, skin: 3, hair: 3, style: 'curly', shirt: P.mustard, back: true, arms: 'none' });
   },
 
+  'time-management'(ctx) {
+    wall(ctx);
+    floor(ctx, 336);
+    clock(ctx, 92, 84, 28);
+    bigCalendar(ctx, 218, 52, P.red);
+    sparkle(ctx, 190, 70, 7, P.mustard);
+    sparkle(ctx, 384, 70, 8, P.teal);
+    person(ctx, { x: 128, y: 164, s: 0.9, skin: 1, hair: 0, style: 'short', shirt: P.teal, standing: true, arms: 'point' });
+    plant(ctx, 352, 330, 0.8);
+  },
+
   feedback(ctx) {
     wall(ctx);
     windowView(ctx, 140, 36, 120, 100);

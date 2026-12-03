@@ -1,0 +1,149 @@
+{
+  "id": "time-management",
+  "title": "Manage Your Time and Priorities",
+  "icon": "⏳",
+  "description": "Spend your limited hours on the work that moves the needle: decide what matters, protect time for it, and stay in control when everything feels urgent.",
+  "infographic": {
+    "title": "How to Master Time and Priorities",
+    "highlight": "Priorities",
+    "subtitle": "6 habits for doing the right things, not just more things",
+    "scene": "time-management"
+  },
+  "since": "1.14.0",
+  "lessons": [
+    {
+      "id": "tm-urgent-vs-important",
+      "title": "Separate urgent from important",
+      "highlight": "important",
+      "summary": "Urgent things shout. Important things build your career. Don't let the first crowd out the second.",
+      "why": "Most of a busy week goes to requests that are urgent but low value, because they arrive with a deadline and a person waiting. The work that grows you and your team, like planning, relationships and skills, is important but rarely urgent, so it quietly never happens. Sorting tasks by both questions shows you where your time is really going.",
+      "try": [
+        "Is this urgent, important, both, or neither? Let me sort before I commit.",
+        "I can do that today, or finish [important project]. Which matters more for [goal]?"
+      ],
+      "action": "List this week's tasks and mark each as urgent, important, both or neither. Block time for the \"important, not urgent\" ones first.",
+      "tags": ["time", "priorities", "focus"],
+      "art": { "scene": "thinking", "icon": "target" },
+      "since": "1.14.0"
+    },
+    {
+      "id": "tm-top-three",
+      "title": "Pick your top three for the day",
+      "highlight": "top three",
+      "summary": "A to-do list of 20 items is a wish list. Three outcomes you protect is a plan.",
+      "why": "Long lists make everything look equally important, so you drift toward the easy items. Choosing three outcomes each morning, ideally the night before, gives the day a spine. If you finish them, everything else is a bonus. If the day blows up, you still moved the work that mattered.",
+      "try": [
+        "My three priorities today are [one], [two] and [three].",
+        "If I can only finish one thing today, it's [priority]. Does that match what you need?"
+      ],
+      "action": "Tonight, write down the three outcomes that would make tomorrow a success. Put them where you'll see them first.",
+      "tags": ["time", "priorities", "habits"],
+      "art": { "scene": "notebook", "icon": "list" },
+      "since": "1.14.0"
+    },
+    {
+      "id": "tm-deep-work-blocks",
+      "title": "Block time for deep work",
+      "highlight": "deep work",
+      "summary": "Your best thinking needs long, uninterrupted stretches. If it isn't in the calendar, it won't happen.",
+      "why": "Hard, valuable work, like writing, analysis or design, needs uninterrupted focus, and every interruption costs several minutes to recover from. A recurring calendar block, ideally during your sharpest hours, treats that work as a real commitment. Meetings fill whatever space you leave open, so claim it first.",
+      "try": [
+        "I'm blocking [time] for focused work on [project]. I'll be back online at [time].",
+        "Could we move this to [afternoon]? My mornings are reserved for [project]."
+      ],
+      "action": "Put two 90-minute focus blocks on your calendar this week, at the time of day you think best.",
+      "tags": ["time", "focus", "habits"],
+      "art": { "scene": "calendar", "icon": "clock" },
+      "since": "1.14.0"
+    },
+    {
+      "id": "tm-batch-small-stuff",
+      "title": "Batch the small stuff",
+      "highlight": "Batch",
+      "summary": "Email, approvals and quick replies take far less time when you do them in a few windows, not all day.",
+      "why": "Checking messages constantly splits your attention into pieces and makes every task slower. Grouping similar small tasks into two or three set windows lets you move through them quickly and leaves the rest of the day for real work. Most people find that nothing truly urgent is missed.",
+      "try": [
+        "I check messages at [times] each day. For anything urgent, please call me.",
+        "I'll get back to you by end of day with the answer."
+      ],
+      "action": "Choose two set times tomorrow to handle email and chat, and close them the rest of the time.",
+      "tags": ["time", "focus", "communication"],
+      "art": { "scene": "desk", "icon": "mail" },
+      "since": "1.14.0"
+    },
+    {
+      "id": "tm-renegotiate-priorities",
+      "title": "Renegotiate priorities, don't just absorb them",
+      "highlight": "Renegotiate",
+      "summary": "When a new request arrives and your plate is full, ask what moves down, instead of silently working nights.",
+      "why": "Saying yes to everything hides the trade-off from the people who set priorities, and it burns you out. When you show your manager the full list and ask which item gives way, you turn a hidden cost into a shared decision. It also shows you understand the business well enough to rank the work.",
+      "try": [
+        "I can take that on. Here's my current list. What should move down or off?",
+        "If this is the new top priority, [project] will slip to [date]. Is that acceptable?"
+      ],
+      "action": "The next time you get a new request, share your list with the requester and ask what should give.",
+      "tags": ["time", "managing-up", "priorities"],
+      "art": { "scene": "manager-desk", "icon": "check" },
+      "since": "1.14.0"
+    },
+    {
+      "id": "tm-protect-focus",
+      "title": "Protect your focus from interruptions",
+      "highlight": "focus",
+      "summary": "Notifications, drop-ins and open tabs are other people's priorities arriving on your time.",
+      "why": "Each interruption has a hidden cost: the time it takes to get back to where you were. Turning off non-essential notifications, setting a status, and telling colleagues when you're reachable cuts that cost sharply. People respect clear boundaries far more than they resent them.",
+      "try": [
+        "I'm heads-down until [time]. Anything urgent, call me, otherwise I'll reply after.",
+        "Can I get back to you at [time]? I want to give this my full attention."
+      ],
+      "action": "Turn off all non-essential notifications for one full day and note how much more you get done.",
+      "tags": ["time", "focus", "habits"],
+      "art": { "scene": "phone", "icon": "stop" },
+      "since": "1.14.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tm-sc-everything-urgent",
+      "prompt": "It's Monday. You have a major deliverable due Friday, and three colleagues send \"quick\" requests marked urgent before 10am.",
+      "options": [
+        {
+          "text": "Do all three right away so nobody is waiting.",
+          "correct": false,
+          "feedback": "That's how Friday's deliverable ends up crammed into Thursday night. Not every urgent request is important."
+        },
+        {
+          "text": "Block time for the deliverable first, then reply to each: \"I can do this by [time]. Is that OK?\" and negotiate the rest.",
+          "correct": true,
+          "feedback": "You protect the important work, give each person a clear answer, and keep the trade-offs visible."
+        },
+        {
+          "text": "Ignore the messages until the deliverable is done.",
+          "correct": false,
+          "feedback": "Silence creates friction and surprises. A quick reply with a time is far better."
+        }
+      ]
+    },
+    {
+      "id": "tm-sc-new-project",
+      "prompt": "Your manager asks you to take on a new project. You're already at full capacity on two others.",
+      "options": [
+        {
+          "text": "Say yes and work evenings to fit it in.",
+          "correct": false,
+          "feedback": "It hides the cost and sets up a pattern. Quality slips and burnout follows."
+        },
+        {
+          "text": "\"Happy to help. Here's my current list. Which should move down or slip to make room?\"",
+          "correct": true,
+          "feedback": "You say yes to the goal, and let your manager make the trade-off with full information."
+        },
+        {
+          "text": "Say no because you're too busy.",
+          "correct": false,
+          "feedback": "A flat no misses the chance to help set priorities. Offer options instead."
+        }
+      ]
+    }
+  ]
+}

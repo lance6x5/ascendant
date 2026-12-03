@@ -7,6 +7,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-03
+
+### Added
+- Module **Manage Your Time and Priorities** (6 lessons, 2 practice scenarios): separate urgent from important, pick your top three for the day, block time for deep work, batch the small stuff, renegotiate priorities instead of absorbing them, and protect your focus from interruptions.
+- Module illustration of someone pointing at a clock and a wall calendar.
+- Each lesson in the module has its own illustration and highlighted headline word.
+
 ## [1.13.0] - 2026-12-03
 
 ### Added

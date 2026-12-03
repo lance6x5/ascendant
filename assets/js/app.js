@@ -1,11 +1,11 @@
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, withPlaceholders } from './html.js?v=1.13.0';
-import { renderMarkdown } from './markdown.js?v=1.13.0';
-import { compareVersions } from './semver.js?v=1.13.0';
-import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.13.0';
-import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES, themeNames } from './illustrations.js?v=1.13.0';
-import { enhance, transition, confetti, initGlobalMotion, motionOK, toast } from './motion.js?v=1.13.0';
-import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.13.0';
+import { html, raw, render, withPlaceholders } from './html.js?v=1.14.0';
+import { renderMarkdown } from './markdown.js?v=1.14.0';
+import { compareVersions } from './semver.js?v=1.14.0';
+import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.14.0';
+import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES, themeNames } from './illustrations.js?v=1.14.0';
+import { enhance, transition, confetti, initGlobalMotion, motionOK, toast } from './motion.js?v=1.14.0';
+import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.14.0';
 
 const STORAGE_KEY = 'ascendant';
 const main = document.getElementById('main');
