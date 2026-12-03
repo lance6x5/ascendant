@@ -7,6 +7,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-02
+
+### Added
+- Module **Handle Difficult Conversations** (6 lessons, 2 practice scenarios): prepare your intent, open with the purpose, listen until they feel heard, name the emotion, separate facts from stories, and know when to pause.
+- Module illustration of a tense talk that's starting to clear, and a new `cloud` icon (a storm cloud with the sun breaking through).
+- Each lesson in the module has its own illustration and highlighted headline word.
+
 ## [1.9.0] - 2026-12-02
 
 ### Added

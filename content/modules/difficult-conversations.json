@@ -1,0 +1,149 @@
+{
+  "id": "difficult-conversations",
+  "title": "Handle Difficult Conversations",
+  "icon": "🗣️",
+  "description": "Stay calm and constructive when the stakes are high, emotions run hot, or the news is hard to hear, and come out with the relationship intact.",
+  "infographic": {
+    "title": "How to Handle Difficult Conversations with Grace",
+    "highlight": "Difficult",
+    "subtitle": "6 habits for turning tension into progress",
+    "scene": "difficult-conversations"
+  },
+  "since": "1.10.0",
+  "lessons": [
+    {
+      "id": "dc-prepare-intent",
+      "title": "Prepare your intent, not a script",
+      "highlight": "intent",
+      "summary": "Know what you want for yourself, for them and for the relationship. Then stay flexible on the words.",
+      "why": "Scripted conversations fall apart the moment the other person goes off-script. A clear intent survives anything. Before you start, answer three questions: What do I really want? What do I want for them? What do I want for our relationship? When things get heated, those answers keep you on course.",
+      "try": [
+        "What I really want here is [outcome], for both of us.",
+        "My goal isn't to win this. It's to find a way forward that works for [both of us / the team]."
+      ],
+      "action": "Before your next hard conversation, write one line each: what you want for you, for them, and for the relationship.",
+      "tags": ["conversations", "preparation", "relationships"],
+      "art": { "scene": "thinking", "icon": "target" },
+      "since": "1.10.0"
+    },
+    {
+      "id": "dc-open-with-purpose",
+      "title": "Open with the purpose, not the problem",
+      "highlight": "purpose",
+      "summary": "Your first 30 seconds set the tone. Start with the shared goal before you get to what went wrong.",
+      "why": "Opening with \"We need to talk about your mistake\" puts people on the defensive before you've said anything useful. Starting with a purpose you both care about, like a successful launch, a happy client or a healthy team, signals that you're on the same side and makes the hard part easier to hear.",
+      "try": [
+        "I want to talk about [topic] because I care about [shared goal], and I think we can get there together.",
+        "Can we take a few minutes on [issue]? I want to make sure [project] goes well for both of us."
+      ],
+      "action": "Write the opening sentence for a conversation you've been avoiding, starting with the shared purpose.",
+      "tags": ["conversations", "communication", "trust"],
+      "art": { "scene": "one-on-one", "icon": "bulb", "icon2": "dots" },
+      "since": "1.10.0"
+    },
+    {
+      "id": "dc-listen-first",
+      "title": "Listen until they feel heard",
+      "highlight": "heard",
+      "summary": "People can't take in your view while they're still defending theirs. Let them finish, then reflect it back.",
+      "why": "When someone feels unheard, they repeat themselves louder. Listening fully, then summarizing their point in your own words, lowers the temperature fast. It also often reveals the real issue, which is rarely the first thing said. You don't have to agree to show you understand.",
+      "try": [
+        "Let me make sure I've got this: you're saying [summary]. Is that right?",
+        "What else is on your mind about this?"
+      ],
+      "action": "In your next tense conversation, summarize the other person's view before you share your own.",
+      "tags": ["conversations", "listening", "relationships"],
+      "art": { "scene": "hallway", "icon": "heart", "icon2": "dots" },
+      "since": "1.10.0"
+    },
+    {
+      "id": "dc-name-the-emotion",
+      "title": "Name the emotion to lower the temperature",
+      "highlight": "temperature",
+      "summary": "Ignoring strong feelings makes them grow. Calmly naming them helps everyone think again.",
+      "why": "When emotions run high, people stop hearing logic. Acknowledging what you see, gently and without judgment, shows respect and gives the other person a moment to reset. The same goes for you: noticing \"I'm getting frustrated\" is often enough to stop it running the conversation.",
+      "try": [
+        "It sounds like this has been really frustrating for you.",
+        "I can tell this matters a lot to you. It matters to me too."
+      ],
+      "action": "Next time a conversation heats up, name the emotion you notice (theirs or yours) before responding to the content.",
+      "tags": ["conversations", "emotions", "presence"],
+      "art": { "scene": "one-on-one", "icon": "cloud", "icon2": "heart" },
+      "since": "1.10.0"
+    },
+    {
+      "id": "dc-facts-vs-stories",
+      "title": "Separate facts from stories",
+      "highlight": "facts",
+      "summary": "\"You missed the deadline\" is a fact. \"You don't care\" is a story you've told yourself.",
+      "why": "We fill gaps with explanations, and they're usually less generous than the truth. Starting with observable facts and offering your interpretation as a possibility, not a verdict, invites the other person to fill in what you don't know. Many conflicts dissolve once the real story comes out.",
+      "try": [
+        "Here's what I saw: [fact]. The story I'm telling myself is [interpretation]. What am I missing?",
+        "I may be wrong about this, so help me understand what happened with [situation]."
+      ],
+      "action": "Before your next difficult conversation, write two columns: what you know for sure, and what you're assuming.",
+      "tags": ["conversations", "feedback", "trust"],
+      "art": { "scene": "presenting", "icon": "list" },
+      "since": "1.10.0"
+    },
+    {
+      "id": "dc-pause-and-return",
+      "title": "Know when to pause and come back",
+      "highlight": "pause",
+      "summary": "Some conversations can't be finished in one sitting. A planned pause beats saying something you'll regret.",
+      "why": "Once tempers are high, every extra minute risks real damage. Calling a pause isn't avoidance as long as you commit to a specific time to come back. Both people get to cool down, reflect and return with better ideas, and you show that the relationship matters more than winning the moment.",
+      "try": [
+        "I want to get this right, and I don't think we will in the next ten minutes. Can we pick it up tomorrow at [time]?",
+        "Let's take a break and come back to this. I'm committed to working it out with you."
+      ],
+      "action": "Agree on a pause phrase with yourself in advance, and use it the next time a conversation stops being productive.",
+      "tags": ["conversations", "emotions", "timing"],
+      "art": { "scene": "calendar", "icon": "clock" },
+      "since": "1.10.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dc-sc-public-blame",
+      "prompt": "In a team meeting, a peer says the project slipped \"because of your team\". That's not accurate, and people are looking at you.",
+      "options": [
+        {
+          "text": "Push back hard right there and list everything their team got wrong.",
+          "correct": false,
+          "feedback": "A public counter-attack turns a disagreement into a fight, and everyone remembers the tension, not the facts."
+        },
+        {
+          "text": "Stay calm: \"I see it differently. Let's look at the timeline together after this meeting.\" Then follow up privately with facts.",
+          "correct": true,
+          "feedback": "You protect your team's credibility without escalating, and you move the real conversation somewhere it can go well."
+        },
+        {
+          "text": "Say nothing to keep the peace.",
+          "correct": false,
+          "feedback": "Silence lets an inaccurate story stand in front of everyone. A calm, brief response matters."
+        }
+      ]
+    },
+    {
+      "id": "dc-sc-heated-report",
+      "prompt": "You tell a direct report their project is being cancelled. They get upset and say, \"So all my work was for nothing?\"",
+      "options": [
+        {
+          "text": "Explain the business reasons in more detail until they understand.",
+          "correct": false,
+          "feedback": "Logic won't land yet. They need to feel heard before they can take in the reasons."
+        },
+        {
+          "text": "\"I can hear how disappointing this is. You put a lot into it.\" Pause, listen, and then talk about what their work made possible and what's next.",
+          "correct": true,
+          "feedback": "Naming the emotion and listening first lowers the temperature, so the conversation about next steps can actually work."
+        },
+        {
+          "text": "Tell them not to take it personally. These things happen.",
+          "correct": false,
+          "feedback": "Well meant, but it brushes off their feelings and usually makes people more upset."
+        }
+      ]
+    }
+  ]
+}

@@ -374,6 +374,20 @@ const SCENES = {
     mug(ctx, 262, 254, P.red);
   },
 
+  'difficult-conversations'(ctx) {
+    wall(ctx);
+    floor(ctx, 336);
+    windowView(ctx, 140, 34, 120, 96);
+    bubble(ctx, 30, 70, 92, 62, { tail: 'right', icon: 'cloud' });
+    bubble(ctx, 278, 70, 92, 62, { tail: 'left', icon: 'heart' });
+    person(ctx, { x: 112, y: 198, s: 0.88, skin: 3, hair: 2, style: 'curly', shirt: P.plum, arms: 'down' });
+    person(ctx, { x: 288, y: 198, s: 0.88, skin: 1, hair: 3, style: 'long', shirt: P.teal, arms: 'down' });
+    desk(ctx, 282, 60, 340);
+    mug(ctx, 138, 254, P.mustard);
+    mug(ctx, 252, 254, P.navy);
+    plant(ctx, 360, 330, 0.7);
+  },
+
   feedback(ctx) {
     wall(ctx);
     windowView(ctx, 140, 36, 120, 100);
@@ -472,6 +486,12 @@ const ICONS = {
       ellipse(ctx, x, y + dy, 17, 7, P.mustard);
     });
     glyph(ctx, '$', x, y - 13, '#8a5d12');
+  },
+  cloud: (ctx, x, y) => {
+    circle(ctx, x + 10, y - 8, 11, P.mustard);
+    [[0, 2, 12], [-11, 6, 9], [11, 6, 9], [3, -5, 10]].forEach(([dx, dy, r]) => circle(ctx, x + dx - 3, y + dy, r, P.metalDark));
+    rr(ctx, x - 23, y + 4, 40, 12, 6, P.metalDark);
+    line(ctx, [[x - 6, y + 16], [x - 10, y + 24], [x - 3, y + 24], [x - 7, y + 32]], P.mustard, 2.5);
   },
   flag: (ctx, x, y) => {
     line(ctx, [[x - 8, y + 16], [x - 8, y - 16]], P.navy, 3);
