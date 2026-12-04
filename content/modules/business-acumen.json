@@ -1,0 +1,108 @@
+{
+  "id": "business-acumen",
+  "title": "Think Like a Business Owner",
+  "icon": "🧾",
+  "description": "Understand how your organization makes and spends money, so your choices and recommendations reflect real business impact.",
+  "infographic": {
+    "title": "How to Think Like a Business Owner",
+    "highlight": "Business",
+    "subtitle": "5 habits for connecting your work to revenue, cost and value",
+    "scene": "negotiating-raise"
+  },
+  "since": "1.36.0",
+  "lessons": [
+    {
+      "id": "ba-know-how-we-earn",
+      "title": "Know how the business makes money",
+      "highlight": "money",
+      "summary": "Every team contributes to revenue, cost or risk. Know which one, and how your work connects.",
+      "why": "Business owners ask where money comes from and where it goes. Understanding your organization's revenue model, main costs and key customers helps you prioritize work that moves the numbers that matter.",
+      "try": [
+        "Where does most of our revenue come from, and how does our team contribute?",
+        "Which cost is most important for us to keep under control this year?"
+      ],
+      "action": "Find out your company's top three revenue sources and top three cost areas, and note how your team touches them.",
+      "tags": ["business", "strategy", "finance"],
+      "since": "1.36.0"
+    },
+    {
+      "id": "ba-read-a-p-and-l",
+      "title": "Read the basics of a P&L",
+      "highlight": "basics",
+      "summary": "You don't need to be an accountant. Knowing revenue, costs and margin helps you speak the same language as leaders.",
+      "why": "Leaders constantly discuss margin, spend and forecast. Understanding how revenue minus costs becomes profit lets you ask sharper questions and recognize which decisions move the bottom line.",
+      "try": [
+        "How does this project affect our margin, and what's the payback period?",
+        "What's the cost per customer, and how has it changed this quarter?"
+      ],
+      "action": "Ask a finance partner to walk you through your team's budget in 20 minutes, and note three terms you didn't know.",
+      "tags": ["business", "finance", "learning"],
+      "since": "1.36.0"
+    },
+    {
+      "id": "ba-quantify-impact",
+      "title": "Put a number on your impact",
+      "highlight": "number",
+      "summary": "Business leaders think in dollars, hours and customers. Translate your work into those terms.",
+      "why": "\"We improved the process\" is hard to weigh. \"We cut onboarding time by 30%, saving about 400 hours a year\" can be compared against other investments. Quantifying your impact makes your work easier to prioritize and fund.",
+      "try": [
+        "This change saves about [hours] a year, which is roughly [cost] in capacity.",
+        "The expected return is [value] for an investment of [cost]."
+      ],
+      "action": "Pick your current project and estimate its impact in hours, revenue or cost. Use one number in your next update.",
+      "tags": ["business", "impact", "communication"],
+      "since": "1.36.0"
+    },
+    {
+      "id": "ba-trade-offs-in-dollars",
+      "title": "Weigh trade-offs in business terms",
+      "highlight": "trade-offs",
+      "summary": "Every investment competes with another. Make the comparison visible so decisions are informed.",
+      "why": "Business owners ask what they're giving up. Comparing options by cost, return, risk and time to value makes decisions easier to explain and helps leaders allocate limited resources wisely.",
+      "try": [
+        "Option A costs [amount] and returns [value] in [time]. Option B is [comparison]. Which fits our priorities?",
+        "If we fund this, what would we have to deprioritize?"
+      ],
+      "action": "For your next proposal, include a simple comparison of cost, expected return and time to value.",
+      "tags": ["business", "decisions", "strategy"],
+      "since": "1.36.0"
+    },
+    {
+      "id": "ba-customer-view",
+      "title": "Start from the customer's view",
+      "highlight": "customer",
+      "summary": "Revenue depends on customers choosing you. Ask what they value and whether your work delivers it.",
+      "why": "Internal priorities can drift from what customers pay for. Regularly asking what customers value, and where they're frustrated, keeps your team's effort aligned with the reason the business exists.",
+      "try": [
+        "What do customers care about most in this area, and how do we know?",
+        "If a customer saw this work, would they notice the difference?"
+      ],
+      "action": "Talk to one customer or customer-facing colleague this month and ask what matters most to them.",
+      "tags": ["business", "customers", "strategy"],
+      "since": "1.36.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ba-sc-cost-cut",
+      "prompt": "Leadership asks your team to cut 10% of spend. You're worried about a project that brings in revenue.",
+      "options": [
+        {
+          "text": "Protect your budget at any cost and argue why every line item matters.",
+          "correct": false,
+          "feedback": "A blanket defense reads as self-interest. Leaders want to see you understand the trade-offs."
+        },
+        {
+          "text": "Show the revenue each area generates per dollar spent, and propose the cuts with the least business impact first.",
+          "correct": true,
+          "feedback": "You speak the language of return and trade-offs, which builds credibility even when cuts are necessary."
+        },
+        {
+          "text": "Wait to see what others propose before offering anything.",
+          "correct": false,
+          "feedback": "Staying silent gives up the chance to shape decisions that affect your work. Bring a perspective."
+        }
+      ]
+    }
+  ]
+}

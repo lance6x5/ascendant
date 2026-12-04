@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- Module **Think Like a Business Owner** (5 lessons, 1 practice scenario): know how the business makes money, read the basics of a P&L, put a number on your impact, weigh trade-offs in business terms, and start from the customer's view.
+
 ## [1.35.0] - 2026-12-03
 
 ### Added
