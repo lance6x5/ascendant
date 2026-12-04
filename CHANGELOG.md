@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.37.0] - 2026-12-03
+
+### Added
+- Module **Lead With Integrity** (5 lessons, 1 practice scenario): keep the small promises, say what you think kindly and clearly, own your mistakes quickly, be the same person with every audience, and protect people who raise concerns.
+
 ## [1.36.0] - 2026-12-03
 
 ### Added

@@ -1,0 +1,108 @@
+{
+  "id": "integrity",
+  "title": "Lead With Integrity",
+  "icon": "⚖️",
+  "description": "Make choices that match your values, keep your word, and speak up when something isn't right, so people trust you when it matters most.",
+  "infographic": {
+    "title": "How to Lead With Integrity",
+    "highlight": "Integrity",
+    "subtitle": "5 habits that make your word worth trusting",
+    "scene": "executive-presence"
+  },
+  "since": "1.37.0",
+  "lessons": [
+    {
+      "id": "ig-keep-your-word",
+      "title": "Keep the small promises",
+      "highlight": "promises",
+      "summary": "Trust is built from small commitments kept on time. Be careful what you promise, then deliver it.",
+      "why": "People judge leaders by consistency, not grand statements. A missed deadline or forgotten follow-up quietly erodes trust. Making fewer promises and keeping every one builds a reputation that holds up under pressure.",
+      "try": [
+        "I'll have that to you by [date]. If anything changes, I'll let you know before then.",
+        "I can't commit to that yet. Let me check and get back to you by [time]."
+      ],
+      "action": "Review your open commitments this week, deliver or renegotiate each one, and set reminders for the rest.",
+      "tags": ["integrity", "trust", "accountability"],
+      "since": "1.37.0"
+    },
+    {
+      "id": "ig-say-what-you-think",
+      "title": "Say what you think, kindly and clearly",
+      "highlight": "think",
+      "summary": "Staying silent to avoid conflict can be as damaging as dishonesty. Share your honest view with care.",
+      "why": "Integrity sometimes means saying something uncomfortable, like disagreeing with a plan or flagging a risk. Doing it respectfully, with facts and a constructive intent, keeps you trustworthy and helps the team make better choices.",
+      "try": [
+        "I see this differently, and I want to be honest about why: [reason].",
+        "I'm not comfortable with where this is going. Can we talk about the risks?"
+      ],
+      "action": "Next time you disagree with a decision in private, share your view clearly with one piece of evidence.",
+      "tags": ["integrity", "courage", "communication"],
+      "since": "1.37.0"
+    },
+    {
+      "id": "ig-own-mistakes",
+      "title": "Own your mistakes quickly",
+      "highlight": "mistakes",
+      "summary": "People forgive errors more easily than cover-ups. Own what happened, fix what you can and say what you'll change.",
+      "why": "When leaders hide or minimize mistakes, the problem grows and trust drops. Owning an error promptly, explaining it without excuses and describing the fix shows the kind of accountability people want to follow.",
+      "try": [
+        "I made a mistake on [thing]. Here's what happened, what I've done to fix it, and what I'll change.",
+        "I got that wrong, and I'm sorry for the impact it had on [team]."
+      ],
+      "action": "The next time you make an error, tell the affected people within 24 hours, with the fix and the lesson.",
+      "tags": ["integrity", "accountability", "trust"],
+      "since": "1.37.0"
+    },
+    {
+      "id": "ig-consistent-across-audiences",
+      "title": "Be the same person with every audience",
+      "highlight": "same",
+      "summary": "Telling leaders one thing and your team another is a fast route to losing trust.",
+      "why": "Inconsistent messages are often discovered, and when they are, credibility goes with them. Presenting the same facts and reasoning to everyone, adjusting detail but not substance, keeps your word consistent across the organization.",
+      "try": [
+        "I'll share the same information with the team that I gave to leadership.",
+        "Let's make sure the update we send matches what we told the client."
+      ],
+      "action": "Before your next update to a different audience, compare it with what you last told the other group.",
+      "tags": ["integrity", "communication", "trust"],
+      "since": "1.37.0"
+    },
+    {
+      "id": "ig-protect-the-vulnerable",
+      "title": "Protect people who raise concerns",
+      "highlight": "concerns",
+      "summary": "When someone speaks up about a problem, make sure they aren't punished for it.",
+      "why": "Integrity means others can speak up safely. If people who raise concerns get quietly sidelined, everyone learns to stay silent, and problems stay hidden. Actively defending the speaker and acting on their concern signals that candor is welcome.",
+      "try": [
+        "Thank you for raising this. I'm going to look into it, and you won't be penalized for speaking up.",
+        "I want to make sure we act on this concern, and I'll keep you updated."
+      ],
+      "action": "The next time someone raises a concern with you, thank them, follow up on it and report back.",
+      "tags": ["integrity", "trust", "leadership"],
+      "since": "1.37.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ig-sc-rounded-numbers",
+      "prompt": "Before a board presentation, you notice a figure in your team's report is slightly overstated. Correcting it will make the results look weaker.",
+      "options": [
+        {
+          "text": "Leave it. It's a small difference, and the overall story still holds.",
+          "correct": false,
+          "feedback": "Small inaccuracies still erode trust if discovered later, and they can become much bigger."
+        },
+        {
+          "text": "Correct the figure before the meeting and explain the change and what it means for the story.",
+          "correct": true,
+          "feedback": "Accuracy protects your credibility, and explaining the correction openly builds trust in your judgment."
+        },
+        {
+          "text": "Correct it silently in the presentation and hope no one asks.",
+          "correct": false,
+          "feedback": "Changing numbers without explanation invites suspicion. Be open about what changed and why."
+        }
+      ]
+    }
+  ]
+}
