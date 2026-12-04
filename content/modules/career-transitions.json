@@ -1,0 +1,108 @@
+{
+  "id": "career-transitions",
+  "title": "Navigate Career Transitions",
+  "icon": "🧭",
+  "description": "Move into a new role, team or direction with confidence: plan the change, build credibility fast and make the transition stick.",
+  "infographic": {
+    "title": "How to Navigate Career Transitions",
+    "highlight": "Transitions",
+    "subtitle": "5 habits for changing roles with confidence",
+    "scene": "owning-growth"
+  },
+  "since": "1.38.0",
+  "lessons": [
+    {
+      "id": "ct-define-the-next-step",
+      "title": "Define what the next step looks like",
+      "highlight": "next",
+      "summary": "Transitions go better when you know the destination. Describe the role, skills and impact you're aiming for.",
+      "why": "Vague career moves drift. Writing down what the next role demands, which skills you have, which you need and the impact you want to make turns a hope into a plan you can share with mentors and sponsors.",
+      "try": [
+        "I'm aiming for [role] in [timeframe]. What would you need to see from me to be ready?",
+        "The gaps I see are [skill] and [experience]. How would you suggest closing them?"
+      ],
+      "action": "Write a one-page description of your target role, the skills it needs and the two gaps you'll work on first.",
+      "tags": ["career", "growth", "planning"],
+      "since": "1.38.0"
+    },
+    {
+      "id": "ct-learn-the-new-world",
+      "title": "Learn the new world before you lead in it",
+      "highlight": "learn",
+      "summary": "In a new role, listen and learn first. Understand the people, priorities and unwritten rules before changing things.",
+      "why": "New leaders who change everything in the first month often lose the trust they need. Spending the early weeks learning how decisions really get made, and what the team cares about, makes your later changes land.",
+      "try": [
+        "I'm still learning how things work here. What should I understand first?",
+        "What's worked well in the past, and what would you change if you could?"
+      ],
+      "action": "In your first month in a new role, schedule 1:1s with at least five people across the team and stakeholder groups.",
+      "tags": ["career", "transitions", "relationships"],
+      "since": "1.38.0"
+    },
+    {
+      "id": "ct-quick-credibility",
+      "title": "Build credibility fast with early wins",
+      "highlight": "credibility",
+      "summary": "New people are judged quickly. Deliver a visible, useful result early and be clear about how you got there.",
+      "why": "Early wins give people reasons to trust your judgment. Choosing something important but achievable, and delivering it reliably, builds credibility faster than broad promises.",
+      "try": [
+        "I'd like to start with [quick improvement] that will help us [outcome] within a month.",
+        "Here's what we delivered, and here's what I learned that will shape the next steps."
+      ],
+      "action": "Identify one achievable improvement in your new role that you can deliver within 30 days, and make a plan to deliver it.",
+      "tags": ["career", "credibility", "impact"],
+      "since": "1.38.0"
+    },
+    {
+      "id": "ct-find-your-allies",
+      "title": "Find allies and a sponsor early",
+      "highlight": "allies",
+      "summary": "Transitions are easier with people who support you. Identify who can help you succeed and invest in those relationships.",
+      "why": "Every new role has people who make things happen and people who can block them. Finding a trusted peer for daily questions and a senior sponsor for bigger decisions helps you navigate both and speeds your learning.",
+      "try": [
+        "Who would you recommend I get to know, given what I'm trying to do?",
+        "I'd value your perspective on [topic] as I settle in. Could we meet regularly?"
+      ],
+      "action": "Ask two people in your new role to be your go-to contacts, one peer and one senior sponsor, and schedule a first chat with each.",
+      "tags": ["career", "relationships", "influence"],
+      "since": "1.38.0"
+    },
+    {
+      "id": "ct-let-go-of-the-old-role",
+      "title": "Let go of the old role gracefully",
+      "highlight": "let go",
+      "summary": "Moving on well means handing over what you owned, thanking people and not holding on to the past.",
+      "why": "A messy handover can damage relationships and reputation, and lingering in the old role slows your progress in the new one. A clear handover, honest goodbyes and a focus on the future protect your reputation and let you commit fully.",
+      "try": [
+        "Here's what I'm handing over, who owns each piece, and what they need to know.",
+        "I'm grateful for what this team taught me, and I'm excited for what comes next."
+      ],
+      "action": "Write a handover note for your current responsibilities and walk through it with whoever takes over.",
+      "tags": ["career", "transitions", "ownership"],
+      "since": "1.38.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ct-sc-first-month",
+      "prompt": "You've just started a new leadership role. Your team's process looks inefficient, and you're tempted to overhaul it in week one.",
+      "options": [
+        {
+          "text": "Overhaul the process now to show you're decisive.",
+          "correct": false,
+          "feedback": "Changing things before understanding them often creates resistance and mistakes you'll have to undo."
+        },
+        {
+          "text": "Spend the first weeks listening to the team, learning why the process exists, then propose targeted changes.",
+          "correct": true,
+          "feedback": "Understanding first makes your later changes informed, welcome and far more likely to stick."
+        },
+        {
+          "text": "Leave the process alone and never mention it.",
+          "correct": false,
+          "feedback": "Ignoring problems forever wastes the value of your fresh perspective. Raise them after you've learned."
+        }
+      ]
+    }
+  ]
+}

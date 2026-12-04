@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.38.0] - 2026-12-03
+
+### Added
+- Module **Navigate Career Transitions** (5 lessons, 1 practice scenario): define what the next step looks like, learn the new world before you lead in it, build credibility fast with early wins, find allies and a sponsor early, and let go of the old role gracefully.
+
 ## [1.37.0] - 2026-12-03
 
 ### Added
