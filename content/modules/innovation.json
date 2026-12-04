@@ -1,0 +1,108 @@
+{
+  "id": "innovation",
+  "title": "Drive Innovation and Experiments",
+  "icon": "💡",
+  "description": "Create the conditions for new ideas to be tried, tested and learned from, without betting everything on one guess.",
+  "infographic": {
+    "title": "How to Drive Innovation Through Experiments",
+    "highlight": "Innovation",
+    "subtitle": "5 habits for trying new things safely and learning fast",
+    "scene": "strategic-thinking"
+  },
+  "since": "1.35.0",
+  "lessons": [
+    {
+      "id": "in-frame-the-experiment",
+      "title": "Frame ideas as experiments",
+      "highlight": "experiments",
+      "summary": "\"Let's try this and see\" is easier to approve than \"we should change everything\".",
+      "why": "New ideas feel risky when they're presented as final decisions. Framing them as time-boxed experiments with a clear question, a small scope and a success measure lowers the stakes and makes approval much easier.",
+      "try": [
+        "I'd like to test [idea] for two weeks with [group]. We'll know it works if [measure].",
+        "This is a small experiment, not a big commitment. Here's what we'd learn."
+      ],
+      "action": "Turn your next new idea into a one-page experiment: question, scope, duration and success measure.",
+      "tags": ["innovation", "experimentation", "ownership"],
+      "since": "1.35.0"
+    },
+    {
+      "id": "in-start-small",
+      "title": "Start small and cheap",
+      "highlight": "small",
+      "summary": "The best first test is the smallest one that could teach you something.",
+      "why": "Big launches hide what's not working until it's expensive to fix. A pilot with a few users, a prototype or a manual version tests the core assumption quickly and cheaply, so you learn before you invest.",
+      "try": [
+        "What's the smallest version we could test next week?",
+        "Let's run it manually first to see if people actually use it."
+      ],
+      "action": "For your next idea, find the smallest version that could be tested within two weeks.",
+      "tags": ["innovation", "experimentation", "decisions"],
+      "since": "1.35.0"
+    },
+    {
+      "id": "in-learn-from-failure",
+      "title": "Learn openly from what doesn't work",
+      "highlight": "learn",
+      "summary": "Failed experiments are valuable when the team shares what they taught. Hidden failures teach nothing.",
+      "why": "If failures are punished, people hide them, and the same mistakes repeat. Sharing what an experiment revealed, even when it didn't succeed, builds a team that learns faster and takes more useful risks.",
+      "try": [
+        "That didn't work, and here's what we learned from it.",
+        "What did this experiment show us that we didn't expect?"
+      ],
+      "action": "Share the results of one past experiment with your team this month, including what didn't work.",
+      "tags": ["innovation", "learning", "culture"],
+      "since": "1.35.0"
+    },
+    {
+      "id": "in-protect-the-idea",
+      "title": "Protect new ideas from early dismissal",
+      "highlight": "dismissal",
+      "summary": "Early ideas are rough. Ask what would make them work before judging them.",
+      "why": "Quick \"that won't work\" reactions kill ideas before they can develop. Asking what would need to be true for the idea to succeed, and what's the cheapest way to check, keeps promising ideas alive without endorsing every one.",
+      "try": [
+        "What would need to be true for this to work?",
+        "I'm not sure yet. Can we test the riskiest part first?"
+      ],
+      "action": "The next time someone pitches an idea you doubt, ask what would need to be true before you respond.",
+      "tags": ["innovation", "communication", "curiosity"],
+      "since": "1.35.0"
+    },
+    {
+      "id": "in-decide-to-stop",
+      "title": "Decide in advance when to stop",
+      "highlight": "stop",
+      "summary": "An experiment without an end date tends to run forever. Agree on the point where you'll stop or scale.",
+      "why": "Without agreed criteria, failing experiments drag on because no one wants to call them. Deciding in advance what result would justify continuing, changing or stopping protects time and makes the outcome an honest learning, not a debate.",
+      "try": [
+        "We'll review on [date]. If we don't see [result], we stop and redeploy the effort.",
+        "What result would convince us to scale this up?"
+      ],
+      "action": "For your current experiment, write down the result that would make you stop, continue or scale, and the date you'll decide.",
+      "tags": ["innovation", "decisions", "accountability"],
+      "since": "1.35.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "in-sc-risky-idea",
+      "prompt": "A team member proposes an ambitious new feature. Leadership is cautious and wants proof before investing.",
+      "options": [
+        {
+          "text": "Argue that the feature is obviously worth building and push for the full investment.",
+          "correct": false,
+          "feedback": "Pushing for a large bet without evidence makes leadership more cautious, not less."
+        },
+        {
+          "text": "Propose a two-week experiment with a clear success measure, and agree in advance on what result would justify the full build.",
+          "correct": true,
+          "feedback": "You give leadership evidence and a clear decision point, which makes saying yes much easier."
+        },
+        {
+          "text": "Drop the idea since leadership doesn't support it.",
+          "correct": false,
+          "feedback": "A cautious response is a reason to test, not to stop. Shrink the bet and try again."
+        }
+      ]
+    }
+  ]
+}

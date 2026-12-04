@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.35.0] - 2026-12-03
+
+### Added
+- Module **Drive Innovation and Experiments** (5 lessons, 1 practice scenario): frame ideas as experiments, start small and cheap, learn openly from what doesn't work, protect new ideas from early dismissal, and decide in advance when to stop.
+
 ## [1.34.0] - 2026-12-03
 
 ### Added
