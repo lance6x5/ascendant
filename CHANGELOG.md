@@ -7,6 +7,30 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.39.0] - 2026-12-11
+
+### Added
+- **A new look: the expedition.** Ascendant is now drawn as a mountain climb. Modules are camps on the way to an 8,000 m summit, each with its altitude, and a contour map runs behind every page. The light theme is a paper map; the dark theme is the mountain at night. New fonts (Bitter for headings, Inclusive Sans for reading) are built in, so nothing loads from the internet.
+- **Your route on the home page.** A mountain profile shows how far you have climbed, which camps are done, and where you stand. Below it, the full route lists every camp with its altitude and progress, and marks where you are.
+- **Field notes.** Every lesson has a notes box for what happened when you tried it. Notes save as you type, stay in your browser, and appear in your summit log.
+- **Summit log.** "My lessons" is now the Summit log: your practiced lessons by date, with any notes, plus saved lessons and achievements.
+- **Back up your progress.** Save your progress, saves and notes to a file from the Summit log, and load it again in another browser or after clearing your data.
+
+### Changed
+- Lessons now open on the text, set for comfortable reading (shorter lines, larger type, more space). The poster is one tab away.
+- Camps open on their lesson list instead of the poster, with a button to continue where you left off.
+- "Do this week" is now a checklist item: tick it when you have done it and the lesson is logged.
+- On wide screens a lesson shows the rest of its camp beside it, so you can see where you are and jump between lessons.
+- First-time visitors see how a lesson works and a clear first step instead of empty progress figures.
+- Search says how many lessons match, and suggests what to try when nothing does.
+- Calmer motion: no tilting cards, drifting backgrounds or confetti. Logging a lesson sends a ripple of contour lines instead, and the route line climbs to your altitude when the home page opens. With reduced motion turned on, everything appears in place.
+- Emoji icons are replaced with drawn line icons throughout.
+- Answering a practice scenario keeps keyboard focus on your answer, and logging or saving a lesson keeps focus on the button you used.
+
+### Fixed
+- Content no longer stays hidden until it scrolls into view, which could leave blank gaps on long pages.
+- Buttons and navigation links are at least 44 px tall to tap, and text meets WCAG AA contrast in both themes.
+
 ## [1.38.0] - 2026-12-03
 
 ### Added

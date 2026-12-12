@@ -6,6 +6,8 @@
   "scripts": {
     "serve": "node scripts/serve.mjs",
     "validate": "node scripts/validate.mjs",
+    "test": "node --test",
+    "topo": "node scripts/topo.mjs",
     "release": "node scripts/release.mjs"
   },
   "engines": {

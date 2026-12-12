@@ -1,15 +1,17 @@
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, withPlaceholders } from './html.js?v=1.38.0';
-import { renderMarkdown } from './markdown.js?v=1.38.0';
-import { compareVersions } from './semver.js?v=1.38.0';
-import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.38.0';
-import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES, themeNames } from './illustrations.js?v=1.38.0';
-import { enhance, transition, confetti, initGlobalMotion, motionOK, toast } from './motion.js?v=1.38.0';
-import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.38.0';
-import { XP_PER_LESSON, XP_PER_SCENARIO, BADGES, earnedBadges, levelInfo, maxXP, xpFor } from './game.js?v=1.38.0';
+import { html, raw, render, withPlaceholders } from './html.js?v=1.39.0';
+import { renderMarkdown } from './markdown.js?v=1.39.0';
+import { compareVersions } from './semver.js?v=1.39.0';
+import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.39.0';
+import { enhance, transition, celebrate, initGlobalMotion, motionOK, toast } from './motion.js?v=1.39.0';
+import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.39.0';
+import { XP_PER_LESSON, XP_PER_SCENARIO, BADGES, earnedBadges, levelInfo, maxXP, xpFor } from './game.js?v=1.39.0';
+import { icon } from './icons.js?v=1.39.0';
+import { normalizeStore, serializeBackup, parseBackup } from './backup.js?v=1.39.0';
 
 const STORAGE_KEY = 'ascendant';
 const main = document.getElementById('main');
+const ic = (name, opts) => raw(icon(name, opts));
 
 const state = {
   version: '',
@@ -26,15 +28,19 @@ const state = {
 
 function loadStore() {
   try {
-    const data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-    return { practiced: {}, saved: {}, solved: {}, badges: {}, konami: false, lastSeenVersion: null, ...data };
+    return normalizeStore(JSON.parse(localStorage.getItem(STORAGE_KEY)));
   } catch {
-    return { practiced: {}, saved: {}, solved: {}, badges: {}, konami: false, lastSeenVersion: null };
+    return normalizeStore(null);
   }
 }
 
 function saveStore() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.store));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.store));
+  } catch (err) {
+    console.error(err);
+    toast('Could not save progress. This browser may be blocking storage.', 'info');
+  }
 }
 
 // Consecutive days (ending today or yesterday) on which at least one lesson was practiced.
@@ -49,14 +55,15 @@ function learningStreak() {
 }
 
 const MILESTONES = {
-  1: 'First lesson practiced. A great start!',
-  10: '10 lessons practiced. You are building a habit!',
-  25: '25 lessons practiced. Quarter of the way there, and then some!',
-  50: '50 lessons practiced. That is serious commitment!',
+  1: 'First lesson logged. You have left the trailhead.',
+  10: '10 lessons logged. The habit is forming.',
+  25: '25 lessons logged. You are well above the tree line.',
+  50: '50 lessons logged. That is serious altitude.',
 };
 
 const isPracticed = id => Boolean(state.store.practiced[id]);
 const isSaved = id => Boolean(state.store.saved[id]);
+const noteFor = id => state.store.notes[id]?.text || '';
 
 // A lesson is "new" if it shipped in a version after the one this visitor last acknowledged.
 function isNew(item) {
@@ -105,102 +112,172 @@ async function loadContent() {
   if (!state.store.lastSeenVersion) acknowledgeVersion();
 }
 
-// ---------- Shared view pieces ----------
+// ---------- The expedition: camps, altitude, route ----------
 
-function progressBar(done, total) {
-  const pct = total ? Math.round((done / total) * 100) : 0;
-  return html`
-    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="Lessons practiced">
-      <span style="width:0" data-width="${pct}%"></span>
-    </div>
-    <div class="progress-label">${done} of ${total} lessons practiced</div>`;
-}
+const SUMMIT_M = 8000;
+const formatM = m => `${Math.round(m).toLocaleString('en-US')} m`;
+const campNumber = mod => state.modules.indexOf(mod) + 1;
+// Camp 1 sits at 600 m and the last camp at 7,800 m, just below the 8,000 m summit.
+const campAltitude = mod => {
+  const n = Math.max(1, state.modules.length - 1);
+  return Math.round((600 + (campNumber(mod) - 1) * (7200 / n)) / 10) * 10;
+};
+const practicedCount = () => state.lessons.filter(l => isPracticed(l.id)).length;
+const altitude = () => (state.lessons.length ? Math.round((practicedCount() / state.lessons.length) * SUMMIT_M / 10) * 10 : 0);
+const moduleDone = mod => mod.lessons.filter(l => isPracticed(l.id)).length;
+const campStatus = mod => {
+  const done = moduleDone(mod);
+  return done === mod.lessons.length ? 'done' : done ? 'started' : 'todo';
+};
 
-// Small illustrated medallion; painted after render by renderArt().
-// `vt` names the element for shared-element page transitions (same name = morph between pages).
-function artCanvas(key, size, className = '', vt = '') {
-  return html`<canvas class="art ${className}" data-art="${key}" data-size="${size}" ${raw(vt ? `data-vt="${vt}"` : '')} style="width:${size}px;height:${size}px" aria-hidden="true"></canvas>`;
-}
-
-// Circular progress ring; the stroke animates in when revealed.
-function ring(pct, label, { size = 132, sub = '' } = {}) {
-  return html`
-    <div class="ring-wrap" style="--size:${size}px">
-      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
-        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-        <circle class="ring-fg" cx="60" cy="60" r="52" pathLength="100" style="stroke-dashoffset:100" data-ring="${100 - pct}"></circle>
-      </svg>
-      <span class="ring-label"><strong data-count="${pct}">${pct}</strong><small>%</small>${sub ? html`<em>${sub}</em>` : ''}</span>
-      <span class="sr-only">${label}</span>
-    </div>`;
-}
-
-// Illustrated header used by the list-style pages (infographics, my lessons, changelog).
-function pageHero({ eyebrow, title, lead, art, accent = 'var(--accent)', extra = '' }) {
-  return html`
-    <header class="page-hero rise" style="--accent-local:${accent}">
-      <div class="page-hero-copy">
-        <p class="eyebrow">${eyebrow}</p>
-        <h1>${title}</h1>
-        ${lead ? html`<p class="lead">${lead}</p>` : ''}
-        ${extra}
-      </div>
-      ${art}
-    </header>`;
-}
-
-function renderArt(canvas) {
-  const [kind, id] = canvas.dataset.art.split(':');
-  const d = Number(canvas.dataset.size) * 2;
-  canvas.width = canvas.height = d;
-  const ctx = canvas.getContext('2d');
-  const opts = { ring: false, shadow: false, vignette: false };
-  if (kind === 'lesson') {
-    const lesson = state.lessonById.get(id);
-    drawLessonScene(ctx, lesson, state.lessons.indexOf(lesson), d / 2, d / 2, d, opts);
-  } else {
-    drawScene(ctx, moduleSceneName(state.moduleById.get(id)), d / 2, d / 2, d, opts);
-  }
-}
-
-const moduleAccent = mod => THEMES[themeNames[state.modules.indexOf(mod) % themeNames.length]].accent;
-const lessonAccent = lesson => THEMES[lessonArt(lesson, state.lessons.indexOf(lesson)).theme].accent;
-
-function sectionHead(title, id, extra = '') {
-  return html`<div class="section-head"><h2 id="${id}">${title}</h2><span class="ornament" aria-hidden="true"></span>${extra}</div>`;
-}
-
-// The first lesson not yet practiced (in order), for "Continue learning".
+// The first lesson not yet practiced (in order), for "Continue the climb".
 function nextLesson() {
   return state.lessons.find(l => !isPracticed(l.id)) || state.lessons[0];
 }
 
-function lessonRow(lesson, { showModule = false } = {}) {
+const fx = n => n.toFixed(1);
+
+// Smooth curve through points (Catmull-Rom converted to cubic Béziers).
+function smoothPath(pts) {
+  let d = `M${fx(pts[0][0])} ${fx(pts[0][1])}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[i + 2] || p2;
+    d += `C${fx(p1[0] + (p2[0] - p0[0]) / 6)} ${fx(p1[1] + (p2[1] - p0[1]) / 6)} ${fx(p2[0] - (p3[0] - p1[0]) / 6)} ${fx(p2[1] - (p3[1] - p1[1]) / 6)} ${fx(p2[0])} ${fx(p2[1])}`;
+  }
+  return d;
+}
+
+// Mountain profile with the route climbing it: one tent per camp, the orange line drawn up to
+// the visitor's altitude and a marker where they stand. Placed after render by placeRouteMarker().
+const MAP = { w: 600, h: 420, base: 400, top: 44, summitX: 440, startX: 112 };
+const altY = alt => MAP.base - (alt / SUMMIT_M) * (MAP.base - MAP.top);
+const routeX = alt => {
+  const t = alt / SUMMIT_M;
+  return MAP.startX + t * (MAP.summitX - MAP.startX) + Math.sin(t * Math.PI * 4.5) * 56 * (1 - t);
+};
+
+function ridgePath() {
+  // Left flank stays outside the route; small, fixed notches make it read as rock, not a triangle.
+  const notch = [0, 14, 4, 18, 6, 12, 2, 16, 8, 10, 0];
+  const left = notch.map((n, i) => {
+    const t = i / (notch.length - 1);
+    const y = MAP.base - t * (MAP.base - MAP.top);
+    return [Math.max(0, t * MAP.summitX - n - 6), y];
+  });
+  left[left.length - 1] = [MAP.summitX, MAP.top];
+  const right = [[470, 78], [492, 92], [516, 132], [548, 150], [574, 186], [600, 214], [600, MAP.base]];
+  return 'M0 ' + MAP.base + ' ' + [...left, ...right].map(([x, y]) => `L${fx(x)} ${fx(y)}`).join(' ') + ' Z';
+}
+
+function routeMap({ compact = false } = {}) {
+  const alt = altitude();
+  const camps = state.modules.map(mod => ({ mod, alt: campAltitude(mod), status: campStatus(mod) }));
+  const pts = [[MAP.startX, MAP.base], ...camps.map(c => [routeX(c.alt), altY(c.alt)]), [MAP.summitX, MAP.top]];
+  const d = smoothPath(pts);
+  const ridge = ridgePath();
+  const done = camps.filter(c => c.status === 'done').length;
+  const frac = alt / SUMMIT_M;
+  // Strata every 400 m, gently waved, with a heavier index line every 2,000 m as on a printed map.
+  const strata = [];
+  for (let a = 400; a < SUMMIT_M; a += 400) {
+    const y = altY(a);
+    let d = `M0 ${fx(y)}`;
+    for (let x = 0; x <= MAP.w; x += 40) d += ` L${x} ${fx(y + Math.sin(x / 70 + a / 900) * 5)}`;
+    strata.push({ d, index: a % 2000 === 0 });
+  }
+  const label = `Route map. You are at ${formatM(alt)} of ${formatM(SUMMIT_M)}, with ${done} of ${camps.length} camps complete.`;
+  return html`
+    <svg class="route-map ${compact ? 'compact' : ''}" viewBox="0 0 ${MAP.w} ${MAP.h}" role="img" aria-label="${label}" data-frac="${frac}">
+      <defs>
+        <clipPath id="ridge-clip"><path d="${ridge}"></path></clipPath>
+      </defs>
+      <g class="rm-grid">
+        ${[2000, 4000, 6000, 8000].map(a => html`
+          <line x1="0" x2="${MAP.w}" y1="${fx(altY(a))}" y2="${fx(altY(a))}"></line>
+          <text x="2" y="${fx(altY(a) - 6)}">${formatM(a)}</text>`)}
+      </g>
+      <path class="rm-ridge" d="${ridge}"></path>
+      <g class="rm-contours" clip-path="url(#ridge-clip)">
+        ${strata.map(s => html`<path class="${s.index ? 'index' : ''}" d="${s.d}"></path>`)}
+      </g>
+      <path class="rm-trail" d="${d}" pathLength="1000"></path>
+      <path class="rm-route" d="${d}" pathLength="1000" style="stroke-dashoffset:1000" data-dash="${fx(1000 - frac * 1000)}"></path>
+      <g class="rm-camps">
+        ${camps.map(c => {
+          const x = routeX(c.alt);
+          const y = altY(c.alt);
+          return html`<path class="camp ${c.status}" d="M${fx(x - 6)} ${fx(y + 5)}L${fx(x)} ${fx(y - 6)}L${fx(x + 6)} ${fx(y + 5)}Z"></path>`;
+        })}
+      </g>
+      <g class="rm-summit">
+        <path d="M${MAP.summitX} ${MAP.top}V${MAP.top - 30}"></path>
+        <path class="rm-flag" d="M${MAP.summitX} ${MAP.top - 30}h18l-5 6 5 6h-18Z"></path>
+      </g>
+      <g class="rm-here" data-here>
+        <circle r="13" class="rm-here-halo"></circle>
+        <circle r="6.5" class="rm-here-dot"></circle>
+      </g>
+    </svg>`;
+}
+
+function placeRouteMarker(root = main) {
+  root.querySelectorAll('svg.route-map').forEach(svg => {
+    const path = svg.querySelector('.rm-trail');
+    const here = svg.querySelector('[data-here]');
+    if (!path || !here) return;
+    const frac = Number(svg.dataset.frac) || 0;
+    const p = path.getPointAtLength(path.getTotalLength() * frac);
+    here.setAttribute('transform', `translate(${fx(p.x)} ${fx(p.y)})`);
+  });
+}
+
+// ---------- Shared view pieces ----------
+
+function progressBar(done, total, label = 'Lessons practiced') {
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  return html`
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="${label}">
+      <span style="width:0" data-width="${pct}%"></span>
+    </div>`;
+}
+
+function crumb(...parts) {
+  return html`<nav class="breadcrumb" aria-label="Breadcrumb"><ol>${parts.map(([label, href]) => href
+    ? html`<li><a href="${href}">${label}</a></li>`
+    : html`<li><span aria-current="page">${label}</span></li>`)}</ol></nav>`;
+}
+
+function newBadge(show) {
+  return show ? html` <span class="badge badge-new">New</span>` : '';
+}
+
+function lessonRow(lesson, { showModule = false, current = false } = {}) {
   const mod = state.moduleById.get(lesson.moduleId);
   const done = isPracticed(lesson.id);
+  const hasNote = Boolean(noteFor(lesson.id));
   return html`
-    <li>
-      <a class="card lesson-row" href="#/lesson/${lesson.id}" style="--accent-local:${lessonAccent(lesson)}">
-        <span class="lesson-art">
-          ${artCanvas(`lesson:${lesson.id}`, 64, '', `art-lesson-${lesson.id}`)}
-          <span class="lesson-num ${done ? 'done' : ''}" aria-hidden="true">${done ? '✓' : lesson.index + 1}</span>
-        </span>
-        <div>
-          ${showModule ? html`<span class="module-name">${mod.icon} ${mod.title}</span>` : ''}
-          <h3 data-vt="title-lesson-${lesson.id}">${lesson.title} ${isNew(lesson) ? html`<span class="badge badge-new">New</span>` : ''}
-            ${done ? html`<span class="sr-only">(practiced)</span>` : ''}</h3>
-          <p>${lesson.summary}</p>
-        </div>
+    <li class="pitch ${done ? 'done' : ''} ${current ? 'current' : ''}">
+      <span class="pitch-node" aria-hidden="true">${done ? ic('check', { size: 16 }) : lesson.index + 1}</span>
+      <a class="pitch-link" href="#/lesson/${lesson.id}">
+        ${showModule ? html`<span class="pitch-camp">Camp ${campNumber(mod)} · ${mod.title}</span>` : ''}
+        <span class="pitch-title" data-vt="title-lesson-${lesson.id}">${lesson.title}${newBadge(isNew(lesson))}</span>
+        <span class="pitch-summary">${lesson.summary}</span>
+        <span class="sr-only">${done ? '(practiced)' : ''}${hasNote ? ' (has a field note)' : ''}</span>
       </a>
+      ${hasNote ? html`<span class="pitch-flag" title="Has a field note">${ic('pencil', { size: 16 })}</span>` : ''}
     </li>`;
 }
 
 // Each script is a button: click to copy it, then paste it into a real message.
 function scripts(list) {
-  return html`<div class="scripts">${list.map(s => html`
-    <button type="button" class="script" data-action="copy-script" data-text="${s}" title="Click to copy">
-      ${withPlaceholders(s)}<span class="copy-hint" aria-hidden="true">Copy</span>
-    </button>`)}</div>`;
+  return html`<ul class="scripts" role="list">${list.map(s => html`
+    <li><button type="button" class="script" data-action="copy-script" data-text="${s}">
+      <span class="script-text">${withPlaceholders(s)}</span>
+      <span class="copy-hint">${ic('copy', { size: 16 })}<span class="copy-label">Copy</span></span>
+    </button></li>`)}</ul>`;
 }
 
 async function copyText(text) {
@@ -238,18 +315,19 @@ function viewTag(tag) {
   if (!lessons.length) return viewNotFound();
   const moduleCount = new Set(lessons.map(l => l.moduleId)).size;
   return html`
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Learn</a> / Topics / ${prettyTag(tag)}</nav>
-    <div class="stack">
-      ${pageHero({
-        eyebrow: '🏷️ Topic',
-        title: prettyTag(tag),
-        lead: `${lessons.length} lessons across ${moduleCount} module${moduleCount === 1 ? '' : 's'} touch on this.`,
-        art: artCanvas(`module:${lessons[0].moduleId}`, 160, 'page-hero-art'),
-      })}
-      <ul class="lesson-list">${lessons.map(l => lessonRow(l, { showModule: true }))}</ul>
-      <nav class="chips" aria-label="Other topics">
-        ${tagCounts().filter(([t]) => t !== tag).slice(0, 10).map(([t]) => html`<a href="#/tag/${t}">#${t}</a>`)}
-      </nav>
+    ${crumb(['Learn', '#/'], [`Topic: ${prettyTag(tag)}`])}
+    <div class="page-col">
+      <header class="page-head">
+        <h1>${prettyTag(tag)}</h1>
+        <p class="lead">${lessons.length} lessons across ${moduleCount} camp${moduleCount === 1 ? '' : 's'} touch on this.</p>
+      </header>
+      <ol class="pitch-list" role="list">${lessons.map(l => lessonRow(l, { showModule: true }))}</ol>
+      <section aria-labelledby="other-topics">
+        <h2 id="other-topics" class="section-title">Other topics</h2>
+        <nav class="topics" aria-label="Other topics">
+          ${tagCounts().filter(([t]) => t !== tag).slice(0, 12).map(([t, n]) => html`<a class="topic" href="#/tag/${t}">${prettyTag(t)} <span>${n}</span></a>`)}
+        </nav>
+      </section>
     </div>`;
 }
 
@@ -258,10 +336,11 @@ function updateBanner() {
   if (!seen || seen === state.version) return '';
   return html`
     <div class="banner" role="status">
-      <span>✨ <strong>Updated to v${state.version}</strong> (you last visited on v${seen}). New lessons are marked <span class="badge badge-new">New</span>.</span>
+      ${ic('sparkle')}
+      <span><strong>Updated to v${state.version}</strong> since your last visit (v${seen}). New lessons are marked <span class="badge badge-new">New</span>.</span>
       <span class="btn-row">
-        <a class="btn" href="#/changelog">See what's new</a>
-        <button type="button" data-action="dismiss-banner" aria-label="Dismiss">✕</button>
+        <a class="btn btn-quiet" href="#/changelog">See what's new</a>
+        <button type="button" class="icon-btn" data-action="dismiss-banner" aria-label="Dismiss update notice">${ic('x')}</button>
       </span>
     </div>`;
 }
@@ -276,113 +355,132 @@ function tipOfTheDay() {
 
 // ---------- Views ----------
 
-function streakChip() {
-  const n = learningStreak();
+function ledger() {
+  const lv = levelNow();
+  const streak = learningStreak();
+  const done = practicedCount();
   return html`
-    <div class="streak ${n ? 'on' : ''}" title="${n ? 'Days in a row with a practiced lesson' : 'Practice a lesson today to start a streak'}">
-      <span class="flame" aria-hidden="true">🔥</span>
-      <span><strong data-count="${n}">${n}</strong> day streak</span>
-    </div>`;
+    <section class="ledger" aria-label="Your progress">
+      <dl>
+        <div><dt>Altitude</dt><dd>${formatM(altitude())} <small>of ${formatM(SUMMIT_M)}</small></dd></div>
+        <div><dt>Lessons logged</dt><dd>${done} <small>of ${state.lessons.length}</small></dd></div>
+        <div><dt>Streak</dt><dd>${streak} <small>${streak === 1 ? 'day' : 'days'}</small></dd></div>
+        <div class="ledger-level"><dt>Level ${lv.number}</dt>
+          <dd>${ic(lv.icon, { size: 18 })} ${lv.name}
+            <span class="progress xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv.pct}" aria-label="Progress to the next level">
+              <span style="width:0" data-width="${lv.pct}%"></span>
+            </span>
+            <small class="xp-note">${lv.next ? `${lv.xp} XP · ${lv.toNext} XP to ${lv.next.name}` : `${lv.xp} XP · top level`}</small>
+          </dd>
+        </div>
+      </dl>
+    </section>`;
+}
+
+function howItWorks() {
+  return html`
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title" class="section-title">How each lesson works</h2>
+      <ol class="how-steps" role="list">
+        <li>${ic('log')}<div><strong>Read why it matters</strong><span>A short case for the habit, in two minutes.</span></div></li>
+        <li>${ic('quote')}<div><strong>Borrow the words</strong><span>Scripts to copy, with the blanks marked.</span></div></li>
+        <li>${ic('check')}<div><strong>Do one thing this week</strong><span>Tick it off and the lesson goes in your summit log.</span></div></li>
+      </ol>
+    </section>`;
 }
 
 function viewHome() {
   const tip = tipOfTheDay();
   const tipModule = state.moduleById.get(tip.moduleId);
-  const practicedCount = state.lessons.filter(l => isPracticed(l.id)).length;
+  const done = practicedCount();
   const next = nextLesson();
-  const heroModule = state.moduleById.get(tip.moduleId);
-  const scenarioCount = state.modules.reduce((n, m) => n + (m.scenarios?.length || 0), 0);
+  const nextMod = state.moduleById.get(next.moduleId);
+  const finished = done === state.lessons.length;
 
   return html`
     ${updateBanner()}
-    <div class="stack">
-      <section class="hero-band rise">
-        <div class="hero-copy">
-          <p class="eyebrow">Ascendant · Practical career growth</p>
-          <h1 class="words"><span class="word" style="--i:0">Lead</span> <span class="word swash" style="--i:1">before</span> <span class="word" style="--i:2">you're</span> <span class="word" style="--i:3">asked.</span></h1>
-          <p class="lead">Short, practical lessons with the exact words to try, one small action for this week, and a shareable infographic for every idea.</p>
+    <section class="basecamp">
+      <div class="basecamp-copy">
+        <h1>Lead before you're asked.</h1>
+        <p class="lead">Short, practical lessons for growing at work: why each habit matters, the exact words to try, and one thing to do this week.</p>
+        <div class="next-step">
+          <p class="next-label">${finished ? 'You reached the summit. Review any lesson:' : done ? 'Next on your route' : 'Your first lesson'}</p>
+          <a class="next-title" href="#/lesson/${next.id}">${next.title}</a>
+          <p class="next-meta">Camp ${campNumber(nextMod)} · ${nextMod.title} · ${readingMinutes(next)} min read</p>
           <div class="btn-row">
-            <a class="btn btn-primary btn-lg magnetic" href="#/lesson/${next.id}">${practicedCount ? 'Continue learning' : 'Start learning'} →</a>
-            <a class="btn btn-ghost btn-lg" href="#/infographics">🖼️ Browse infographics</a>
-            <button type="button" class="btn btn-ghost btn-lg" data-action="surprise">🎲 Surprise me</button>
+            <a class="btn btn-primary" href="#/lesson/${next.id}">${done ? 'Continue the climb' : 'Start at Camp 1'} ${ic('arrow-right', { size: 18 })}</a>
+            <button type="button" class="btn btn-quiet" data-action="surprise">${ic('shuffle', { size: 18 })} Surprise me</button>
           </div>
-          <ul class="stats" aria-label="What's inside">
-            <li><strong data-count="${state.modules.length}">${state.modules.length}</strong> modules</li>
-            <li><strong data-count="${state.lessons.length}">${state.lessons.length}</strong> lessons</li>
-            <li><strong data-count="${scenarioCount}">${scenarioCount}</strong> practice scenarios</li>
-          </ul>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <span class="hero-ring"></span>
-          ${artCanvas(`module:${heroModule.id}`, 300, 'hero-medallion show')}
-          ${artCanvas(`module:${heroModule.id}`, 300, 'hero-medallion')}
-          <a class="hero-caption" href="#/module/${heroModule.id}">${heroModule.icon} ${heroModule.title}</a>
-          <span class="float-chip c1">💬 Try saying…</span>
-          <span class="float-chip c2">✅ Do this week</span>
-          <span class="float-chip c3">⭐ Get noticed</span>
-        </div>
-      </section>
-
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-          ${[...state.modules, ...state.modules].map(m => html`<span style="--accent-local:${moduleAccent(m)}">${m.icon} ${m.title}</span>`)}
         </div>
       </div>
+      <figure class="map-figure">
+        ${routeMap()}
+        <figcaption>${done
+          ? html`You are at <strong>${formatM(altitude())}</strong>. Next: Camp ${campNumber(nextMod)}, ${nextMod.title}, at ${formatM(campAltitude(nextMod))}.`
+          : html`You are at the trailhead. ${state.modules.length} camps, ${state.lessons.length} lessons, summit at ${formatM(SUMMIT_M)}.`}</figcaption>
+      </figure>
+    </section>
 
-      <section class="card progress-card"  aria-label="Your progress">
-        <div>
-          <p class="eyebrow">Your progress</p>
-          ${progressBar(practicedCount, state.lessons.length)}
-        </div>
-        ${streakChip()}
-        <a class="btn" href="#/saved">My lessons →</a>
-      </section>
+    ${done ? ledger() : howItWorks()}
 
-      ${levelCard()}
+    <section class="waypoint" aria-labelledby="tip-title">
+      <div class="waypoint-head">
+        ${ic('compass')}
+        <p>Today's waypoint · Camp ${campNumber(tipModule)}, ${tipModule.title}</p>
+      </div>
+      <h2 id="tip-title"><a href="#/lesson/${tip.id}">${tip.title}</a></h2>
+      <p>${tip.summary}</p>
+      ${scripts(tip.try.slice(0, 1))}
+    </section>
 
-      <section class="card tip" style="--accent-local:${lessonAccent(tip)}" aria-labelledby="tip-title">
-        <a class="tip-art" href="#/lesson/${tip.id}" tabindex="-1">${artCanvas(`lesson:${tip.id}`, 150)}</a>
-        <div>
-          <p class="eyebrow">☀️ Tip of the day · ${tipModule.icon} ${tipModule.title}</p>
-          <h2 id="tip-title">${tip.title}</h2>
-          <p class="lead">${tip.summary}</p>
-          ${scripts(tip.try.slice(0, 1))}
-          <p style="margin-top:16px"><a class="btn btn-primary" href="#/lesson/${tip.id}">Open lesson →</a></p>
-        </div>
-      </section>
+    <section class="finder" aria-labelledby="finder-title">
+      <h2 id="finder-title" class="section-title">Find a lesson</h2>
+      <div class="search-field">
+        ${ic('search')}
+        <label class="sr-only" for="search">Search lessons</label>
+        <input type="search" id="search" placeholder="Try “feedback”, “bad news” or “promotion”" autocomplete="off" aria-describedby="search-status">
+      </div>
+      <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+      <ol class="pitch-list" id="search-results" role="list"></ol>
+      <nav class="topics" aria-label="Browse by topic">
+        ${tagCounts().slice(0, 14).map(([t, n]) => html`<a class="topic" href="#/tag/${t}">${prettyTag(t)} <span>${n}</span></a>`)}
+      </nav>
+    </section>
 
-      <section class="search"  aria-label="Search lessons">
-        <input type="search" id="search" placeholder="🔍  Search lessons, e.g. feedback, presenting, bad news…" autocomplete="off">
-        <ul class="lesson-list" id="search-results" style="margin-top:12px"></ul>
-      </section>
-
-      <section aria-labelledby="topics-title">
-        ${sectionHead('Browse by topic', 'topics-title')}
-        <div class="topics">
-          ${tagCounts().slice(0, 14).map(([t, n]) => html`<a class="topic" href="#/tag/${t}">#${t} <span>${n}</span></a>`)}
-        </div>
-      </section>
-
-      <section aria-labelledby="modules-title">
-        ${sectionHead('Modules', 'modules-title')}
-        <div class="grid module-grid">
-          ${state.modules.map((mod, i) => {
-            const done = mod.lessons.filter(l => isPracticed(l.id)).length;
-            const pct = Math.round((done / mod.lessons.length) * 100);
-            const hasNew = mod.lessons.some(isNew);
-            return html`
-              <a class="card module-card" style="--accent-local:${moduleAccent(mod)}" href="#/module/${mod.id}">
-                <span class="module-card-art">${artCanvas(`module:${mod.id}`, 116, '', `art-module-${mod.id}`)}</span>
-                <span class="module-kicker">Module ${i + 1} · ${mod.icon}</span>
-                <h3 data-vt="title-module-${mod.id}">${mod.title} ${hasNew ? html`<span class="badge badge-new">New</span>` : ''}</h3>
-                <p>${mod.description}</p>
-                <span class="mini-progress" aria-hidden="true"><span style="width:0" data-width="${pct}%"></span></span>
-                <span class="meta">${mod.lessons.length} lessons · ${mod.scenarios?.length || 0} scenarios · ${done} practiced</span>
-              </a>`;
-          })}
-        </div>
-      </section>
-    </div>`;
+    <section class="itinerary" aria-labelledby="route-title">
+      <div class="itinerary-head">
+        <h2 id="route-title" class="section-title">The route</h2>
+        <p>${state.modules.length} camps from 600 m to the summit. Each camp is a short module of five or six lessons, with practice scenarios.</p>
+      </div>
+      <ol class="camps" role="list">
+        ${state.modules.map(mod => {
+          const doneHere = moduleDone(mod);
+          const status = campStatus(mod);
+          const isNext = mod === nextMod && !finished;
+          return html`
+            <li class="camp-row ${status} ${isNext ? 'next' : ''}">
+              <span class="camp-alt">${formatM(campAltitude(mod))}</span>
+              <span class="camp-node" aria-hidden="true">${status === 'done' ? ic('check', { size: 14 }) : ''}</span>
+              <a class="camp-link" href="#/module/${mod.id}">
+                <span class="camp-name"><span class="camp-num">Camp ${campNumber(mod)}</span>
+                  <span class="camp-title" data-vt="title-module-${mod.id}">${mod.title}</span>${newBadge(mod.lessons.some(isNew))}</span>
+                <span class="camp-desc">${mod.description}</span>
+              </a>
+              <span class="camp-meta">
+                <span>${doneHere} / ${mod.lessons.length}</span>
+                <span class="mini-progress" aria-hidden="true"><span style="width:0" data-width="${Math.round((doneHere / mod.lessons.length) * 100)}%"></span></span>
+                ${isNext ? html`<span class="you-here">You are here</span>` : ''}
+              </span>
+            </li>`;
+        })}
+        <li class="camp-row summit ${finished ? 'done' : ''}">
+          <span class="camp-alt">${formatM(SUMMIT_M)}</span>
+          <span class="camp-node" aria-hidden="true">${ic('flag', { size: 14 })}</span>
+          <span class="camp-link"><span class="camp-name"><span class="camp-title">Summit</span></span>
+            <span class="camp-desc">${finished ? 'Every lesson logged. Well climbed.' : 'Log every lesson to stand here.'}</span></span>
+        </li>
+      </ol>
+    </section>`;
 }
 
 function searchLessons(query) {
@@ -398,67 +496,69 @@ function searchLessons(query) {
 function bindSearch() {
   const input = document.getElementById('search');
   const results = document.getElementById('search-results');
+  const status = document.getElementById('search-status');
   if (!input) return;
   input.addEventListener('input', () => {
     const q = input.value.trim();
-    if (!q) { results.innerHTML = ''; return; }
+    if (!q) { results.innerHTML = ''; status.textContent = ''; return; }
     const found = searchLessons(q);
-    render(results, found.length
-      ? html`${found.map(l => lessonRow(l, { showModule: true }))}`
-      : html`<li class="muted">No lessons match “${q}”.</li>`);
-    results.querySelectorAll('canvas[data-art]').forEach(renderArt);
+    status.textContent = found.length
+      ? `${found.length} lesson${found.length === 1 ? '' : 's'} match “${q}”.`
+      : `No lessons match “${q}”. Try a broader word, or pick a topic below.`;
+    render(results, html`${found.slice(0, 30).map(l => lessonRow(l, { showModule: true }))}`);
     enhance(results);
   });
 }
 
 const MODULE_TABS = [
-  ['infographic', '🖼️ Infographic'],
-  ['lessons', '📚 Lessons'],
-  ['practice', '🎯 Practice'],
+  ['lessons', 'Lessons', 'log'],
+  ['practice', 'Practice', 'target'],
+  ['poster', 'Poster', 'image'],
 ];
 
-function viewModule(id, tab = 'infographic') {
+function viewModule(id, tab = 'lessons') {
   const mod = state.moduleById.get(id);
   if (!mod) return viewNotFound();
-  const done = mod.lessons.filter(l => isPracticed(l.id)).length;
+  const done = moduleDone(mod);
   const tabs = MODULE_TABS.filter(([key]) => key !== 'practice' || mod.scenarios?.length);
   const count = { lessons: mod.lessons.length, practice: mod.scenarios?.length };
+  const next = mod.lessons.find(l => !isPracticed(l.id));
 
   return html`
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Learn</a> / ${mod.title}</nav>
-    <div class="stack">
-      <header class="page-hero rise" style="--accent-local:${moduleAccent(mod)}">
-        <div class="page-hero-copy">
-        <p class="eyebrow">${mod.icon} Module ${state.modules.indexOf(mod) + 1} of ${state.modules.length}
-          ${mod.lessons.some(isNew) ? html`<span class="badge badge-new">New</span>` : ''}</p>
-        <h1 data-vt="title-module-${mod.id}">${mod.title}</h1>
+    ${crumb(['Learn', '#/'], [`Camp ${campNumber(mod)}`])}
+    <div class="page-col">
+      <header class="page-head camp-head">
+        <p class="altitude-tag">${ic('tent', { size: 18 })} Camp ${campNumber(mod)} of ${state.modules.length} · ${formatM(campAltitude(mod))}</p>
+        <h1 data-vt="title-module-${mod.id}">${mod.title}${newBadge(mod.lessons.some(isNew))}</h1>
         <p class="lead">${mod.description}</p>
-        ${mod.credit ? html`<p class="muted"><small>${mod.credit.url
-          ? html`<a href="${mod.credit.url}" target="_blank" rel="noopener">${mod.credit.text}</a>`
-          : mod.credit.text}</small></p>` : ''}
-        ${progressBar(done, mod.lessons.length)}
+        <div class="camp-progress">
+          ${progressBar(done, mod.lessons.length)}
+          <span>${done} of ${mod.lessons.length} lessons logged${next ? '' : ' · camp complete'}</span>
+          ${next ? html`<a class="btn btn-primary" href="#/lesson/${next.id}">${done ? 'Continue' : 'Start this camp'} ${ic('arrow-right', { size: 18 })}</a>` : ''}
         </div>
-        ${artCanvas(`module:${mod.id}`, 180, 'page-hero-art', `art-module-${mod.id}`)}
+        ${mod.credit ? html`<p class="credit">${mod.credit.url
+          ? html`<a href="${mod.credit.url}" target="_blank" rel="noopener">${mod.credit.text}</a>`
+          : mod.credit.text}</p>` : ''}
       </header>
 
-      <nav class="tabs rise" style="--d:1" aria-label="Module views">
-        ${tabs.map(([key, label]) => html`
-          <a href="#/module/${mod.id}${key === 'infographic' ? '' : '/' + key}" ${raw(key === tab ? 'aria-current="page"' : '')}>
-            ${label}${count[key] ? html` <span class="tab-count">${count[key]}</span>` : ''}
+      <nav class="tabs" aria-label="Camp views">
+        ${tabs.map(([key, label, iconName]) => html`
+          <a href="#/module/${mod.id}${key === 'lessons' ? '' : '/' + key}" ${raw(key === tab ? 'aria-current="page"' : '')}>
+            ${ic(iconName, { size: 18 })}${label}${count[key] ? html` <span class="tab-count">${count[key]}</span>` : ''}
           </a>`)}
       </nav>
 
-      ${tab === 'lessons' ? html`<ol class="lesson-list">${mod.lessons.map(l => lessonRow(l))}</ol>` : ''}
+      ${tab === 'lessons' ? html`<ol class="pitch-list" role="list">${mod.lessons.map(l => lessonRow(l, { current: l === next }))}</ol>` : ''}
       ${tab === 'practice' ? html`
         <section aria-labelledby="practice-title">
-          <div class="section-head"><h2 id="practice-title">What would you do?</h2><span class="ornament" aria-hidden="true"></span></div>
+          <h2 id="practice-title" class="section-title">What would you do?</h2>
           ${scoreCard(mod)}
-          <div class="stack" style="margin-top:20px">${(mod.scenarios || []).map(scenarioCard)}</div>
+          <div class="scenario-list">${(mod.scenarios || []).map(scenarioCard)}</div>
         </section>` : ''}
-      ${tab === 'infographic' ? infographicPanel(mod) : ''}
+      ${tab === 'poster' ? infographicPanel(mod) : ''}
 
       ${moduleNav(mod)}
-      <p class="kbd-hint">Tip: use ← and → keys to move between modules.</p>
+      <p class="kbd-hint">Tip: the ← and → keys move between camps.</p>
     </div>`;
 }
 
@@ -468,27 +568,25 @@ function moduleNeighbors(mod) {
 }
 
 function moduleNavCard(mod, dir) {
-  const done = mod.lessons.filter(l => isPracticed(l.id)).length;
   return html`
-    <a class="card module-nav-card ${dir}" href="#/module/${mod.id}" data-pager="${dir}">
-      <span class="eyebrow">${dir === 'prev' ? '← Previous module' : 'Next module →'}</span>
-      <span class="module-nav-title">${mod.icon} ${mod.title}
-        ${mod.lessons.some(isNew) ? html`<span class="badge badge-new">New</span>` : ''}</span>
-      <span class="meta">${mod.lessons.length} lessons · ${done} practiced</span>
+    <a class="trail-link ${dir}" href="#/module/${mod.id}" data-pager="${dir}">
+      <span class="trail-dir">${dir === 'prev' ? html`${ic('arrow-left', { size: 16 })} Camp ${campNumber(mod)}` : html`Camp ${campNumber(mod)} ${ic('arrow-right', { size: 16 })}`}</span>
+      <span class="trail-title">${mod.title}${newBadge(mod.lessons.some(isNew))}</span>
+      <span class="trail-meta">${formatM(campAltitude(mod))} · ${moduleDone(mod)} of ${mod.lessons.length} logged</span>
     </a>`;
 }
 
 function moduleNav(mod) {
   const { prev, next } = moduleNeighbors(mod);
   return html`
-    <nav class="module-nav" aria-label="Module navigation">
+    <nav class="trail-nav" aria-label="Camps">
       ${prev ? moduleNavCard(prev, 'prev') : html`<span></span>`}
       ${next
         ? moduleNavCard(next, 'next')
-        : html`<a class="card module-nav-card next" href="#/" data-pager="next">
-            <span class="eyebrow">You've reached the last module 🎉</span>
-            <span class="module-nav-title">Back to all modules →</span>
-            <span class="meta">Pick a module to review, or check your progress in My lessons.</span>
+        : html`<a class="trail-link next" href="#/" data-pager="next">
+            <span class="trail-dir">The summit ${ic('flag', { size: 16 })}</span>
+            <span class="trail-title">This is the last camp</span>
+            <span class="trail-meta">Back to the full route</span>
           </a>`}
     </nav>`;
 }
@@ -496,34 +594,33 @@ function moduleNav(mod) {
 function posterToolbar(key, hint) {
   const canCopy = Boolean(window.ClipboardItem && navigator.clipboard?.write);
   return html`
-    <div class="btn-row">
-      <button type="button" class="btn btn-primary" data-action="download-infographic" data-id="${key}">⬇ Download PNG</button>
-      ${canCopy ? html`<button type="button" class="btn" data-action="copy-infographic" data-id="${key}">📋 Copy image</button>` : ''}
-      ${hint ? html`<span class="muted hint">${hint}</span>` : ''}
+    <div class="poster-bar">
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" data-action="download-infographic" data-id="${key}">${ic('download', { size: 18 })} Download PNG</button>
+        ${canCopy ? html`<button type="button" class="btn" data-action="copy-infographic" data-id="${key}">${ic('copy', { size: 18 })} Copy image</button>` : ''}
+      </div>
+      ${hint ? html`<p class="hint">${hint}</p>` : ''}
     </div>`;
 }
 
 function infographicPanel(mod) {
   return html`
-    <section class="stack" aria-label="Infographic">
-      ${posterToolbar(`module:${mod.id}`, 'Tip: click any tip on the poster to open that lesson.')}
-      ${posterCanvas(`module:${mod.id}`, 'full card')}
-      <nav class="chips" aria-label="Lessons in this infographic">
-        ${mod.lessons.map((l, i) => html`
-          <a href="#/lesson/${l.id}" class="${isPracticed(l.id) ? 'done' : ''}" title="${l.title}">${i + 1}. ${l.title}</a>`)}
-      </nav>
+    <section class="poster-panel" aria-label="Poster">
+      ${posterToolbar(`module:${mod.id}`, 'Select a tip on the poster to open that lesson.')}
+      ${posterCanvas(`module:${mod.id}`, 'full', `Poster for ${mod.title}`)}
     </section>`;
 }
 
 function scenarioCard(sc) {
   return html`
-    <div class="card scenario" data-scenario="${sc.id}">
+    <div class="scenario" data-scenario="${sc.id}">
       <fieldset>
         <legend>${sc.prompt}</legend>
         <div class="options">
           ${sc.options.map((opt, i) => html`
             <button type="button" class="option" data-action="answer" data-scenario="${sc.id}" data-option="${i}">
-              ${opt.text}
+              <span class="option-key" aria-hidden="true">${String.fromCharCode(65 + i)}</span>
+              <span class="option-text">${opt.text}</span>
             </button>`)}
         </div>
       </fieldset>
@@ -534,19 +631,16 @@ function scoreCard(mod) {
   const total = mod.scenarios?.length || 0;
   const answered = (mod.scenarios || []).filter(sc => state.answers[sc.id] != null);
   const correct = answered.filter(sc => sc.options[state.answers[sc.id]]?.correct).length;
-  const pct = total ? Math.round((answered.length / total) * 100) : 0;
   const done = total && answered.length === total;
   return html`
-    <div class="card score-card ${done ? 'complete' : ''}" data-score="${mod.id}">
-      ${ring(pct, `${answered.length} of ${total} answered`, { size: 96, sub: 'done' })}
+    <div class="score-card ${done ? 'complete' : ''}" data-score="${mod.id}" aria-live="polite">
       <div>
-        <p class="eyebrow">Your practice score</p>
-        <h3 class="score-text">${done
-          ? (correct === total ? `Perfect! ${correct} of ${total} best answers 🎉` : `${correct} of ${total} best answers. Nice work!`)
-          : `${answered.length} of ${total} answered · ${correct} best answer${correct === 1 ? '' : 's'}`}</h3>
-        <p class="muted">${done ? 'Try again to lock it in, or move on to the next module.' : 'Pick what you would do. You will see why after you answer.'}</p>
+        <p class="score-text">${done
+          ? (correct === total ? `All ${total} best answers. Clean ascent.` : `${correct} of ${total} best answers.`)
+          : `${answered.length} of ${total} answered · ${correct} best answer${correct === 1 ? '' : 's'}`}</p>
+        <p class="muted">${done ? 'Try again to lock it in, or move on to the next camp.' : 'Pick what you would do. You will see why after you answer.'}</p>
       </div>
-      ${answered.length ? html`<button type="button" class="btn" data-action="reset-practice" data-id="${mod.id}">↺ Try again</button>` : ''}
+      ${answered.length ? html`<button type="button" class="btn" data-action="reset-practice" data-id="${mod.id}">${ic('reset', { size: 18 })} Try again</button>` : ''}
     </div>`;
 }
 
@@ -554,13 +648,15 @@ function paintAnswer(card, sc, optionIndex) {
   card.classList.add('answered');
   card.querySelectorAll('.option').forEach((btn, i) => {
     const opt = sc.options[i];
-    btn.disabled = true;
+    // aria-disabled instead of disabled, so keyboard focus stays on the chosen answer.
+    btn.setAttribute('aria-disabled', 'true');
     // Reveal the right answer plus feedback on the one they picked.
     if (opt.correct) btn.classList.add('correct');
     if (i === optionIndex && !opt.correct) btn.classList.add('wrong');
     if (i === optionIndex || opt.correct) {
-      const label = opt.correct ? '✓ Best answer. ' : '✗ ';
-      render(btn, html`${opt.text}<span class="feedback"><strong>${label}</strong>${opt.feedback}</span>`);
+      const label = opt.correct ? 'Best answer. ' : 'Not the best choice. ';
+      render(btn, html`<span class="option-key" aria-hidden="true">${opt.correct ? ic('check', { size: 16 }) : ic('x', { size: 16 })}</span>
+        <span class="option-text">${opt.text}<span class="feedback"><strong>${label}</strong>${opt.feedback}</span></span>`);
     }
   });
 }
@@ -579,18 +675,12 @@ function answerScenario(scenarioId, optionIndex, button) {
     saveStore();
     celebrateProgress(levelBefore);
   }
-  if (right) confetti(button, 40);
-  toast(right ? 'Best answer!' : 'Not quite. See why below.', right ? '🎯' : '💡');
+  if (right) celebrate(button);
+  toast(right ? `Best answer. +${XP_PER_SCENARIO} XP the first time` : 'Not quite. See why below.', right ? 'target' : 'info');
 
-  // Refresh the score card in place and celebrate a finished set.
+  // Refresh the score card in place.
   const score = main.querySelector(`[data-score="${CSS.escape(mod.id)}"]`);
-  if (score) {
-    score.outerHTML = String(scoreCard(mod));
-    enhance(main);
-  }
-  if (mod.scenarios.every(s => state.answers[s.id] != null)) {
-    setTimeout(() => confetti(null, 160), 350);
-  }
+  if (score) score.outerHTML = String(scoreCard(mod));
 }
 
 // Re-apply answers given earlier in this visit (e.g. after switching tabs).
@@ -603,7 +693,11 @@ function restoreAnswers() {
   });
 }
 
-function viewLesson(id, tab = 'infographic') {
+function practicedLabel(practiced) {
+  return practiced ? html`${ic('check', { size: 18 })} Logged in summit log` : html`${ic('flag', { size: 18 })} Log as practiced`;
+}
+
+function viewLesson(id, tab = 'read') {
   const lesson = state.lessonById.get(id);
   if (!lesson) return viewNotFound();
   const mod = state.moduleById.get(lesson.moduleId);
@@ -611,136 +705,283 @@ function viewLesson(id, tab = 'infographic') {
   const next = mod.lessons[lesson.index + 1];
   const practiced = isPracticed(id);
   const saved = isSaved(id);
-  const suffix = tab === 'read' ? '/read' : '';
-
+  const suffix = tab === 'poster' ? '/poster' : '';
   const base = `#/lesson/${id}`;
+  const note = state.store.notes[id];
+  const nextCamp = moduleNeighbors(mod).next;
+
   return html`
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="#/">Learn</a> / <a href="#/module/${mod.id}/lessons">${mod.title}</a>
-    </nav>
-    <article class="stack">
-      <header class="page-hero rise" style="--accent-local:${lessonAccent(lesson)}">
-        <div class="page-hero-copy">
-        <p class="eyebrow">${mod.icon} Lesson ${lesson.index + 1} of ${mod.lessons.length} · ${readingMinutes(lesson)} min read
-          ${isNew(lesson) ? html`<span class="badge badge-new">New</span>` : ''}
-          ${practiced ? html`<span class="badge badge-done">Practiced</span>` : ''}</p>
-        <h1 data-vt="title-lesson-${lesson.id}">${lesson.title}</h1>
-        <p class="lead">${lesson.summary}</p>
+    ${crumb(['Learn', '#/'], [`Camp ${campNumber(mod)}: ${mod.title}`, `#/module/${mod.id}`], [`Lesson ${lesson.index + 1}`])}
+    <div class="lesson-layout">
+      <article class="reading" aria-labelledby="lesson-title">
+        <header class="lesson-head">
+          <h1 id="lesson-title" data-vt="title-lesson-${lesson.id}">${lesson.title}</h1>
+          <p class="lesson-meta">
+            <span>Lesson ${lesson.index + 1} of ${mod.lessons.length}</span>
+            <span>${readingMinutes(lesson)} min read</span>
+            ${isNew(lesson) ? html`<span class="badge badge-new">New</span>` : ''}
+            ${practiced ? html`<span class="badge badge-done">${ic('check', { size: 14 })} Logged</span>` : ''}
+          </p>
+          <p class="lead">${lesson.summary}</p>
+        </header>
+
+        <nav class="tabs" aria-label="Lesson views">
+          <a href="${base}" ${raw(tab === 'read' ? 'aria-current="page"' : '')}>${ic('log', { size: 18 })}Read</a>
+          <a href="${base}/poster" ${raw(tab === 'poster' ? 'aria-current="page"' : '')}>${ic('image', { size: 18 })}Poster</a>
+        </nav>
+
+        ${tab === 'poster' ? html`
+          <section class="poster-panel" aria-label="Lesson poster">
+            ${posterToolbar(`lesson:${id}`, 'Share it with your team, or print it for your desk.')}
+            ${posterCanvas(`lesson:${id}`, 'full', `Poster for ${lesson.title}`)}
+          </section>` : html`
+          <section class="lesson-section" aria-labelledby="why-title">
+            <h2 id="why-title">Why it matters</h2>
+            <p>${lesson.why}</p>
+          </section>
+
+          <section class="lesson-section" aria-labelledby="try-title">
+            <h2 id="try-title">Try saying</h2>
+            <p class="section-note">Fill in the <mark>[highlighted]</mark> parts. Select a line to copy it.</p>
+            ${scripts(lesson.try)}
+          </section>
+
+          <section class="lesson-section" aria-labelledby="do-title">
+            <h2 id="do-title">Do this week</h2>
+            <ul class="checklist" role="list">
+              <li>
+                <button type="button" class="check-item" data-action="toggle-practiced" data-id="${id}" aria-pressed="${practiced}">
+                  <span class="check-box" aria-hidden="true">${ic('check', { size: 18 })}</span>
+                  <span class="check-text">${lesson.action}</span>
+                </button>
+                <p class="check-hint">${practiced ? 'Done and logged. Select it again to undo.' : 'Tick it once you have done it. The lesson goes in your summit log.'}</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="lesson-section notes" aria-labelledby="notes-title">
+            <h2 id="notes-title"><label for="note-${id}">Field notes</label></h2>
+            <p class="section-note" id="note-help-${id}">What happened when you tried it? Notes stay in this browser, and show in your summit log.</p>
+            <textarea id="note-${id}" class="note-input" data-note="${id}" rows="4" maxlength="2000" aria-describedby="note-help-${id} note-status-${id}" placeholder="For example: used the first script in Tuesday's one-to-one.">${note?.text || ''}</textarea>
+            <p class="note-status" id="note-status-${id}" role="status" aria-live="polite">${note ? `Saved ${new Date(note.updated).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}` : ''}</p>
+          </section>`}
+
+        ${lesson.tags?.length ? html`<ul class="tags" aria-label="Topics">${lesson.tags.map(t => html`<li><a href="#/tag/${t}">${prettyTag(t)}</a></li>`)}</ul>` : ''}
+
+        <div class="btn-row lesson-actions">
+          <button type="button" class="btn btn-practice" data-action="toggle-practiced" data-id="${id}" aria-pressed="${practiced}">${practicedLabel(practiced)}</button>
+          <button type="button" class="btn btn-save" data-action="toggle-saved" data-id="${id}" aria-pressed="${saved}">
+            ${ic('bookmark', { size: 18 })} ${saved ? 'Saved' : 'Save for later'}
+          </button>
+          <button type="button" class="btn btn-quiet" data-action="copy-link">${ic('link', { size: 18 })} Copy link</button>
         </div>
-        ${artCanvas(`lesson:${id}`, 150, 'page-hero-art', `art-lesson-${id}`)}
-      </header>
 
-      <nav class="tabs rise" style="--d:1" aria-label="Lesson views">
-        <a href="${base}" ${raw(tab === 'infographic' ? 'aria-current="page"' : '')}>🖼️ Infographic</a>
-        <a href="${base}/read" ${raw(tab === 'read' ? 'aria-current="page"' : '')}>📖 Read</a>
-      </nav>
+        <nav class="trail-nav" aria-label="Lessons in this camp">
+          ${prev ? html`<a class="trail-link prev" href="#/lesson/${prev.id}${suffix}" data-pager="prev">
+              <span class="trail-dir">${ic('arrow-left', { size: 16 })} Lesson ${prev.index + 1}</span><span class="trail-title">${prev.title}</span></a>` : html`<span></span>`}
+          ${next
+            ? html`<a class="trail-link next" href="#/lesson/${next.id}${suffix}" data-pager="next">
+                <span class="trail-dir">Lesson ${next.index + 1} ${ic('arrow-right', { size: 16 })}</span><span class="trail-title">${next.title}</span></a>`
+            : mod.scenarios?.length
+              ? html`<a class="trail-link next" href="#/module/${mod.id}/practice" data-pager="next">
+                  <span class="trail-dir">Practice ${ic('arrow-right', { size: 16 })}</span><span class="trail-title">Test yourself on this camp</span></a>`
+              : nextCamp ? html`<a class="trail-link next" href="#/module/${nextCamp.id}" data-pager="next">
+                  <span class="trail-dir">Camp ${campNumber(nextCamp)} ${ic('arrow-right', { size: 16 })}</span><span class="trail-title">${nextCamp.title}</span></a>` : html`<span></span>`}
+        </nav>
+        <p class="kbd-hint">Tip: the ← and → keys move between lessons.</p>
+      </article>
 
-      ${tab === 'infographic' ? html`
-        <section class="stack" aria-label="Lesson infographic">
-          ${posterToolbar(`lesson:${id}`, 'Share it with your team or save it for later.')}
-          ${posterCanvas(`lesson:${id}`, 'full card')}
-        </section>` : html`
-        <section class="lesson-section">
-          <h2>Why it matters</h2>
-          <p>${lesson.why}</p>
-        </section>
+      <aside class="pitch-rail" aria-labelledby="rail-title">
+        <h2 id="rail-title"><a href="#/module/${mod.id}">Camp ${campNumber(mod)} · ${formatM(campAltitude(mod))}</a></h2>
+        <p class="rail-camp">${mod.title}</p>
+        <ol class="rail-list" role="list">
+          ${mod.lessons.map(l => html`
+            <li class="${isPracticed(l.id) ? 'done' : ''} ${l === lesson ? 'here' : ''}">
+              <span class="rail-node" aria-hidden="true">${isPracticed(l.id) ? ic('check', { size: 12 }) : ''}</span>
+              ${l === lesson
+                ? html`<span aria-current="page">${l.title}</span>`
+                : html`<a href="#/lesson/${l.id}${suffix}">${l.title}</a>`}
+            </li>`)}
+        </ol>
+        ${!next && nextCamp ? html`<p class="rail-next">Next camp: <a href="#/module/${nextCamp.id}">${nextCamp.title}</a></p>` : ''}
+      </aside>
+    </div>`;
+}
 
-        <section class="lesson-section">
-          <h2>Try saying</h2>
-          ${scripts(lesson.try)}
-        </section>
+// ---------- Summit log ----------
 
-        <section class="action-box lesson-section">
-          <h2>Do this week</h2>
-          <p>${lesson.action}</p>
-        </section>`}
+function dayLabel(date) {
+  const today = new Date();
+  const key = d => d.toLocaleDateString('en-CA');
+  const yesterday = new Date(today);
+  yesterday.setDate(today.getDate() - 1);
+  if (key(date) === key(today)) return 'Today';
+  if (key(date) === key(yesterday)) return 'Yesterday';
+  return date.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: date.getFullYear() === today.getFullYear() ? undefined : 'numeric' });
+}
 
-      ${lesson.tags?.length ? html`<ul class="tags" aria-label="Tags">${lesson.tags.map(t => html`<li><a href="#/tag/${t}">#${t}</a></li>`)}</ul>` : ''}
-
-      <div class="btn-row">
-        <button type="button" class="btn btn-practice" data-action="toggle-practiced" data-id="${id}" aria-pressed="${practiced}">
-          ${practiced ? '✓ Practiced' : 'Mark as practiced'}
-        </button>
-        <button type="button" class="btn btn-save" data-action="toggle-saved" data-id="${id}" aria-pressed="${saved}">
-          ${saved ? '★ Saved' : '☆ Save for later'}
-        </button>
-        <button type="button" class="btn" data-action="copy-link">🔗 Copy link</button>
-      </div>
-
-      <nav class="pager" aria-label="Lesson navigation">
-        ${prev ? html`<a class="btn" href="#/lesson/${prev.id}${suffix}" data-pager="prev">← ${prev.title}</a>` : html`<span></span>`}
-        ${next
-          ? html`<a class="btn btn-primary" href="#/lesson/${next.id}${suffix}" data-pager="next">${next.title} →</a>`
-          : html`<a class="btn btn-primary" href="#/module/${mod.id}/practice" data-pager="next">Practice what you learned →</a>`}
-      </nav>
-      ${!next && moduleNeighbors(mod).next ? html`
-        <p class="up-next">Finished this module? Up next:
-          <a href="#/module/${moduleNeighbors(mod).next.id}">${moduleNeighbors(mod).next.icon} ${moduleNeighbors(mod).next.title} →</a></p>` : ''}
-      <p class="kbd-hint">Tip: use ← and → keys to move between lessons.</p>
-    </article>`;
+function summitLogEntries() {
+  const entries = state.lessons
+    .filter(l => isPracticed(l.id))
+    .map(l => ({ lesson: l, date: new Date(state.store.practiced[l.id]) }))
+    .map(e => (isNaN(e.date) ? { ...e, date: new Date(0) } : e))
+    .sort((a, b) => b.date - a.date);
+  const groups = [];
+  for (const e of entries) {
+    const label = e.date.getTime() ? dayLabel(e.date) : 'Earlier';
+    if (groups.at(-1)?.label !== label) groups.push({ label, items: [] });
+    groups.at(-1).items.push(e);
+  }
+  return groups;
 }
 
 function viewSaved() {
   const saved = state.lessons.filter(l => isSaved(l.id));
-  const practiced = state.lessons.filter(l => isPracticed(l.id));
-  const pct = Math.round((practiced.length / state.lessons.length) * 100);
-  const section = (title, id, list, emptyText, emptyArt) => html`
-    <section aria-labelledby="${id}">
-      ${sectionHead(html`${title} <span class="muted">(${list.length})</span>`, id)}
-      ${list.length
-        ? html`<ul class="lesson-list">${list.map(l => lessonRow(l, { showModule: true }))}</ul>`
-        : html`<div class="card empty">
-            <span class="empty-art">${artCanvas(emptyArt, 110, 'float')}</span>
-            <p>${emptyText}</p>
-            <a class="btn btn-primary" href="#/lesson/${nextLesson().id}">Start a lesson →</a>
-          </div>`}
-    </section>`;
+  const groups = summitLogEntries();
+  const done = practicedCount();
+  const earned = state.store.badges;
+  const unlocked = BADGES.filter(b => earned[b.id]).length;
+  const start = nextLesson();
 
   return html`
-    <div class="stack">
-      ${pageHero({
-        eyebrow: '📌 Your space',
-        title: 'My lessons',
-        lead: `${practiced.length} practiced · ${saved.length} saved · ${state.lessons.length - practiced.length} to go · Level ${levelNow().number} ${levelNow().name}`,
-        art: ring(pct, `${pct}% of lessons practiced`, { size: 150, sub: 'practiced' }),
-      })}
-      ${badgesSection()}
-      ${section('Saved for later', 'saved-title', saved, 'Nothing saved yet. Tap “Save for later” on any lesson.', 'module:communicating-up')}
-      ${section('Practiced', 'practiced-title', practiced, 'Nothing practiced yet. Try one lesson this week.', 'module:owning-growth')}
-      ${practiced.length || saved.length ? html`
-        <p><button type="button" class="btn" data-action="reset-progress">Reset my progress</button></p>` : ''}
+    <div class="page-col">
+      <header class="page-head">
+        <h1>Summit log</h1>
+        <p class="lead">Lessons you have practiced, lessons saved for later, and your field notes. Everything stays in this browser.</p>
+      </header>
+
+      ${ledger()}
+
+      <section aria-labelledby="saved-title">
+        <h2 id="saved-title" class="section-title">Saved for later <span class="count">${saved.length}</span></h2>
+        ${saved.length
+          ? html`<ol class="pitch-list" role="list">${saved.map(l => lessonRow(l, { showModule: true }))}</ol>`
+          : html`<div class="empty">
+              ${ic('bookmark', { size: 28 })}
+              <p>Nothing saved yet. Use <strong>Save for later</strong> on any lesson to keep it here.</p>
+            </div>`}
+      </section>
+
+      <section aria-labelledby="log-title">
+        <h2 id="log-title" class="section-title">The log <span class="count">${done}</span></h2>
+        ${groups.length
+          ? html`<div class="log">${groups.map(g => html`
+              <section class="log-day" aria-label="${g.label}">
+                <h3>${g.label}</h3>
+                <ol role="list">${g.items.map(({ lesson, date }) => {
+                  const mod = state.moduleById.get(lesson.moduleId);
+                  const note = noteFor(lesson.id);
+                  return html`
+                    <li class="log-entry">
+                      <span class="log-time">${date.getTime() ? date.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : ''}</span>
+                      <div>
+                        <a href="#/lesson/${lesson.id}">${lesson.title}</a>
+                        <span class="log-camp">Camp ${campNumber(mod)} · ${mod.title} · ${formatM(campAltitude(mod))}</span>
+                        ${note ? html`<blockquote class="log-note">${ic('pencil', { size: 16 })}<span>${note}</span></blockquote>` : ''}
+                      </div>
+                    </li>`;
+                })}</ol>
+              </section>`)}</div>`
+          : html`<div class="empty">
+              ${ic('boot', { size: 28 })}
+              <p>Your log is empty. Open a lesson, do the one thing it asks this week, then tick it off.</p>
+              <a class="btn btn-primary" href="#/lesson/${start.id}">Open your first lesson ${ic('arrow-right', { size: 18 })}</a>
+            </div>`}
+      </section>
+
+      <section aria-labelledby="badges-title">
+        <h2 id="badges-title" class="section-title">Achievements <span class="count">${unlocked} of ${BADGES.length}</span></h2>
+        <ul class="badge-grid" role="list">
+          ${BADGES.map(b => {
+            const got = Boolean(earned[b.id]);
+            const hidden = b.secret && !got;
+            return html`
+              <li class="badge-tile ${got ? 'unlocked' : 'locked'}">
+                <span class="bt-icon">${ic(hidden ? 'lock' : b.icon, { size: 22 })}</span>
+                <span class="bt-text">
+                  <strong>${hidden ? 'Secret' : b.name}</strong>
+                  <small>${hidden ? 'Hint: an old, famous cheat code' : b.desc}</small>
+                  <small class="bt-state">${got ? `Unlocked ${new Date(earned[b.id]).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}` : 'Locked'}</small>
+                </span>
+              </li>`;
+          })}
+        </ul>
+      </section>
+
+      <section class="backup" aria-labelledby="backup-title">
+        <h2 id="backup-title" class="section-title">Back up your progress</h2>
+        <p>Progress lives only in this browser. Save a backup file to keep it safe, or to move it to another browser or computer.</p>
+        <div class="btn-row">
+          <button type="button" class="btn" data-action="export-progress">${ic('download', { size: 18 })} Save backup file</button>
+          <label class="btn" for="import-file">${ic('upload', { size: 18 })} Load a backup</label>
+          <input type="file" id="import-file" class="sr-only" accept="application/json,.json">
+          ${done || saved.length || Object.keys(state.store.notes).length
+            ? html`<button type="button" class="btn btn-danger" data-action="reset-progress">${ic('reset', { size: 18 })} Reset my progress</button>` : ''}
+        </div>
+        <p class="backup-status" id="backup-status" role="status" aria-live="polite"></p>
+      </section>
     </div>`;
 }
 
+function exportProgress() {
+  const text = serializeBackup(state.store, { version: state.version });
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  const day = new Date().toLocaleDateString('en-CA');
+  Object.assign(document.createElement('a'), { href: url, download: `ascendant-progress-${day}.json` }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const status = document.getElementById('backup-status');
+  if (status) status.textContent = `Backup saved as ascendant-progress-${day}.json.`;
+  toast('Backup file saved', 'download');
+}
+
+async function importProgress(file) {
+  const status = document.getElementById('backup-status');
+  try {
+    const { store, counts } = parseBackup(await file.text());
+    const summary = `${counts.practiced} practiced, ${counts.saved} saved, ${counts.notes} notes`;
+    if (!confirm(`Load this backup (${summary})? It replaces the progress in this browser.`)) return;
+    state.store = { ...store, lastSeenVersion: state.store.lastSeenVersion || store.lastSeenVersion };
+    saveStore();
+    checkBadges({ silent: true });
+    await route({ keepScroll: true });
+    const after = document.getElementById('backup-status');
+    if (after) after.textContent = `Backup loaded: ${summary}.`;
+    toast('Backup loaded', 'upload');
+  } catch (err) {
+    if (status) {
+      status.textContent = err.message;
+      status.classList.add('error');
+    }
+  }
+}
+
+// ---------- What's new ----------
+
 async function viewChangelog() {
-  const res = await fetch(`CHANGELOG.md?v=${encodeURIComponent(state.version)}`);
-  const text = (res.ok ? await res.text() : '# Changelog\n\nCould not load the changelog.')
+  const res = await fetch(`CHANGELOG.md?v=${encodeURIComponent(state.version)}`).catch(() => null);
+  const text = (res?.ok ? await res.text() : '# Changelog\n\nThe changelog could not be loaded. Check your connection and reload the page.')
     .replace(/^## \[Unreleased\]\s*(?=^## )/m, ''); // hide the section while it's empty
   // Visiting the changelog counts as "I've seen what's new".
   acknowledgeVersion();
   const releases = parseReleases(text);
-  const counts = releases.reduce((n, r) => n + r.total, 0);
   return html`
-    <div class="stack">
-      ${pageHero({
-        eyebrow: `✨ v${state.version} · released ${state.released}`,
-        title: 'What\u2019s new',
-        lead: `${releases.length} releases, ${counts} changes. Newest first. Tap a release to open it.`,
-        art: artCanvas('module:owning-growth', 160, 'page-hero-art'),
-      })}
-      <nav class="release-jump" aria-label="Jump to a release">
-        ${releases.map((r, i) => html`<a href="#/changelog" data-jump="v-${r.version}" class="${i === 0 ? 'latest' : ''}">v${r.version}</a>`)}
-        <button type="button" class="release-toggle" data-action="changelog-toggle">Expand all</button>
-      </nav>
+    <div class="page-col">
+      <header class="page-head">
+        <h1>What's new</h1>
+        <p class="lead">Version ${state.version}, released ${state.released}. ${releases.length} releases, newest first.</p>
+      </header>
+      <div class="release-tools">
+        <button type="button" class="btn btn-quiet" data-action="changelog-toggle">Expand all</button>
+      </div>
       <div class="release-list">
         ${releases.map((r, i) => html`
-          <details class="card release" id="v-${r.version}" ${raw(i === 0 ? 'open' : '')}>
+          <details class="release" id="v-${r.version}" ${raw(i === 0 ? 'open' : '')}>
             <summary>
               <span class="rel-version">v${r.version}</span>
               <span class="rel-date">${r.date || ''}</span>
               ${i === 0 ? html`<span class="badge badge-new">Latest</span>` : ''}
-              <span class="rel-counts">${r.groups.map(g => html`<span class="rel-count ${g.kind}">${g.label} ${g.items}</span>`)}</span>
-              <span class="rel-chevron" aria-hidden="true">▾</span>
+              <span class="rel-counts">${r.groups.map(g => html`<span class="rel-count">${g.label} ${g.items}</span>`)}</span>
+              <span class="rel-chevron" aria-hidden="true">${ic('arrow-right', { size: 16 })}</span>
             </summary>
             <div class="markdown release-body">${raw(renderMarkdown(r.body))}</div>
           </details>`)}
@@ -773,31 +1014,33 @@ function parseReleases(text) {
   return releases;
 }
 
+// ---------- Posters ----------
+
 function siteUrl() {
   return location.origin + location.pathname.replace(/index\.html$/, '');
 }
 
-function posterCanvas(key, className = '') {
-  return html`<canvas class="infographic ${className}" data-poster="${key}" data-vt="poster-${key}"></canvas>`;
+function posterCanvas(key, className = '', label = '') {
+  return html`<canvas class="infographic ${className}" data-poster="${key}" data-vt="poster-${key}" ${raw(label ? `role="img" aria-label="${label.replace(/"/g, '&quot;')}"` : 'aria-hidden="true"')}></canvas>`;
 }
 
 function viewInfographics() {
   return html`
-    <div class="stack">
-      ${pageHero({
-        eyebrow: '🖼️ Share the ideas',
-        title: 'Infographics',
-        lead: `${state.modules.length} module posters and ${state.lessons.length} lesson posters. Download them, paste them into a chat, or print them for your team. Hover a poster to preview it.`,
-        art: artCanvas('module:visibility', 160, 'page-hero-art'),
-      })}
-      <div class="grid infographic-grid">
+    <div class="page-col wide">
+      <header class="page-head">
+        <h1>Infographics</h1>
+        <p class="lead">A one-page poster for each of the ${state.modules.length} camps, plus one for every lesson inside them. Download one, paste it into a chat or print it for your team.</p>
+      </header>
+      <ul class="poster-grid" role="list">
         ${state.modules.map(mod => html`
-          <a class="card module-card infographic-card" href="#/module/${mod.id}">
-            ${posterCanvas(`module:${mod.id}`, 'thumb')}
-            <h3>${mod.infographic?.title || mod.title} ${mod.lessons.some(isNew) ? html`<span class="badge badge-new">New</span>` : ''}</h3>
-            <span class="meta">${mod.icon} ${mod.title}</span>
-          </a>`)}
-      </div>
+          <li>
+            <a class="poster-card" href="#/module/${mod.id}/poster">
+              ${posterCanvas(`module:${mod.id}`, 'thumb')}
+              <span class="poster-title">${mod.infographic?.title || mod.title}${newBadge(mod.lessons.some(isNew))}</span>
+              <span class="poster-meta">Camp ${campNumber(mod)} · ${mod.lessons.length} tips</span>
+            </a>
+          </li>`)}
+      </ul>
     </div>`;
 }
 
@@ -815,12 +1058,13 @@ function renderPoster(canvas) {
 
 function viewNotFound() {
   return html`
-    <div class="card empty not-found">
-      <span class="empty-art">${artCanvas('module:influence', 160, 'float')}</span>
-      <p class="big-404" aria-hidden="true">404</p>
-      <h1>This page wandered off</h1>
-      <p>That page doesn't exist, but there's plenty to learn elsewhere.</p>
-      <a class="btn btn-primary magnetic" href="#/">Take me home →</a>
+    <div class="page-col">
+      <div class="empty not-found">
+        ${ic('compass', { size: 40 })}
+        <h1>Off the map</h1>
+        <p>There is no page at this address. It may have moved, or the link may be mistyped.</p>
+        <a class="btn btn-primary" href="#/">Back to the route ${ic('arrow-right', { size: 18 })}</a>
+      </div>
     </div>`;
 }
 
@@ -831,7 +1075,7 @@ const totalScenarios = () => state.modules.reduce((n, m) => n + (m.scenarios?.le
 function gameStats() {
   const scenarioIds = new Set(state.modules.flatMap(m => (m.scenarios || []).map(sc => sc.id)));
   return {
-    practiced: state.lessons.filter(l => isPracticed(l.id)).length,
+    practiced: practicedCount(),
     solved: Object.keys(state.store.solved).filter(id => scenarioIds.has(id)).length,
     streak: learningStreak(),
     modulesDone: state.modules.filter(m => m.lessons.every(l => isPracticed(l.id))).length,
@@ -851,8 +1095,8 @@ function checkBadges({ silent = false } = {}) {
     changed = true;
     if (!silent) {
       const badge = BADGES.find(b => b.id === id);
-      confetti(null, 120);
-      toast(`Badge unlocked: ${badge.name}`, badge.icon);
+      celebrate(null, { big: true });
+      toast(`Achievement unlocked: ${badge.name}`, badge.icon);
     }
   }
   if (changed) saveStore();
@@ -862,52 +1106,10 @@ function checkBadges({ silent = false } = {}) {
 function celebrateProgress(levelBefore) {
   const lv = levelNow();
   if (lv.index > levelBefore.index) {
-    confetti(null, 300);
-    toast(`Level up! You're now a ${lv.name}`, lv.icon);
+    celebrate(null, { big: true });
+    toast(`Level up: you are now ${/^[AEIOU]/.test(lv.name) ? 'an' : 'a'} ${lv.name}`, lv.icon);
   }
   checkBadges();
-}
-
-function levelCard() {
-  const lv = levelNow();
-  return html`
-    <section class="card level-card" aria-label="Your level">
-      <div class="level-badge" aria-hidden="true"><span class="lb-icon">${lv.icon}</span><span class="lb-num">Lv ${lv.number}</span></div>
-      <div class="level-body">
-        <p class="eyebrow">Your level</p>
-        <h3>${lv.name}</h3>
-        <p class="muted">${lv.next
-          ? html`<strong data-count="${lv.xp}">${lv.xp}</strong> XP · ${lv.toNext} XP to ${lv.next.name} ${lv.next.icon}`
-          : html`<strong>${lv.xp}</strong> XP · Top level reached! 🚀`}</p>
-        <div class="progress xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv.pct}" aria-label="Progress to next level">
-          <span style="width:0" data-width="${lv.pct}%"></span>
-        </div>
-        <p class="xp-hint">+${XP_PER_LESSON} XP per lesson · +${XP_PER_SCENARIO} XP per best answer</p>
-      </div>
-      <a class="btn" href="#/saved">Achievements →</a>
-    </section>`;
-}
-
-function badgesSection() {
-  const earned = state.store.badges;
-  const unlocked = BADGES.filter(b => earned[b.id]).length;
-  return html`
-    <section aria-labelledby="badges-title">
-      ${sectionHead(html`Achievements <span class="muted">(${unlocked}/${BADGES.length})</span>`, 'badges-title')}
-      <ul class="badge-grid">
-        ${BADGES.map(b => {
-          const got = Boolean(earned[b.id]);
-          const hidden = b.secret && !got;
-          return html`
-            <li class="badge-tile ${got ? 'unlocked' : 'locked'}" title="${got ? `Unlocked ${new Date(earned[b.id]).toLocaleDateString()}` : (hidden ? 'A secret' : b.desc)}">
-              <span class="bt-icon" aria-hidden="true">${hidden ? '❔' : b.icon}</span>
-              <strong>${hidden ? 'Secret' : b.name}</strong>
-              <small>${hidden ? 'Hint: an old, famous cheat code' : b.desc}</small>
-              <span class="sr-only">${got ? '(unlocked)' : '(locked)'}</span>
-            </li>`;
-        })}
-      </ul>
-    </section>`;
 }
 
 function surpriseLesson() {
@@ -920,11 +1122,12 @@ function surpriseLesson() {
 
 let stickyObserver = null;
 
-// Keeps "Mark as practiced" and "Save" within reach once the real buttons scroll out of view.
+// Keeps "Log as practiced" and "Save" within reach once the real buttons scroll out of view.
 function setupStickyActions() {
   stickyObserver?.disconnect();
-  const practice = main.querySelector('[data-action="toggle-practiced"]');
-  const row = practice?.closest('.btn-row');
+  document.querySelector('.sticky-actions')?.remove();
+  const row = main.querySelector('.lesson-actions');
+  const practice = row?.querySelector('[data-action="toggle-practiced"]');
   const lesson = practice && state.lessonById.get(practice.dataset.id);
   if (!row || !lesson) return;
 
@@ -936,37 +1139,64 @@ function setupStickyActions() {
   bar.setAttribute('aria-label', 'Lesson actions');
   bar.innerHTML = String(html`
     <span class="sa-title">${lesson.title}</span>
-    <button type="button" class="btn btn-practice" data-action="toggle-practiced" data-id="${lesson.id}" aria-pressed="${practiced}">
-      ${practiced ? '✓ Practiced' : 'Mark as practiced'}
-    </button>
-    <button type="button" class="btn btn-save" data-action="toggle-saved" data-id="${lesson.id}" aria-pressed="${saved}">
-      ${saved ? '★ Saved' : '☆ Save'}
-    </button>`);
+    <button type="button" class="btn btn-practice" data-action="toggle-practiced" data-id="${lesson.id}" aria-pressed="${practiced}">${practicedLabel(practiced)}</button>
+    <button type="button" class="btn btn-save" data-action="toggle-saved" data-id="${lesson.id}" aria-pressed="${saved}">${ic('bookmark', { size: 18 })} ${saved ? 'Saved' : 'Save'}</button>`);
   main.append(bar);
 
-  stickyObserver = new IntersectionObserver(([entry]) => bar.classList.toggle('show', !entry.isIntersecting));
+  // Show the bar only after the reader has scrolled past the header and before the real row.
+  const head = main.querySelector('.lesson-head');
+  let rowVisible = true;
+  let headVisible = true;
+  const update = () => bar.classList.toggle('show', !rowVisible && !headVisible);
+  stickyObserver = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.target === row) rowVisible = e.isIntersecting;
+      else headVisible = e.isIntersecting;
+    }
+    update();
+  });
   stickyObserver.observe(row);
+  if (head) stickyObserver.observe(head);
+}
+
+// ---------- Field notes ----------
+
+function bindNotes() {
+  main.querySelectorAll('textarea[data-note]').forEach(area => {
+    const id = area.dataset.note;
+    const status = document.getElementById(`note-status-${id}`);
+    let timer;
+    area.addEventListener('input', () => {
+      const text = area.value;
+      if (text.trim()) state.store.notes[id] = { text, updated: new Date().toISOString() };
+      else delete state.store.notes[id];
+      saveStore();
+      clearTimeout(timer);
+      status.textContent = 'Saving…';
+      timer = setTimeout(() => { status.textContent = text.trim() ? 'Saved in this browser' : 'Note cleared'; }, 500);
+    });
+  });
 }
 
 // ---------- Quick search (Ctrl+K) ----------
 
 function paletteItems() {
   const pages = [
-    ['Home', '#/', '🏠', 'Learn'],
-    ['Infographics', '#/infographics', '🖼️', 'Browse every poster'],
-    ['My lessons', '#/saved', '📌', 'Saved and practiced'],
-    ["What's new", '#/changelog', '✨', 'Changelog'],
-  ].map(([title, href, icon, sub]) => ({ title, href, icon, sub: `Page · ${sub}`, featured: true }));
+    ['The route', '#/', 'map', 'All camps and lessons'],
+    ['Infographics', '#/infographics', 'image', 'Every poster'],
+    ['Summit log', '#/saved', 'log', 'Practiced, saved and notes'],
+    ["What's new", '#/changelog', 'sparkle', 'Changelog'],
+  ].map(([title, href, iconName, sub]) => ({ title, href, icon: iconName, sub: `Page · ${sub}`, featured: true }));
   const modules = state.modules.map(m => ({
-    title: m.title, href: `#/module/${m.id}`, icon: m.icon, sub: `Module · ${m.lessons.length} lessons`, featured: true,
+    title: m.title, href: `#/module/${m.id}`, icon: 'tent', sub: `Camp ${campNumber(m)} · ${m.lessons.length} lessons`, featured: true,
   }));
   const lessons = state.lessons.map(l => {
     const m = state.moduleById.get(l.moduleId);
-    return { title: l.title, href: `#/lesson/${l.id}`, icon: m.icon, sub: `Lesson · ${m.title} · ${l.summary}` };
+    return { title: l.title, href: `#/lesson/${l.id}`, icon: isPracticed(l.id) ? 'check' : 'log', sub: `Lesson · Camp ${campNumber(m)} · ${l.summary}` };
   });
-  const topics = tagCounts().map(([t, n]) => ({ title: `#${t}`, href: `#/tag/${t}`, icon: '🏷️', sub: `Topic · ${n} lessons` }));
-  const surprise = { title: 'Surprise me', href: `#/lesson/${surpriseLesson().id}`, icon: '🎲', sub: 'Page · Open a random lesson', featured: true };
-  return [surprise, ...modules, ...pages, ...topics, ...lessons];
+  const topics = tagCounts().map(([t, n]) => ({ title: prettyTag(t), href: `#/tag/${t}`, icon: 'compass', sub: `Topic · ${n} lessons` }));
+  const surprise = { title: 'Surprise me', href: `#/lesson/${surpriseLesson().id}`, icon: 'shuffle', sub: 'Open a random lesson you have not logged', featured: true };
+  return [surprise, ...pages, ...modules, ...topics, ...lessons];
 }
 
 const showPalette = () => openPalette(paletteItems);
@@ -991,54 +1221,24 @@ document.addEventListener('keydown', event => {
   konamiPos = key === KONAMI[konamiPos] ? konamiPos + 1 : (key === KONAMI[0] ? 1 : 0);
   if (konamiPos < KONAMI.length) return;
   konamiPos = 0;
-  [0, 450, 900].forEach(delay => setTimeout(() => confetti(null, 300), delay));
-  toast('Secret unlocked! You have excellent taste in keyboards.', '🕹️');
+  celebrate(null, { big: true });
+  toast('Secret found. You have excellent taste in keyboards.', 'key');
   state.store.konami = true;
   checkBadges();
   if (location.hash === '#/saved') route({ keepScroll: true });
 });
 
-// ---------- Hero illustration carousel ----------
-
-let heroTimer = null;
-
-function startHeroCycle() {
-  clearInterval(heroTimer);
-  const art = main.querySelector('.hero-art');
-  if (!art || !motionOK()) return;
-  const [a, b] = art.querySelectorAll('canvas.hero-medallion');
-  const caption = art.querySelector('.hero-caption');
-  let i = state.modules.findIndex(m => a.dataset.art === `module:${m.id}`);
-  let front = a;
-  heroTimer = setInterval(() => {
-    if (!document.body.contains(art)) return clearInterval(heroTimer);
-    i = (i + 1) % state.modules.length;
-    const mod = state.modules[i];
-    const back = front === a ? b : a;
-    back.dataset.art = `module:${mod.id}`;
-    renderArt(back);
-    back.classList.add('show');
-    front.classList.remove('show');
-    front = back;
-    caption.classList.remove('swap');
-    void caption.offsetWidth;            // restart the caption animation
-    caption.classList.add('swap');
-    caption.href = `#/module/${mod.id}`;
-    caption.textContent = `${mod.icon} ${mod.title}`;
-  }, 3800);
-}
-
 // ---------- Router ----------
 
 const routes = [
   [/^\/?$/, viewHome, 'home'],
-  [/^\/module\/([\w-]+)(?:\/(lessons|practice))?$/, viewModule, 'home'],
-  [/^\/lesson\/([\w-]+)(?:\/(read))?$/, (id, tab) => viewLesson(id, tab || 'infographic'), 'home'],
+  [/^\/module\/([\w-]+)(?:\/(lessons|practice|poster))?$/, (id, tab) => viewModule(id, tab || 'lessons'), 'home'],
+  [/^\/lesson\/([\w-]+)(?:\/(read|poster))?$/, (id, tab) => viewLesson(id, tab === 'poster' ? 'poster' : 'read'), 'home'],
   [/^\/tag\/([\w-]+)$/, viewTag, 'home'],
   [/^\/saved$/, viewSaved, 'saved'],
   [/^\/changelog$/, viewChangelog, 'changelog'],
   [/^\/infographics$/, viewInfographics, 'infographics'],
-  [/^\/infographic\/([\w-]+)$/, id => viewModule(id), 'home'],   // links from v1.1.0
+  [/^\/infographic\/([\w-]+)$/, id => viewModule(id, 'poster'), 'infographics'],   // links from v1.1.0
 ];
 
 async function route({ keepScroll = false } = {}) {
@@ -1046,15 +1246,16 @@ async function route({ keepScroll = false } = {}) {
   const match = routes.find(([re]) => re.test(path));
   const [re, view, nav] = match || [null, viewNotFound, null];
   const params = re ? path.match(re).slice(1) : [];
+  const active = document.activeElement;
+  const focused = keepScroll && active?.dataset?.action ? `.${active.classList[0]}[data-action="${active.dataset.action}"]` : null;
 
   render(main, await view(...params));
-  main.classList.toggle('no-anim', keepScroll);
+  document.body.dataset.view = nav === 'home' && /^\/lesson\//.test(path) ? 'lesson' : nav || 'none';
   main.querySelectorAll('canvas[data-poster]').forEach(renderPoster);
-  main.querySelectorAll('canvas[data-art]').forEach(renderArt);
   restoreAnswers();
   setupStickyActions();
+  placeRouteMarker();
   enhance(main, { instant: keepScroll });
-  startHeroCycle();
 
   document.querySelectorAll('[data-nav]').forEach(a => {
     if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page');
@@ -1062,53 +1263,57 @@ async function route({ keepScroll = false } = {}) {
   });
 
   const h1 = main.querySelector('h1');
-  document.title = h1 ? `${h1.textContent.trim()} · Ascendant` : 'Ascendant';
+  document.title = h1 && path !== '/' ? `${h1.textContent.trim()} · Ascendant` : "Ascendant: Lead before you're asked";
   if (!keepScroll) {
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
+  } else if (focused) {
+    // Re-rendering replaces the button that was pressed; keep keyboard focus on its replacement.
+    main.querySelector(focused)?.focus({ preventScroll: true });
   }
   bindSearch();
+  bindNotes();
+  document.getElementById('import-file')?.addEventListener('change', e => {
+    const file = e.target.files?.[0];
+    if (file) importProgress(file);
+    e.target.value = '';
+  });
 }
 
 // ---------- Events ----------
 
 main.addEventListener('click', event => {
-  const jump = event.target.closest('a[data-jump]');
-  if (jump) {
-    // Jump bar: open that release and scroll to it, without changing the page.
-    event.preventDefault();
-    const target = document.getElementById(jump.dataset.jump);
-    if (target) {
-      target.open = true;
-      target.scrollIntoView({ behavior: motionOK() ? 'smooth' : 'auto', block: 'start' });
-    }
-    return;
-  }
   if (event.target.matches('canvas.infographic.full')) {
     const lessonId = hitTest(event.target, event);
     if (lessonId) location.hash = `#/lesson/${lessonId}`;
     return;
   }
   const el = event.target.closest('[data-action]');
-  if (!el) return;
+  if (!el || el.getAttribute('aria-disabled') === 'true') return;
   const { action, id } = el.dataset;
 
   if (action === 'toggle-practiced') {
     const levelBefore = levelNow();
-    if (isPracticed(id)) delete state.store.practiced[id];
-    else {
+    if (isPracticed(id)) {
+      delete state.store.practiced[id];
+      toast('Removed from your summit log', 'reset');
+    } else {
       state.store.practiced[id] = new Date().toISOString();
-      const done = state.lessons.filter(l => isPracticed(l.id)).length;
+      const done = practicedCount();
       const milestone = MILESTONES[done];
+      const mod = state.moduleById.get(state.lessonById.get(id).moduleId);
       if (done === state.lessons.length) {
-        confetti(null, 240);
-        toast(`You finished all ${done} lessons! 🎓`, '🏆');
+        celebrate(null, { big: true });
+        toast(`Summit reached: all ${done} lessons logged.`, 'flag');
       } else if (milestone) {
-        confetti(el, 150);
-        toast(milestone, '🏅');
+        celebrate(el, { big: true });
+        toast(milestone, 'peak');
+      } else if (moduleDone(mod) === mod.lessons.length) {
+        celebrate(el, { big: true });
+        toast(`Camp ${campNumber(mod)} complete. +${XP_PER_LESSON} XP`, 'tent');
       } else {
-        confetti(el);
-        toast(`Marked as practiced. +${XP_PER_LESSON} XP`, '🎉');
+        celebrate(el);
+        toast(`Logged. You are at ${formatM(altitude())}. +${XP_PER_LESSON} XP`, 'flag');
       }
     }
     saveStore();
@@ -1121,28 +1326,28 @@ main.addEventListener('click', event => {
     el.textContent = open ? 'Collapse all' : 'Expand all';
   } else if (action === 'surprise') {
     const pick = surpriseLesson();
-    toast(`Here's one to try: ${pick.title}`, '🎲');
+    toast(`Here's one to try: ${pick.title}`, 'shuffle');
     location.hash = `#/lesson/${pick.id}`;
   } else if (action === 'toggle-saved') {
     if (isSaved(id)) {
       delete state.store.saved[id];
-      toast('Removed from saved lessons', '☆');
+      toast('Removed from saved lessons', 'bookmark');
     } else {
       state.store.saved[id] = true;
-      toast('Saved for later', '★');
+      toast('Saved for later. Find it in your summit log.', 'bookmark');
     }
     saveStore();
     route({ keepScroll: true });
   } else if (action === 'copy-script') {
     copyText(el.dataset.text);
-    const hint = el.querySelector('.copy-hint');
+    const label = el.querySelector('.copy-label');
     el.classList.add('copied');
-    if (hint) hint.textContent = '✓ Copied';
-    toast('Copied. Paste it into your message.', '📋');
-    setTimeout(() => { el.classList.remove('copied'); if (hint) hint.textContent = 'Copy'; }, 1800);
+    if (label) label.textContent = 'Copied';
+    toast('Copied. Paste it into your message and fill in the blanks.', 'copy');
+    setTimeout(() => { el.classList.remove('copied'); if (label) label.textContent = 'Copy'; }, 1800);
   } else if (action === 'copy-link') {
     copyText(location.href);
-    toast('Link copied', '🔗');
+    toast('Link copied', 'link');
   } else if (action === 'answer') {
     answerScenario(el.dataset.scenario, Number(el.dataset.option), el);
   } else if (action === 'reset-practice') {
@@ -1151,17 +1356,16 @@ main.addEventListener('click', event => {
   } else if (action === 'dismiss-banner') {
     acknowledgeVersion();
     el.closest('.banner')?.remove();
+    main.focus({ preventScroll: true });
   } else if (action === 'download-infographic' || action === 'copy-infographic') {
     shareInfographic(action, id, el);
+  } else if (action === 'export-progress') {
+    exportProgress();
   } else if (action === 'reset-progress') {
-    if (confirm('Clear all practiced and saved lessons in this browser?')) {
-      state.store.practiced = {};
-      state.store.saved = {};
-      state.store.solved = {};
-      state.store.badges = {};
-      state.store.konami = false;
+    if (confirm('Clear every practiced lesson, saved lesson, field note and achievement in this browser? Save a backup first if you may want them back.')) {
+      Object.assign(state.store, { practiced: {}, saved: {}, solved: {}, badges: {}, notes: {}, konami: false });
       saveStore();
-      toast('Progress reset', '↺');
+      toast('Progress reset', 'reset');
       route();
     }
   }
@@ -1169,25 +1373,26 @@ main.addEventListener('click', event => {
 
 async function shareInfographic(action, id, button) {
   const canvas = main.querySelector(`canvas[data-poster="${CSS.escape(id)}"]`);
-  const label = button.textContent;
+  const label = button.innerHTML;
+  button.disabled = true;
   try {
     if (action === 'copy-infographic') {
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': canvasToBlob(canvas) })]);
-      button.textContent = '✓ Copied';
-      toast('Infographic copied. Paste it anywhere.', '📋');
+      button.innerHTML = icon('check', { size: 18 }) + ' Copied';
+      toast('Poster copied. Paste it anywhere.', 'copy');
     } else {
       const url = URL.createObjectURL(await canvasToBlob(canvas));
       const a = Object.assign(document.createElement('a'), { href: url, download: `ascendant-${id.split(':')[1]}-v${state.version}.png` });
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      button.textContent = '✓ Downloaded';
-      toast('Infographic downloaded', '⬇');
+      button.innerHTML = icon('check', { size: 18 }) + ' Downloaded';
+      toast('Poster downloaded', 'download');
     }
   } catch (err) {
     console.error(err);
-    button.textContent = 'Something went wrong';
+    button.textContent = action === 'copy-infographic' ? 'Copy failed. Try Download instead.' : 'Download failed. Try again.';
   }
-  setTimeout(() => { button.textContent = label; }, 2000);
+  setTimeout(() => { button.innerHTML = label; button.disabled = false; }, 2200);
 }
 
 main.addEventListener('mousemove', event => {
@@ -1221,7 +1426,7 @@ window.addEventListener('hashchange', () => transition(() => route()));
     console.error(err);
     const hint = location.protocol === 'file:'
       ? html`<p>This app must be served over HTTP. Run <code>npm run serve</code> and open <a href="http://localhost:8080">http://localhost:8080</a>.</p>`
-      : html`<p class="muted">${err.message}</p>`;
-    render(main, html`<div class="card empty"><h1>Couldn't load content</h1>${hint}</div>`);
+      : html`<p>Check your connection and reload the page. (${err.message})</p>`;
+    render(main, html`<div class="page-col"><div class="empty">${ic('compass', { size: 40 })}<h1>The lessons could not load</h1>${hint}</div></div>`);
   }
 })();
