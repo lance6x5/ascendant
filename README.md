@@ -22,7 +22,7 @@ Every page has a **Design** button that lists all five designs; the current one 
 | Design | Folder | Saved value | Look |
 |---|---|---|---|
 | Index (default) | `index/` | `index` | Swiss editorial: ruled ledger, numbered index, one accent colour |
-| Pocket Zine | `zine/` | `zine` | Risograph print (being built; a placeholder page for now) |
+| Pocket Zine | `zine/` | `zine` | Risograph zine: green and pink inks, cut-out coupons, a stamp card |
 | Instrument | `instrument/` | `instrument` | Calm and precise (being built; a placeholder page for now) |
 | Expedition | `new/` | `new` | Mountain map (see below) |
 | Classic | site root | `classic` | The original look |
@@ -64,6 +64,10 @@ How it works:
 ### The Index design
 
 Index is the default: a Swiss editorial layout on a 12-column grid. The whole course is one ruled ledger of ticks (one per lesson), modules form a numbered index, and lessons carry oversized folios such as 03.4. The reading column holds about 65 characters a line. It uses one typeface, Hanken Grotesk, self-hosted in `index/fonts/`, and one accent colour; icons are square-ended line drawings in `index/icons.js`. My lessons holds the practice log with field notes, achievements, settings (theme and design) and backups. On phones the menu moves to a tab bar at the bottom of the screen.
+
+### The Pocket Zine design
+
+Pocket Zine (`zine/`) is printed like a two-colour risograph zine: hunter green for every word, fluorescent pink only for shapes, stamps and the misregistered shadow under display type, and a yellow highlighter for the [placeholders]. The home page is a cover, a stamp card (one stamp per finished module, each a link to its module) and a contents page; lessons are magazine spreads with the "try saying" lines as cut-out coupons, the action on a taped note and field notes on lined paper. Practice is an answer sheet, My lessons keeps the practice log, stickers (achievements), settings and backups. Menu items get a highlighter sweep on hover, pages turn with a short swing (a still crossfade under reduced motion), and on phones the menu moves to a tab bar. Type is Dela Gothic One (display), Literata (reading) and Sometype Mono (labels), self-hosted in `zine/fonts/`; icons are hand-drawn strokes in `zine/icons.js`.
 
 ### The Expedition design
 
