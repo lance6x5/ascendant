@@ -1,6 +1,6 @@
 // Design switch: Classic (the site root) or New (new/). Loaded as a plain script in the <head> of
 // both index.html files, so a visitor whose saved choice is the other design is sent there before
-// the page draws. The choice is kept in this browser; a first-time visitor gets Classic.
+// the page draws. The choice is kept in this browser; a first-time visitor gets New.
 //   <script src="assets/js/design.js" data-here="classic" data-other="new/"></script>
 //   <script src="../assets/js/design.js" data-here="new" data-other="../"></script>
 (function () {
@@ -10,7 +10,7 @@
   var other = me.dataset.other;
 
   function saved() {
-    try { return localStorage.getItem(KEY) === 'new' ? 'new' : 'classic'; } catch (e) { return here; }
+    try { return localStorage.getItem(KEY) === 'classic' ? 'classic' : 'new'; } catch (e) { return here; }
   }
 
   // Open the other design on the same page. replace() adds no history entry, so Back leaves

@@ -1,8 +1,8 @@
 // Chrome-level UI: light/dark theme toggle with a circular reveal, and a Ctrl+K command
 // palette.
 
-import { motionOK } from './motion.js?v=1.40.0';
-import { icon as drawIcon } from './icons.js?v=1.40.0';
+import { motionOK } from './motion.js?v=1.40.1';
+import { icon as drawIcon } from './icons.js?v=1.40.1';
 
 const THEME_KEY = 'ascendant-theme';
 

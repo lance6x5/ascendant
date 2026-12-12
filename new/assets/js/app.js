@@ -1,13 +1,13 @@
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, withPlaceholders } from '../../../assets/js/html.js?v=1.40.0';
-import { renderMarkdown } from '../../../assets/js/markdown.js?v=1.40.0';
-import { compareVersions } from '../../../assets/js/semver.js?v=1.40.0';
-import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from '../../../assets/js/infographic.js?v=1.40.0';
-import { enhance, transition, celebrate, initGlobalMotion, motionOK, toast } from './motion.js?v=1.40.0';
-import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.40.0';
-import { XP_PER_LESSON, XP_PER_SCENARIO, BADGES, earnedBadges, levelInfo, maxXP, xpFor } from './game.js?v=1.40.0';
-import { icon } from './icons.js?v=1.40.0';
-import { normalizeStore, serializeBackup, parseBackup } from './backup.js?v=1.40.0';
+import { html, raw, render, withPlaceholders } from '../../../assets/js/html.js?v=1.40.1';
+import { renderMarkdown } from '../../../assets/js/markdown.js?v=1.40.1';
+import { compareVersions } from '../../../assets/js/semver.js?v=1.40.1';
+import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from '../../../assets/js/infographic.js?v=1.40.1';
+import { enhance, transition, celebrate, initGlobalMotion, motionOK, toast } from './motion.js?v=1.40.1';
+import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.40.1';
+import { XP_PER_LESSON, XP_PER_SCENARIO, BADGES, earnedBadges, levelInfo, maxXP, xpFor } from './game.js?v=1.40.1';
+import { icon } from './icons.js?v=1.40.1';
+import { normalizeStore, serializeBackup, parseBackup } from './backup.js?v=1.40.1';
 
 const STORAGE_KEY = 'ascendant';
 // This design lives in new/; the lessons, version and changelog are shared with the classic design at the site root.
