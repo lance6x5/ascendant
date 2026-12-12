@@ -1,43 +1,104 @@
 <!doctype html>
+<!--
+  Ascendant · Pocket Zine. A risograph-printed pocket zine.
+    Type    Dela Gothic One (display, one weight), Literata (reading: 400, 400 italic, 600),
+            Sometype Mono (typed labels: 400, 700).
+    Colour  Two riso inks on white stock: hunter green for all text and fluorescent pink for shapes,
+            stamps and misregistration only (never for text), plus yellow highlighter for [placeholders].
+            Dark theme is a reverse print on green-black stock.
+    Layout  Spreads, not cards: a cover, a stamp card, a contents page, magazine-feature lessons.
+            Elements sit slightly off-square, held with tape.
+    Moves   Misregistered pink under display type, halftone dots, "try saying" lines as cut-out
+            coupons, one stamp per finished module, a highlighter that sweeps under the menu,
+            and a short page turn between pages (a still fade under reduced motion).
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pocket Zine design: coming soon · Ascendant</title>
+  <title>Ascendant: Lead before you're asked</title>
   <meta name="description" content="Ascendant: short, practical lessons to help you get noticed by senior leaders, communicate up, and grow your career.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=1.40.1">
-  <!-- Placeholder until the Pocket Zine design is built here. Replace this whole file with the design's app shell. -->
+  <meta property="og:title" content="Ascendant: Lead before you're asked">
+  <meta property="og:description" content="Short, practical lessons with exact words to try and one small action for this week.">
+  <meta name="theme-color" content="#fafaf6">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.40.1">
+  <link rel="preload" href="fonts/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/literata-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/literata-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/sometype-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- ?v= is rewritten by scripts/release.mjs so browsers fetch fresh assets after each release -->
   <link rel="stylesheet" href="../assets/css/design-switch.css?v=1.40.1">
-  <style>
-    :root { --bg: #fafaf8; --ink: #161616; --ink-2: #4d4d48; --rule: #cfcfc8; --accent: #1d3fd6; color-scheme: light; }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #121314; --ink: #ededea; --ink-2: #b2b2ac; --rule: #34363a; --accent: #8fa3ff; color-scheme: dark; } }
-    :root[data-theme="dark"] { --bg: #121314; --ink: #ededea; --ink-2: #b2b2ac; --rule: #34363a; --accent: #8fa3ff; color-scheme: dark; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 760px; margin: 0 auto; padding: 16px 20px; border-bottom: 1px solid var(--rule); }
-    .brand { font-weight: 700; color: inherit; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-    main { max-width: 760px; margin: 0 auto; padding: 56px 20px; }
-    h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.02em; }
-    p { max-width: 36em; color: var(--ink-2); }
-    a.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; margin-top: 12px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; }
-    a.btn:hover { background: var(--accent); text-decoration: underline; }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .design-switch { --ds-surface: var(--bg); --ds-ink: var(--ink); --ds-ink-2: var(--ink-2); --ds-border: var(--rule); --ds-accent: var(--accent); --ds-focus: var(--accent); --ds-radius: 4px; }
-  </style>
+  <link rel="stylesheet" href="style.css?v=1.40.1">
   <script>
+    // Apply a saved light/dark choice before first paint (shared by every design).
     try { var t = localStorage.getItem('ascendant-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
+  <!-- Design switch: the registry of designs, then the redirect to the visitor's choice (see README). -->
   <script src="../assets/js/designs.js?v=1.40.1"></script>
   <script src="../assets/js/design.js?v=1.40.1" data-here="zine" data-root="../"></script>
 </head>
-<body>
-  <header>
-    <a class="brand" href="../index/?design=index">Ascendant</a>
-    <div class="design-switch" data-design-switch></div>
+<body data-view="loading">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap mast-in">
+      <a class="logo" href="#/" aria-label="Ascendant, home">
+        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="21.5" cy="21.5" r="16" class="dot"/><path d="M8 29 L20 10 L32 29" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 22h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        <span class="logo-t">Ascendant</span>
+      </a>
+      <a class="issue" href="#/changelog" data-nav="changelog" title="What's new"><span class="pill">No. <span id="issue">1.40.1</span></span><span class="sr">: what's new</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#/" data-nav="home"><span>Learn</span></a>
+        <a href="#/" data-nav="practice" data-practice-link><span>Practice</span></a>
+        <a href="#/infographics" data-nav="infographics"><span>Posters</span></a>
+        <a href="#/saved" data-nav="saved"><span>My lessons</span></a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="tool search-btn" id="open-palette" aria-label="Search (Ctrl+K)">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.3c1.9 1.7 3.6 3.5 5.3 5.2"/></svg>
+          <kbd aria-hidden="true">Ctrl K</kbd>
+        </button>
+        <button type="button" class="tool round" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg>
+        </button>
+        <div class="design-switch" data-design-switch></div>
+      </div>
+    </div>
   </header>
-  <main id="main">
-    <h1>The Pocket Zine design is on its way</h1>
-    <p>This design, a risograph-printed pocket zine, is still being made. Pick another design with the <strong>Design</strong> button above. Your progress, saved lessons and notes are shared by every design, so nothing is lost.</p>
-    <a class="btn" href="../index/?design=index">Open the Index design</a>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap loading" aria-hidden="true">
+      <div class="sk sk-display"></div>
+      <div class="sk sk-display short"></div>
+      <div class="sk sk-line"></div>
+      <div class="sk sk-line short"></div>
+    </div>
+    <p class="sr">Loading the lessons…</p>
   </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p class="foot-t">Ascendant · <em>Lead before you’re asked.</em> <a class="ver" href="#/changelog" id="footer-version">Issue 1.40.1</a></p>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#/">Learn</a>
+        <a href="#/" data-practice-link>Practice</a>
+        <a href="#/infographics">Posters</a>
+        <a href="#/saved">My lessons</a>
+        <a href="#/changelog">What’s new</a>
+      </nav>
+      <p class="foot-note">Printed in your browser, kept in your browser. Back it up from My lessons.</p>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Quick navigation">
+    <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c2.8-1.4 5.5-1.4 8 .4 2.5-1.8 5.2-1.8 8-.4v13c-2.8-1.4-5.5-1.4-8 .4-2.5-1.8-5.2-1.8-8-.4z"/><path d="M12 6.4V19.4"/></svg><span>Learn</span></a>
+    <a href="#/" data-nav="practice" data-practice-link><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/></svg><span>Practice</span></a>
+    <button type="button" id="open-palette-mobile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.3c1.9 1.7 3.6 3.5 5.3 5.2"/></svg><span>Search</span></button>
+    <a href="#/infographics" data-nav="infographics"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3.5" width="14" height="17" rx="1"/><path d="M8 8.3h8M8 12.2h8M8 16.2h4"/></svg><span>Posters</span></a>
+    <a href="#/saved" data-nav="saved"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6.5 3.8h11v16.7l-5.6-4.3-5.4 4.3z"/></svg><span>Mine</span></a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js?v=1.40.1"></script>
 </body>
 </html>

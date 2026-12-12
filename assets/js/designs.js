@@ -16,7 +16,7 @@
 
   var DESIGNS = [
     { value: 'index', name: 'Index', note: 'Swiss editorial', folder: 'index/', ready: true },
-    { value: 'zine', name: 'Pocket Zine', note: 'Risograph print', folder: 'zine/', ready: false },
+    { value: 'zine', name: 'Pocket Zine', note: 'Risograph print', folder: 'zine/', ready: true },
     { value: 'instrument', name: 'Instrument', note: 'Calm and precise', folder: 'instrument/', ready: false },
     { value: 'new', name: 'Expedition', note: 'Mountain map', folder: 'new/', ready: true },
     // Classic opens lessons on the poster and has no poster tab, so "/poster" routes drop it.
