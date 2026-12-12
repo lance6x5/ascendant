@@ -26,7 +26,14 @@ http.createServer(async (req, res) => {
     const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     let file = path.join(ROOT, path.normalize(rel));
     if (!file.startsWith(ROOT)) throw Object.assign(new Error('Forbidden'), { code: 'EACCES' });
-    if ((await stat(file)).isDirectory()) file = path.join(file, 'index.html');
+    if ((await stat(file)).isDirectory()) {
+      // Like GitHub Pages: /new becomes /new/ so the page's relative links resolve inside it.
+      if (!rel.endsWith('/')) {
+        res.writeHead(301, { Location: `${rel.replace(/^\/+/, '/')}/` });
+        return res.end();
+      }
+      file = path.join(file, 'index.html');
+    }
     const body = await readFile(file);
     res.writeHead(200, {
       'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream',

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generates assets/topo.svg: a seamlessly tiling contour map used as the page background.
+// Generates new/assets/topo.svg: a seamlessly tiling contour map used as the page background.
 // The height field is a sum of waves with whole-number frequencies over the tile, so lines meet
 // at the edges. Every fifth line is an index contour, drawn heavier, as on a printed map.
 //   node scripts/topo.mjs
@@ -116,5 +116,5 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${T}" height="${T}" 
 <path fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" d="${index.join('')}"/>
 </svg>
 `;
-await writeFile(resolve('assets/topo.svg'), svg);
-console.log(`assets/topo.svg: ${(svg.length / 1024).toFixed(1)} KB`);
+await writeFile(resolve('new/assets/topo.svg'), svg);
+console.log(`new/assets/topo.svg: ${(svg.length / 1024).toFixed(1)} KB`);

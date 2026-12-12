@@ -7,6 +7,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.40.0] - 2026-12-11
+
+### Added
+- **Choose your design.** The original design is back as the default; the new design is one tap away under **Design: New** in the header. Switch back any time with **Design: Classic**. Your choice is remembered in this browser, and both designs share the same progress, saved lessons and achievements, so nothing is lost when you switch. Field notes and progress backups are part of the new design; notes you write there are kept when you use Classic.
+
+### Fixed
+- In the classic design, a browser that blocks storage now shows a message instead of failing silently when progress cannot be saved.
+- The local preview server (`npm run serve`) now adds the trailing slash to folder addresses, as GitHub Pages does.
+
 ## [1.39.0] - 2026-12-11
 
 ### Added

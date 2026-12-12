@@ -7,43 +7,47 @@
   <meta name="description" content="Ascendant: short, practical lessons to help you get noticed by senior leaders, communicate up, and grow your career.">
   <meta property="og:title" content="Ascendant: Lead before you're asked">
   <meta property="og:description" content="Short, practical lessons with exact words to try and one small action for this week.">
-  <meta name="theme-color" content="#f1ede2">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1.39.0">
-  <link rel="preload" href="fonts/inclusive-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/bitter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#1d2a44">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1.40.0">
   <!-- ?v= is rewritten by scripts/release.mjs so browsers fetch fresh assets after each release -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=1.39.0">
+  <link rel="stylesheet" href="assets/css/styles.css?v=1.40.0">
   <script>
     // Apply a saved light/dark choice before first paint so the page never flashes the wrong theme.
     try { var t = localStorage.getItem('ascendant-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
+  <!-- Design: Classic (site root) or New (new/). Sends a visitor to the design they chose last. -->
+  <script src="assets/js/design.js?v=1.40.0" data-here="classic" data-other="new/"></script>
 </head>
 <body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#/" aria-label="Ascendant home">
         <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
-          <path d="M3 27 13 9l5 8 3-4 8 14Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M6 27c4-2 6-6 9-7s5-4 6-7" fill="none" stroke="var(--route)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.5 3.6"/>
-          <path d="M13 9V3.5h6l-1.6 2 1.6 2h-6" fill="var(--route)" stroke="var(--route)" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M7 24 16 15l9 9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10.5 13.5 16 8l5.5 5.5" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span class="brand-name">Ascendant</span>
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="#/" data-nav="home">Learn</a>
         <a href="#/infographics" data-nav="infographics">Infographics</a>
-        <a href="#/saved" data-nav="saved">Summit log</a>
+        <a href="#/saved" data-nav="saved">My lessons</a>
         <a href="#/changelog" data-nav="changelog">What's new</a>
       </nav>
       <div class="header-tools">
+        <div class="design-switch" role="group" aria-labelledby="design-label">
+          <span class="design-label" id="design-label">Design</span>
+          <a href="./" data-design="classic" aria-current="true">Classic</a>
+          <a href="new/" data-design="new">New</a>
+        </div>
         <button type="button" class="tool-btn search-btn" id="open-palette" aria-label="Quick search (Ctrl+K)">
-          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-          <span class="tool-label">Search</span><kbd aria-hidden="true">Ctrl K</kbd>
+          <span aria-hidden="true">🔍</span><span class="tool-label">Search</span><kbd aria-hidden="true">Ctrl K</kbd>
         </button>
         <button type="button" class="tool-btn theme-btn" id="theme-toggle" aria-label="Switch theme" aria-pressed="false">
-          <svg class="icon icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
-          <svg class="icon icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" fill="currentColor"/></svg>
         </button>
       </div>
     </div>
@@ -52,37 +56,43 @@
   <main id="main" class="wrap" tabindex="-1">
     <p class="sr-only">Loading…</p>
     <div class="skeleton" aria-hidden="true">
+      <div class="sk sk-eyebrow"></div>
       <div class="sk sk-title"></div>
       <div class="sk sk-title short"></div>
       <div class="sk sk-line"></div>
       <div class="sk sk-line short"></div>
+      <div class="sk-grid"><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div></div>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span class="footer-brand">
-        <strong>Ascendant</strong> <em>Lead before you're asked.</em>
+        <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+          <path d="M7 24 16 15l9 9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10.5 13.5 16 8l5.5 5.5" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <strong>Ascendant</strong> · <em>Lead before you're asked.</em>
         <a href="#/changelog" class="version-badge" id="footer-version">v…</a>
       </span>
       <nav class="footer-links" aria-label="Footer">
         <a href="#/">Learn</a>
         <a href="#/infographics">Infographics</a>
-        <a href="#/saved">Summit log</a>
+        <a href="#/saved">My lessons</a>
         <a href="#/changelog">Changelog</a>
       </nav>
-      <span class="footer-note">Progress is saved in this browser only. Back it up from your summit log.</span>
+      <span class="muted">Progress is saved in this browser only.</span>
     </div>
   </footer>
 
   <nav class="bottom-nav" aria-label="Quick navigation">
-    <a href="#/" data-nav="home"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2Z"/><path d="M9 4.5v13M15 6.5v13"/></svg>Learn</a>
-    <a href="#/infographics" data-nav="infographics"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="m3.5 16 5-5 4 4 2.5-2.5 5.5 5.5"/><circle cx="15.5" cy="9" r="1.5"/></svg>Posters</a>
-    <button type="button" id="open-palette-mobile"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Search</button>
-    <a href="#/saved" data-nav="saved"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5h11a2 2 0 0 1 2 2v15h-11a2 2 0 0 1-2-2Z"/><path d="M5.5 18.5a2 2 0 0 1 2-2h11M9 8h6M9 11.5h4"/></svg>Log</a>
-    <a href="#/changelog" data-nav="changelog"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>New</a>
+    <a href="#/" data-nav="home"><span aria-hidden="true">🏠</span>Learn</a>
+    <a href="#/infographics" data-nav="infographics"><span aria-hidden="true">🖼️</span>Posters</a>
+    <button type="button" id="open-palette-mobile"><span aria-hidden="true">🔍</span>Search</button>
+    <a href="#/saved" data-nav="saved"><span aria-hidden="true">📌</span>Mine</a>
+    <a href="#/changelog" data-nav="changelog"><span aria-hidden="true">✨</span>New</a>
   </nav>
 
-  <script type="module" src="assets/js/app.js?v=1.39.0"></script>
+  <script type="module" src="assets/js/app.js?v=1.40.0"></script>
 </body>
 </html>

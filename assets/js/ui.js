@@ -1,8 +1,7 @@
 // Chrome-level UI: light/dark theme toggle with a circular reveal, and a Ctrl+K command
-// palette.
+// palette. Self-contained (no imports) so it can be tested on its own.
 
-import { motionOK } from './motion.js?v=1.39.0';
-import { icon as drawIcon } from './icons.js?v=1.39.0';
+import { motionOK } from './motion.js?v=1.40.0';
 
 const THEME_KEY = 'ascendant-theme';
 
@@ -14,7 +13,7 @@ const currentTheme = () => document.documentElement.dataset.theme || (systemDark
 function applyTheme(theme, button) {
   document.documentElement.dataset.theme = theme;
   localStorage.setItem(THEME_KEY, theme);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0e1318' : '#f1ede2');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#141a27' : '#1d2a44');
   if (button) {
     button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     button.setAttribute('aria-pressed', String(theme === 'dark'));
@@ -66,7 +65,7 @@ function buildPalette() {
   root.innerHTML = `
     <div class="palette-backdrop" data-close></div>
     <div class="palette-box" role="dialog" aria-modal="true" aria-label="Quick search">
-      <input class="palette-input" type="text" placeholder="Jump to a lesson, camp or page…" aria-label="Search lessons, camps and pages" autocomplete="off"
+      <input class="palette-input" type="text" placeholder="Jump to a lesson, module or page…" autocomplete="off"
              role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
       <ul class="palette-list" id="palette-list" role="listbox"></ul>
       <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
@@ -96,7 +95,7 @@ export function openPalette(getItems) {
       li.className = i === active ? 'active' : '';
       const icon = document.createElement('span');
       icon.className = 'palette-icon';
-      icon.innerHTML = drawIcon(item.icon);
+      icon.textContent = item.icon;
       const text = document.createElement('span');
       text.className = 'palette-text';
       const title = document.createElement('strong');

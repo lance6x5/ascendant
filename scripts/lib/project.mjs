@@ -10,10 +10,17 @@ export const writeText = (file, text) => writeFile(resolve(file), text);
 export const readJSON = async file => JSON.parse(await readText(file));
 export const writeJSON = (file, data) => writeText(file, JSON.stringify(data, null, 2) + '\n');
 
+// The two designs: Classic at the site root and New in new/. Both read the same content/.
+export const DESIGN_DIRS = ['', 'new/'];
+
 // Files whose `?v=X.Y.Z` cache-busting query strings must track version.json.
 export async function cacheBustedFiles() {
-  const js = (await readdir(resolve('assets/js'))).filter(f => f.endsWith('.js')).map(f => `assets/js/${f}`);
-  return ['index.html', ...js];
+  const files = [];
+  for (const dir of DESIGN_DIRS) {
+    const js = (await readdir(resolve(`${dir}assets/js`))).filter(f => f.endsWith('.js')).map(f => `${dir}assets/js/${f}`);
+    files.push(`${dir}index.html`, ...js);
+  }
+  return files;
 }
 
 export const CACHE_BUST_RE = /\?v=(\d+\.\d+\.\d+)/g;

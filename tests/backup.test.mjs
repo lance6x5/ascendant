@@ -1,7 +1,7 @@
-// Tests for the progress backup format (assets/js/backup.js). Run with: npm test
+// Tests for the progress backup format (new/assets/js/backup.js). Run with: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { emptyStore, normalizeStore, serializeBackup, parseBackup } from '../assets/js/backup.js';
+import { emptyStore, normalizeStore, serializeBackup, parseBackup } from '../new/assets/js/backup.js';
 
 const sample = {
   practiced: { 'vis-line-to-repeat': '2026-12-01T10:00:00.000Z' },
