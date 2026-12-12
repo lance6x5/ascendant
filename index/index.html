@@ -1,0 +1,95 @@
+<!doctype html>
+<!--
+  Ascendant · Index (the default design). Swiss editorial, structural modernism.
+    Type    Hanken Grotesk only, 400 / 500 / 700, tabular figures for every number.
+    Colour  Ink on near-white paper and one accent (cobalt) for "you are here" and the words to say.
+    Grid    12 columns, 24px gutter, max 1200px. The left columns carry folios and side labels.
+    Moves   The course as one ruled ledger of ticks, modules as a numbered index, oversized folios
+            (03.4), hairline rules between sections. No cards, shadows or rounded corners.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ascendant: Lead before you're asked</title>
+  <meta name="description" content="Ascendant: short, practical lessons to help you get noticed by senior leaders, communicate up, and grow your career.">
+  <meta property="og:title" content="Ascendant: Lead before you're asked">
+  <meta property="og:description" content="Short, practical lessons with exact words to try and one small action for this week.">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.40.1">
+  <link rel="preload" href="fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/hanken-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- ?v= is rewritten by scripts/release.mjs so browsers fetch fresh assets after each release -->
+  <link rel="stylesheet" href="../assets/css/design-switch.css?v=1.40.1">
+  <link rel="stylesheet" href="style.css?v=1.40.1">
+  <script>
+    // Apply a saved light/dark choice before first paint (shared by every design).
+    try { var t = localStorage.getItem('ascendant-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <!-- Design switch: the registry of designs, then the redirect to the visitor's choice (see README). -->
+  <script src="../assets/js/designs.js?v=1.40.1"></script>
+  <script src="../assets/js/design.js?v=1.40.1" data-here="index" data-root="../"></script>
+</head>
+<body data-view="loading">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="mark" href="#/" aria-label="Ascendant, home">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 20h6v-5h6v-5h6V4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+        <span>Ascendant</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#/" data-nav="home">Learn</a>
+        <a href="#/infographics" data-nav="infographics">Posters</a>
+        <a href="#/saved" data-nav="saved">My lessons</a>
+        <a href="#/changelog" data-nav="changelog">What's new</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="tool search-btn" id="open-palette" aria-label="Search (Ctrl+K)">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+          <span class="tool-label">Search</span><kbd aria-hidden="true">Ctrl K</kbd>
+        </button>
+        <button type="button" class="tool icon-only" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+        <div class="design-switch" data-design-switch></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap loading" aria-hidden="true">
+      <div class="sk sk-display"></div>
+      <div class="sk sk-display short"></div>
+      <div class="sk sk-line"></div>
+      <div class="sk sk-line short"></div>
+    </div>
+    <p class="sr">Loading the lessons…</p>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span>Ascendant · <em>Lead before you're asked.</em> <a class="tnum ver" href="#/changelog" id="footer-version">v…</a></span>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#/">Learn</a>
+        <a href="#/infographics">Posters</a>
+        <a href="#/saved">My lessons</a>
+        <a href="#/changelog">What's new</a>
+      </nav>
+      <span>Your progress stays in this browser. Back it up from My lessons.</span>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Quick navigation">
+    <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>Learn</a>
+    <a href="#/infographics" data-nav="infographics"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>Posters</a>
+    <button type="button" id="open-palette-mobile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>Search</button>
+    <a href="#/saved" data-nav="saved"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.5-6 4.5z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Mine</a>
+    <a href="#/changelog" data-nav="changelog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>New</a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js?v=1.40.1"></script>
+</body>
+</html>

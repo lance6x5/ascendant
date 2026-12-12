@@ -12,13 +12,15 @@
   <link rel="preload" href="fonts/inclusive-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/bitter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- ?v= is rewritten by scripts/release.mjs so browsers fetch fresh assets after each release -->
+  <link rel="stylesheet" href="../assets/css/design-switch.css?v=1.40.1">
   <link rel="stylesheet" href="assets/css/styles.css?v=1.40.1">
   <script>
     // Apply a saved light/dark choice before first paint so the page never flashes the wrong theme.
     try { var t = localStorage.getItem('ascendant-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
-  <!-- Design: Classic (site root) or New (new/). Sends a visitor to the design they chose last. -->
-  <script src="../assets/js/design.js?v=1.40.1" data-here="new" data-other="../"></script>
+  <!-- Design switch: the registry of designs, then the redirect to the visitor's choice (see README). -->
+  <script src="../assets/js/designs.js?v=1.40.1"></script>
+  <script src="../assets/js/design.js?v=1.40.1" data-here="new" data-root="../"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,11 +41,7 @@
         <a href="#/changelog" data-nav="changelog">What's new</a>
       </nav>
       <div class="header-tools">
-        <div class="design-switch" role="group" aria-labelledby="design-label">
-          <span class="design-label" id="design-label">Design</span>
-          <a href="../" data-design="classic">Classic</a>
-          <a href="./" data-design="new" aria-current="true">New</a>
-        </div>
+        <div class="design-switch" data-design-switch></div>
         <button type="button" class="tool-btn search-btn" id="open-palette" aria-label="Quick search (Ctrl+K)">
           <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
           <span class="tool-label">Search</span><kbd aria-hidden="true">Ctrl K</kbd>

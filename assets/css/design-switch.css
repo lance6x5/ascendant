@@ -1,0 +1,69 @@
+/* The Design switch (assets/js/design.js), shared by every design.
+   Each design sets these custom properties (on :root or .design-switch) to match its look:
+     --ds-font       font family             --ds-surface   panel and button background
+     --ds-ink        main text               --ds-ink-2     secondary text
+     --ds-border     button and panel border --ds-hover     row background on hover
+     --ds-accent     current design marker   --ds-focus     focus ring colour
+     --ds-radius     corner radius           --ds-shadow    panel shadow
+   The button reserves its width before the script fills it in, so nothing shifts. */
+
+.design-switch {
+  position: relative;
+  display: inline-flex;
+  min-width: 9.5em;
+  min-height: 44px;
+  font-family: var(--ds-font, inherit);
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.ds-toggle {
+  display: inline-flex; align-items: center; gap: 0; width: 100%; min-height: 44px; padding: 0 12px;
+  font: inherit; font-weight: 600; color: var(--ds-ink, currentColor); cursor: pointer;
+  background: var(--ds-surface, transparent); border: 1px solid var(--ds-border, currentColor);
+  border-radius: var(--ds-radius, 8px);
+  transition: border-color .15s ease-out, box-shadow .15s ease-out;
+}
+.ds-toggle:hover { border-color: var(--ds-ink, currentColor); box-shadow: inset 0 -2px 0 var(--ds-ink, currentColor); }
+.ds-toggle:focus-visible, .ds-option:focus-visible { outline: 3px solid var(--ds-focus, Highlight); outline-offset: 2px; }
+.ds-label { color: var(--ds-ink-2, inherit); font-weight: 500; }
+.ds-sep { color: var(--ds-ink-2, inherit); margin-right: .3em; }
+.ds-current { white-space: nowrap; }
+.ds-chevron { margin-left: auto; padding-left: 6px; box-sizing: content-box; transition: transform .15s ease-out; }
+.design-switch.is-open .ds-chevron { transform: rotate(180deg); }
+
+.ds-panel {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 60;
+  width: max-content; min-width: 100%; max-width: min(300px, calc(100vw - 24px));
+  padding: 6px; box-sizing: border-box;
+  background: var(--ds-surface, Canvas); color: var(--ds-ink, CanvasText);
+  border: 1px solid var(--ds-border, currentColor); border-radius: var(--ds-radius, 8px);
+  box-shadow: var(--ds-shadow, 0 12px 32px rgba(0, 0, 0, .18));
+}
+.ds-panel[hidden] { display: none; }
+.ds-title { margin: 6px 10px 6px; font-size: 0.75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-ink-2, inherit); }
+.ds-list { list-style: none; margin: 0; padding: 0; }
+.ds-option {
+  display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 10px; box-sizing: border-box;
+  color: inherit; text-decoration: none; border-radius: calc(var(--ds-radius, 8px) * .75);
+  border-left: 3px solid transparent;
+}
+.ds-option:hover { background: var(--ds-hover, rgba(127, 127, 127, .14)); border-left-color: var(--ds-ink-2, currentColor); }
+.ds-option[aria-current] { border-left-color: var(--ds-accent, currentColor); }
+.ds-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ds-name { font-weight: 600; font-size: 0.95rem; }
+.ds-note { font-size: 0.8rem; color: var(--ds-ink-2, inherit); }
+.ds-check { margin-left: auto; color: var(--ds-accent, currentColor); flex: none; }
+.ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ds-foot { margin: 6px 10px 4px; font-size: 0.75rem; color: var(--ds-ink-2, inherit); max-width: 24em; }
+
+/* Very narrow phones: the button keeps its "Design" label; the current name shows in the list. */
+@media (max-width: 360px) {
+  .design-switch { min-width: 0; }
+  .ds-current, .ds-sep { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-toggle, .ds-chevron { transition: none; }
+}
+@media print { .design-switch { display: none; } }

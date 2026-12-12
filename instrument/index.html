@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instrument design: coming soon · Ascendant</title>
+  <meta name="description" content="Ascendant: short, practical lessons to help you get noticed by senior leaders, communicate up, and grow your career.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=1.40.1">
+  <!-- Placeholder until the Instrument design is built here. Replace this whole file with the design's app shell. -->
+  <link rel="stylesheet" href="../assets/css/design-switch.css?v=1.40.1">
+  <style>
+    :root { --bg: #fafaf8; --ink: #161616; --ink-2: #4d4d48; --rule: #cfcfc8; --accent: #1d3fd6; color-scheme: light; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #121314; --ink: #ededea; --ink-2: #b2b2ac; --rule: #34363a; --accent: #8fa3ff; color-scheme: dark; } }
+    :root[data-theme="dark"] { --bg: #121314; --ink: #ededea; --ink-2: #b2b2ac; --rule: #34363a; --accent: #8fa3ff; color-scheme: dark; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 760px; margin: 0 auto; padding: 16px 20px; border-bottom: 1px solid var(--rule); }
+    .brand { font-weight: 700; color: inherit; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    main { max-width: 760px; margin: 0 auto; padding: 56px 20px; }
+    h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.02em; }
+    p { max-width: 36em; color: var(--ink-2); }
+    a.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; margin-top: 12px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; }
+    a.btn:hover { background: var(--accent); text-decoration: underline; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .design-switch { --ds-surface: var(--bg); --ds-ink: var(--ink); --ds-ink-2: var(--ink-2); --ds-border: var(--rule); --ds-accent: var(--accent); --ds-focus: var(--accent); --ds-radius: 4px; }
+  </style>
+  <script>
+    try { var t = localStorage.getItem('ascendant-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script src="../assets/js/designs.js?v=1.40.1"></script>
+  <script src="../assets/js/design.js?v=1.40.1" data-here="instrument" data-root="../"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../index/?design=index">Ascendant</a>
+    <div class="design-switch" data-design-switch></div>
+  </header>
+  <main id="main">
+    <h1>The Instrument design is on its way</h1>
+    <p>This design, a calm, precise instrument panel, is still being made. Pick another design with the <strong>Design</strong> button above. Your progress, saved lessons and notes are shared by every design, so nothing is lost.</p>
+    <a class="btn" href="../index/?design=index">Open the Index design</a>
+  </main>
+</body>
+</html>

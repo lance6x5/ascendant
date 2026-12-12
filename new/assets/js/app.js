@@ -7,7 +7,7 @@ import { enhance, transition, celebrate, initGlobalMotion, motionOK, toast } fro
 import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.40.1';
 import { XP_PER_LESSON, XP_PER_SCENARIO, BADGES, earnedBadges, levelInfo, maxXP, xpFor } from './game.js?v=1.40.1';
 import { icon } from './icons.js?v=1.40.1';
-import { normalizeStore, serializeBackup, parseBackup } from './backup.js?v=1.40.1';
+import { normalizeStore, serializeBackup, parseBackup } from '../../../assets/js/backup.js?v=1.40.1';
 
 const STORAGE_KEY = 'ascendant';
 // This design lives in new/; the lessons, version and changelog are shared with the classic design at the site root.

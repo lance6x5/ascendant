@@ -160,20 +160,12 @@ main { flex: 1; padding-block: 32px 72px; outline: none; }
 }
 .tool-btn:hover { border-color: var(--rule-strong); color: var(--ink); }
 
-/* Design switch: Classic (site root) or New (this folder) */
+/* Design switch (assets/js/design.js + assets/css/design-switch.css) */
 .design-switch {
-  display: inline-flex; align-items: center; gap: 2px; padding: 0 2px 0 12px;
-  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius);
-  font-size: .9rem;
+  --ds-surface: var(--surface); --ds-ink: var(--ink); --ds-ink-2: var(--ink-3); --ds-border: var(--rule);
+  --ds-hover: var(--sunken); --ds-accent: var(--route); --ds-focus: var(--focus); --ds-radius: var(--radius);
+  --ds-font: var(--sans);
 }
-.design-label { color: var(--ink-3); font-weight: 600; margin-right: 4px; }
-.design-label::after { content: ":"; }
-.design-switch a {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--radius-sm);
-  color: var(--ink-2); text-decoration: none; font-weight: 600;
-}
-.design-switch a:hover { color: var(--ink); background: var(--sunken); }
-.design-switch a[aria-current="true"] { background: var(--ink); color: var(--surface); }
 .theme-btn .icon-moon { display: none; }
 :root[data-theme="dark"] .theme-btn .icon-sun { display: none; }
 :root[data-theme="dark"] .theme-btn .icon-moon { display: block; }
@@ -826,5 +818,4 @@ html.theme-switching .site-header, html.theme-switching [data-vt] { view-transit
   .header-tools { display: contents; }
   .search-btn { margin-left: auto; }
   .design-switch { order: 2; flex: 1 0 100%; }
-  .design-label { margin-right: auto; }
 }

@@ -963,30 +963,21 @@ button.script.copied .copy-hint { background: var(--ok-soft); color: var(--ok); 
 }
 
 /* ==========================================================================
-   Design switch (Classic | New), shared with the new design in new/
+   Design switch (assets/js/design.js + assets/css/design-switch.css)
    ========================================================================== */
 
 /* The header row is a little wider than the page so the switch fits beside the menu. */
 .site-header .wrap { max-width: 1120px; }
 .header-tools { margin-left: auto; }
 .design-switch {
-  display: inline-flex; align-items: center; gap: 2px; padding: 0 2px 0 12px; border-radius: 999px;
-  border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 70%, transparent);
-  font-size: .85rem;
+  --ds-surface: var(--surface); --ds-ink: var(--ink); --ds-ink-2: var(--ink-soft); --ds-border: var(--border);
+  --ds-hover: var(--bg); --ds-accent: var(--accent); --ds-focus: var(--accent); --ds-radius: 12px;
 }
-.design-label { color: var(--ink-soft); font-weight: 600; margin-right: 4px; }
-.design-label::after { content: ":"; }
-.design-switch a {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px;
-  color: var(--ink-soft); text-decoration: none; font-weight: 600;
-}
-.design-switch a:hover { color: var(--ink); background: var(--bg); }
-.design-switch a[aria-current="true"] { background: var(--ink); color: var(--surface); }
+.ds-toggle { border-radius: 999px; }
 /* Phones: the switch gets its own row under the logo, search and theme buttons. */
 @media (max-width: 560px) {
   .header-inner { flex-wrap: wrap; row-gap: 4px; padding-bottom: 8px; }
   .header-tools { display: contents; }
   .search-btn { margin-left: auto; }
   .design-switch { order: 2; flex: 1 0 100%; }
-  .design-label { margin-right: auto; }
 }
