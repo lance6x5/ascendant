@@ -1,43 +1,101 @@
 <!doctype html>
+<!--
+  Ascendant · Instrument. Industrial and functional, after the quiet minimalism of 1960s Braun.
+    Type    Host Grotesk 400 / 500 / 700 for headings, reading and controls; Azeret Mono 400 / 500 only
+            for measurement: scales, counts, lesson numbers and status readouts.
+    Colour  Warm grey housing and panels, near-black ink. Orange only where something moves or acts
+            (the needle, the one primary button, "next"); green only for "done" lights.
+            Dark theme is the same device in black.
+    Layout  Panels on a housing, 8px spacing grid, soft raised keys and inset wells.
+    Moves   A measuring dial for progress; modules as a bank of keys, one light per lesson, with the
+            current and started modules on wider keys; the weekly action as a real switch;
+            numbered steps 1-2-3-4 in every lesson.
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Instrument design: coming soon · Ascendant</title>
+  <title>Ascendant: Lead before you're asked</title>
   <meta name="description" content="Ascendant: short, practical lessons to help you get noticed by senior leaders, communicate up, and grow your career.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=1.40.1">
-  <!-- Placeholder until the Instrument design is built here. Replace this whole file with the design's app shell. -->
+  <meta property="og:title" content="Ascendant: Lead before you're asked">
+  <meta property="og:description" content="Short, practical lessons with exact words to try and one small action for this week.">
+  <meta name="theme-color" content="#e6e5e0">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.40.1">
+  <link rel="preload" href="fonts/host-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/host-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/azeret-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- ?v= is rewritten by scripts/release.mjs so browsers fetch fresh assets after each release -->
   <link rel="stylesheet" href="../assets/css/design-switch.css?v=1.40.1">
-  <style>
-    :root { --bg: #fafaf8; --ink: #161616; --ink-2: #4d4d48; --rule: #cfcfc8; --accent: #1d3fd6; color-scheme: light; }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #121314; --ink: #ededea; --ink-2: #b2b2ac; --rule: #34363a; --accent: #8fa3ff; color-scheme: dark; } }
-    :root[data-theme="dark"] { --bg: #121314; --ink: #ededea; --ink-2: #b2b2ac; --rule: #34363a; --accent: #8fa3ff; color-scheme: dark; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 760px; margin: 0 auto; padding: 16px 20px; border-bottom: 1px solid var(--rule); }
-    .brand { font-weight: 700; color: inherit; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-    main { max-width: 760px; margin: 0 auto; padding: 56px 20px; }
-    h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.02em; }
-    p { max-width: 36em; color: var(--ink-2); }
-    a.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; margin-top: 12px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; }
-    a.btn:hover { background: var(--accent); text-decoration: underline; }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .design-switch { --ds-surface: var(--bg); --ds-ink: var(--ink); --ds-ink-2: var(--ink-2); --ds-border: var(--rule); --ds-accent: var(--accent); --ds-focus: var(--accent); --ds-radius: 4px; }
-  </style>
+  <link rel="stylesheet" href="style.css?v=1.40.1">
   <script>
+    // Apply a saved light/dark choice before first paint (shared by every design).
     try { var t = localStorage.getItem('ascendant-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
+  <!-- Design switch: the registry of designs, then the redirect to the visitor's choice (see README). -->
   <script src="../assets/js/designs.js?v=1.40.1"></script>
   <script src="../assets/js/design.js?v=1.40.1" data-here="instrument" data-root="../"></script>
 </head>
-<body>
-  <header>
-    <a class="brand" href="../index/?design=index">Ascendant</a>
-    <div class="design-switch" data-design-switch></div>
+<body data-view="loading">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#/" aria-label="Ascendant, home">
+        <svg class="grille" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+          <g fill="currentColor"><circle cx="4" cy="4" r="1.7"/><circle cx="10" cy="4" r="1.7"/><circle cx="16" cy="4" r="1.7"/><circle cx="22" cy="4" r="1.7"/><circle cx="4" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="16" cy="10" r="1.7"/><circle cx="22" cy="10" r="1.7"/><circle cx="4" cy="16" r="1.7"/><circle cx="10" cy="16" r="1.7"/><circle cx="16" cy="16" r="1.7"/><circle cx="4" cy="22" r="1.7"/><circle cx="10" cy="22" r="1.7"/></g>
+          <circle cx="21" cy="21" r="4" class="brand-dot"/>
+        </svg>
+        <span>Ascendant</span>
+      </a>
+      <nav class="seg nav" aria-label="Main">
+        <a href="#/" data-nav="home">Learn</a>
+        <a href="#/infographics" data-nav="infographics">Posters</a>
+        <a href="#/saved" data-nav="saved">My lessons</a>
+        <a href="#/changelog" data-nav="changelog">What’s new</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="knob search-btn" id="open-palette" aria-label="Search (Ctrl+K)">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="tool-label">Search</span><kbd aria-hidden="true">Ctrl K</kbd>
+        </button>
+        <button type="button" class="knob round" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="design-switch" data-design-switch></div>
+      </div>
+    </div>
   </header>
-  <main id="main">
-    <h1>The Instrument design is on its way</h1>
-    <p>This design, a calm, precise instrument panel, is still being made. Pick another design with the <strong>Design</strong> button above. Your progress, saved lessons and notes are shared by every design, so nothing is lost.</p>
-    <a class="btn" href="../index/?design=index">Open the Index design</a>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap loading" aria-hidden="true">
+      <div class="sk sk-hero"></div>
+      <div class="sk-row"><div class="sk sk-panel"></div><div class="sk sk-panel"></div></div>
+    </div>
+    <p class="sr">Loading the lessons…</p>
   </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span class="mono">ASCENDANT <a class="ver" href="#/changelog" id="footer-version">v…</a></span>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#/">Learn</a>
+        <a href="#/infographics">Posters</a>
+        <a href="#/saved">My lessons</a>
+        <a href="#/changelog">What’s new</a>
+      </nav>
+      <span>Progress is kept in this browser. Back it up from My lessons.</span>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Quick navigation">
+    <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12l4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Learn</span></a>
+    <a href="#/infographics" data-nav="infographics"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Posters</span></a>
+    <button type="button" id="open-palette-mobile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span></button>
+    <a href="#/saved" data-nav="saved"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Mine</span></a>
+    <a href="#/changelog" data-nav="changelog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>New</span></a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js?v=1.40.1"></script>
 </body>
 </html>

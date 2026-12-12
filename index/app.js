@@ -471,7 +471,7 @@ function viewLesson(id, tab = 'read') {
         ${lesson.tags?.length ? html`<div class="sec tags-sec"><h2 class="lab">Topics</h2>${topics(lesson.tags.map(tag => [tag, core.lessonsForTag(tag).length]), 'Topics of this lesson')}</div>` : ''}
 
         <div class="btn-row actions">
-          <button type="button" class="btn ghost" data-action="saved" data-id="${id}" aria-pressed="${saved}">${ic('bookmark')}${saved ? 'Saved for later' : 'Save for later'}</button>
+          <button type="button" class="btn ghost" data-action="saved" data-id="${id}" aria-pressed="${saved ? 'true' : 'false'}">${ic('bookmark')}${saved ? 'Saved for later' : 'Save for later'}</button>
           <button type="button" class="btn ghost" data-action="copy-link">${ic('link')}Copy link</button>
         </div>
 

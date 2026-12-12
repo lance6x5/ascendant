@@ -11,9 +11,9 @@ Each lesson has:
 - **Why it matters**: the reasoning.
 - **Try saying**: exact words to use. `[placeholders]` are highlighted.
 - **Do this week**: one small action, set as a checklist item. Ticking it logs the lesson as practiced.
-- **Field notes** (Index and Expedition): a private note on how it went, kept in the browser.
+- **Field notes** (Index, Pocket Zine, Instrument and Expedition): a private note on how it went, kept in the browser.
 
-Each module also has **practice scenarios** ("what would you do?") and a shareable **infographic**: a one-page poster generated from its lessons, which visitors can download as PNG or copy to the clipboard. Visitors can mark lessons as practiced or save them. Progress is stored in their browser's `localStorage`, and in Index (My lessons) and Expedition (Summit log) it can be saved to a backup file and load it again.
+Each module also has **practice scenarios** ("what would you do?") and a shareable **infographic**: a one-page poster generated from its lessons, which visitors can download as PNG or copy to the clipboard. Visitors can mark lessons as practiced or save them. Progress is stored in their browser's `localStorage`, and in Index and Instrument (My lessons) and Expedition (Summit log) it can be saved to a backup file and load it again.
 
 ### Five designs, one switch
 
@@ -23,7 +23,7 @@ Every page has a **Design** button that lists all five designs; the current one 
 |---|---|---|---|
 | Index (default) | `index/` | `index` | Swiss editorial: ruled ledger, numbered index, one accent colour |
 | Pocket Zine | `zine/` | `zine` | Risograph zine: green and pink inks, cut-out coupons, a stamp card |
-| Instrument | `instrument/` | `instrument` | Calm and precise (being built; a placeholder page for now) |
+| Instrument | `instrument/` | `instrument` | Calm and precise: an industrial control panel with a progress dial and a bank of module keys |
 | Expedition | `new/` | `new` | Mountain map (see below) |
 | Classic | site root | `classic` | The original look |
 
@@ -68,6 +68,10 @@ Index is the default: a Swiss editorial layout on a 12-column grid. The whole co
 ### The Pocket Zine design
 
 Pocket Zine (`zine/`) is printed like a two-colour risograph zine: hunter green for every word, fluorescent pink only for shapes, stamps and the misregistered shadow under display type, and a yellow highlighter for the [placeholders]. The home page is a cover, a stamp card (one stamp per finished module, each a link to its module) and a contents page; lessons are magazine spreads with the "try saying" lines as cut-out coupons, the action on a taped note and field notes on lined paper. Practice is an answer sheet, My lessons keeps the practice log, stickers (achievements), settings and backups. Menu items get a highlighter sweep on hover, pages turn with a short swing (a still crossfade under reduced motion), and on phones the menu moves to a tab bar. Type is Dela Gothic One (display), Literata (reading) and Sometype Mono (labels), self-hosted in `zine/fonts/`; icons are hand-drawn strokes in `zine/icons.js`.
+
+### The Instrument design
+
+Instrument (`instrument/`) is drawn as a calm piece of 1960s industrial equipment: warm grey panels on a housing, raised keys and inset wells. Orange appears only where something moves or acts (the needle, the one main button, the next lesson), and green only for "done" lights. Progress is a measuring dial; the modules form a bank of keys with one light per lesson, where the current module is a large key, started ones are wide and finished ones stay latched down. In a lesson the steps are numbered 1 to 4, the weekly action is a real on/off switch, and the reading column holds about 65 characters a line. Text uses Host Grotesk and every number, scale and readout uses Azeret Mono, both self-hosted in `instrument/fonts/`. Icons are round-ended line drawings in `instrument/icons.js`. On phones the menu moves to a tab bar at the bottom of the screen, and the lesson steps sit above the text with the module's lesson list after it.
 
 ### The Expedition design
 
@@ -117,7 +121,11 @@ assets/favicon.svg          Logo / browser-tab icon
 index/index.html            Index design (the default): app shell
 index/style.css, app.js, icons.js   Index styles, views and icons
 index/fonts/                Self-hosted Hanken Grotesk (woff2) with its licence
-zine/, instrument/          Pocket Zine and Instrument designs (placeholders until built)
+instrument/index.html       Instrument design: app shell
+instrument/style.css, app.js, icons.js   Instrument styles, views and icons
+instrument/fonts/           Self-hosted Host Grotesk and Azeret Mono (woff2) with their licences
+zine/style.css, app.js, icons.js         Pocket Zine styles, views and icons
+zine/fonts/                 Self-hosted Dela Gothic One, Literata and Sometype Mono (woff2) with their licences
 new/index.html              Expedition design: app shell
 new/assets/css/styles.css   Expedition styles
 new/assets/js/app.js        Expedition router and views (reads ../content/)
