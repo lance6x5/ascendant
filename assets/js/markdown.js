@@ -1,5 +1,5 @@
 // Minimal Markdown renderer for CHANGELOG.md (headings, lists, paragraphs, inline code/bold/links).
-import { escapeHTML } from './html.js?v=1.40.1';
+import { escapeHTML } from './html.js?v=1.41.0';
 
 function inline(text) {
   return escapeHTML(text)

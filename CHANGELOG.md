@@ -7,6 +7,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.41.0] - 2026-12-12
+
+### Added
+- **Five looks to choose from.** The Design menu at the top of every page now offers Index, Pocket Zine, Instrument, Expedition and Classic. Your lessons, notes, saved items and practice log are shared by all five, and the one you pick is remembered on this device.
+- **Index** is the new default look: a calm Swiss-editorial layout in one typeface, with the whole course drawn as one line of 168 ticks, your place marked in blue, and comfortable reading width in lessons.
+- **Pocket Zine**: a two-colour risograph zine. "Try saying" lines are cut-out coupons, each finished module earns a stamp on your card, and lessons read like magazine spreads.
+- **Instrument**: a calm control panel with a progress dial, a bank of module keys with one light per lesson, numbered lesson steps and the weekly action as a real switch.
+- On phones every look has a tab bar, so Practice and My lessons are always one tap away.
+
+### Changed
+- If you had already picked Classic or Expedition, it stays your choice; everyone else starts on Index.
+
 ## [1.40.1] - 2026-12-12
 
 ### Changed
