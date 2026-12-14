@@ -22,7 +22,11 @@
         "Most people think [common belief]. I think [your position], and here's why."
       ],
       "action": "Write your current point of view on one work topic in a single sentence, then list the two experiences behind it.",
-      "tags": ["thought-leadership", "strategy", "visibility"],
+      "tags": [
+        "thought-leadership",
+        "strategy",
+        "visibility"
+      ],
       "since": "1.42.0"
     },
     {
@@ -36,7 +40,11 @@
         "What would you need to know to decide on [topic]? That's what I want to explore."
       ],
       "action": "List five questions your team asks repeatedly. Pick the one your experience helps answer best.",
-      "tags": ["thought-leadership", "curiosity", "strategy"],
+      "tags": [
+        "thought-leadership",
+        "curiosity",
+        "strategy"
+      ],
       "since": "1.42.0"
     },
     {
@@ -50,7 +58,11 @@
         "Several studies point to [finding]. Where does your experience fit with that?"
       ],
       "action": "Before you take a public position, read three credible sources on the topic, including one that disagrees with you.",
-      "tags": ["thought-leadership", "research", "critical-thinking"],
+      "tags": [
+        "thought-leadership",
+        "research",
+        "critical-thinking"
+      ],
       "since": "1.42.0"
     },
     {
@@ -64,7 +76,11 @@
         "Here's the claim in a sentence, then the example that proves it, then what to do about it."
       ],
       "action": "Draft a short post or talk outline with a single idea, one example and one takeaway. Cut anything that doesn't serve them.",
-      "tags": ["thought-leadership", "writing", "communication"],
+      "tags": [
+        "thought-leadership",
+        "writing",
+        "communication"
+      ],
       "since": "1.42.0"
     },
     {
@@ -78,7 +94,11 @@
         "I may be wrong about this. What would I need to see to change my mind?"
       ],
       "action": "For your next shared view, add one line listing the evidence behind it and one line on what would change your mind.",
-      "tags": ["thought-leadership", "trust", "evidence"],
+      "tags": [
+        "thought-leadership",
+        "trust",
+        "evidence"
+      ],
       "since": "1.42.0"
     },
     {
@@ -92,7 +112,11 @@
         "I'll bring this to the leadership review first, then share it more widely."
       ],
       "action": "Write down three places your audience already spends time, and choose one to share your next idea.",
-      "tags": ["thought-leadership", "visibility", "communication"],
+      "tags": [
+        "thought-leadership",
+        "visibility",
+        "communication"
+      ],
       "since": "1.42.0"
     },
     {
@@ -106,7 +130,11 @@
         "That's a good objection. It changes my thinking on [point], and here's how."
       ],
       "action": "Share a draft view with two colleagues who disagree with you, and ask for the strongest objection they can find.",
-      "tags": ["thought-leadership", "collaboration", "learning"],
+      "tags": [
+        "thought-leadership",
+        "collaboration",
+        "learning"
+      ],
       "since": "1.42.0"
     },
     {
@@ -120,8 +148,84 @@
         "What, if anything, did you do differently after reading my note?"
       ],
       "action": "For your last shared idea, note one concrete change it led to, or ask two people what they did differently.",
-      "tags": ["thought-leadership", "impact", "measurement"],
+      "tags": [
+        "thought-leadership",
+        "impact",
+        "measurement"
+      ],
       "since": "1.42.0"
+    },
+    {
+      "id": "tl-build-a-voice",
+      "title": "Build a voice that lasts",
+      "highlight": "voice",
+      "summary": "Lasting influence comes from steady, recognizable contributions over time, not one big moment.",
+      "why": "People come to trust a voice they can predict: the same themes, the same care, the same willingness to show up. A small, regular rhythm of notes, updates or posts builds that recognition far more reliably than occasional bursts of attention.",
+      "try": [
+        "This is one of the themes I keep returning to: [theme]. Here is what I learned this month.",
+        "I write about [topic] every few weeks. Here is the latest thing I have seen."
+      ],
+      "action": "Pick a rhythm you can keep for three months, such as one short note every two weeks, and put it in your calendar.",
+      "tags": [
+        "thought-leadership",
+        "visibility",
+        "habits"
+      ],
+      "since": "1.43.0"
+    },
+    {
+      "id": "tl-co-create-ideas",
+      "title": "Co-create ideas with others",
+      "highlight": "others",
+      "summary": "Ideas developed with colleagues travel further, and make you a convener people want to work with.",
+      "why": "Shared authorship spreads an idea through the people who helped shape it, and it models the collaboration that good thinking needs. Inviting input early also surfaces objections before they become public criticism. The credit you share returns as trust and more invitations.",
+      "try": [
+        "I am working on a view about [topic]. Would you be willing to challenge my first draft?",
+        "Your experience with [case] changed how I see this. Could we co-write the next version?"
+      ],
+      "action": "For your next idea, invite one colleague to co-author a section or to review your draft before it goes public.",
+      "tags": [
+        "thought-leadership",
+        "collaboration",
+        "relationships"
+      ],
+      "since": "1.43.0"
+    },
+    {
+      "id": "tl-know-when-to-speak",
+      "title": "Know when not to speak",
+      "highlight": "speak",
+      "summary": "Credibility grows when you comment on what you know well and stay quiet on the rest.",
+      "why": "Thought leaders are known for judgment as much as for ideas. Weighing in on every headline or debate dilutes your voice and sometimes exposes you to errors. Asking whether you have direct experience, evidence or a fresh angle helps you choose the moments that matter.",
+      "try": [
+        "I have not worked on this enough to have a useful view yet, so I will hold off.",
+        "I am the wrong person to comment on [topic]. Here is who I would ask."
+      ],
+      "action": "Before you share an opinion this week, ask yourself whether you have direct experience or evidence. If not, pass.",
+      "tags": [
+        "thought-leadership",
+        "judgment",
+        "trust"
+      ],
+      "since": "1.43.0"
+    },
+    {
+      "id": "tl-respond-to-criticism",
+      "title": "Respond to criticism with grace",
+      "highlight": "grace",
+      "summary": "How you answer a critic is watched by everyone. Acknowledge what is right, clarify what is not, and keep the door open.",
+      "why": "Public criticism is inevitable once you share a view. Defensive replies escalate, while generous ones show you can handle disagreement. Naming the strong points in a critique, correcting factual errors plainly and asking the critic what would change their mind turns a confrontation into a useful exchange.",
+      "try": [
+        "You make a strong point about [part]. I had not considered it that way. Where I still disagree is [point].",
+        "Thanks for the challenge. You are right that [fact], and I have updated the piece to say so."
+      ],
+      "action": "The next time you receive criticism of a public view, reply once with one point you agree with and one clarification.",
+      "tags": [
+        "thought-leadership",
+        "communication",
+        "resilience"
+      ],
+      "since": "1.43.0"
     }
   ],
   "scenarios": [
@@ -164,6 +268,27 @@
           "text": "Interrupt the forum to correct the record.",
           "correct": false,
           "feedback": "Public confrontation makes you look petty and rarely changes how people remember the idea."
+        }
+      ]
+    },
+    {
+      "id": "tl-sc-public-disagreement",
+      "prompt": "A respected industry voice publicly disagrees with your published view in a comment thread. Their tone is sharp, and a few people are cheering them on.",
+      "options": [
+        {
+          "text": "Reply quickly with a firm rebuttal to close the debate.",
+          "correct": false,
+          "feedback": "A quick rebuttal in a heated thread usually escalates it and makes you look defensive to the wider audience."
+        },
+        {
+          "text": "Acknowledge the strongest point they made, clarify where you still differ and why, and invite them to share the evidence they have.",
+          "correct": true,
+          "feedback": "You show respect for the critique, keep your position on firm ground and turn the thread into a discussion others can learn from."
+        },
+        {
+          "text": "Delete your post to make the disagreement disappear.",
+          "correct": false,
+          "feedback": "Deleting a view after pushback suggests it was never well founded, and it makes the disagreement more visible, not less."
         }
       ]
     }

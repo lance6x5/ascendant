@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.43.0] - 2026-12-14
+
+### Added
+- **Thought Leadership, part two**: four more lessons, bringing the module to 12. Build a voice that lasts, co-create ideas with others, know when not to speak, and respond to criticism with grace. Plus a third practice scenario on handling public disagreement.
+
 ## [1.42.0] - 2026-12-14
 
 ### Added
