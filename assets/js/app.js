@@ -1,12 +1,12 @@
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, withPlaceholders } from './html.js?v=1.43.0';
-import { renderMarkdown } from './markdown.js?v=1.43.0';
-import { compareVersions } from './semver.js?v=1.43.0';
-import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.43.0';
-import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES, themeNames } from './illustrations.js?v=1.43.0';
-import { enhance, transition, confetti, initGlobalMotion, motionOK, toast } from './motion.js?v=1.43.0';
-import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.43.0';
-import { XP_PER_LESSON, XP_PER_SCENARIO, BADGES, earnedBadges, levelInfo, maxXP, xpFor } from './game.js?v=1.43.0';
+import { html, raw, render, withPlaceholders } from './html.js?v=1.44.0';
+import { renderMarkdown } from './markdown.js?v=1.44.0';
+import { compareVersions } from './semver.js?v=1.44.0';
+import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.44.0';
+import { drawScene, drawLessonScene, lessonArt, moduleSceneName, THEMES, themeNames } from './illustrations.js?v=1.44.0';
+import { enhance, transition, confetti, initGlobalMotion, motionOK, toast } from './motion.js?v=1.44.0';
+import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.44.0';
+import { XP_PER_LESSON, XP_PER_SCENARIO, BADGES, earnedBadges, levelInfo, maxXP, xpFor } from './game.js?v=1.44.0';
 
 const STORAGE_KEY = 'ascendant';
 const main = document.getElementById('main');
@@ -304,7 +304,7 @@ function viewHome() {
     <div class="stack">
       <section class="hero-band rise">
         <div class="hero-copy">
-          <p class="eyebrow">Ascendant · Practical career growth</p>
+          <p class="eyebrow">Ascendant · v${state.version} · Practical career growth</p>
           <h1 class="words"><span class="word" style="--i:0">Lead</span> <span class="word swash" style="--i:1">before</span> <span class="word" style="--i:2">you're</span> <span class="word" style="--i:3">asked.</span></h1>
           <p class="lead">Short, practical lessons with the exact words to try, one small action for this week, and a shareable infographic for every idea.</p>
           <div class="btn-row">
@@ -1068,7 +1068,10 @@ async function route({ keepScroll = false } = {}) {
   });
 
   const h1 = main.querySelector('h1');
-  document.title = h1 ? `${h1.textContent.trim()} · Ascendant` : 'Ascendant';
+  // The home tab shows the version, so it's always clear which release you're looking at.
+  document.title = path === '/' || path === ''
+    ? `Ascendant v${state.version} · Lead before you’re asked`
+    : h1 ? `${h1.textContent.trim()} · Ascendant` : 'Ascendant';
   if (!keepScroll) {
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });

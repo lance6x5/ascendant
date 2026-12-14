@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.44.0] - 2026-12-14
+
+### Changed
+- **The home page shows its version.** The browser tab reads "Ascendant v1.44.0 · Lead before you're asked" on the home page, and the home page shows the release next to the headline. It works the same in every design.
+
 ## [1.43.0] - 2026-12-14
 
 ### Added

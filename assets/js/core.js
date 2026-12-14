@@ -8,10 +8,10 @@
 // Saved progress is the one record every design shares (localStorage "ascendant"); fields a
 // design does not use are kept as they are, so switching designs never loses anything.
 
-import { compareVersions } from './semver.js?v=1.43.0';
-import { normalizeStore, serializeBackup, parseBackup } from './backup.js?v=1.43.0';
-import { XP_PER_LESSON, XP_PER_SCENARIO, BADGES, LEVELS, earnedBadges, levelInfo, maxXP, xpFor } from './game.js?v=1.43.0';
-import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.43.0';
+import { compareVersions } from './semver.js?v=1.44.0';
+import { normalizeStore, serializeBackup, parseBackup } from './backup.js?v=1.44.0';
+import { XP_PER_LESSON, XP_PER_SCENARIO, BADGES, LEVELS, earnedBadges, levelInfo, maxXP, xpFor } from './game.js?v=1.44.0';
+import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from './infographic.js?v=1.44.0';
 
 export { XP_PER_LESSON, XP_PER_SCENARIO, BADGES, LEVELS, canvasToBlob, hitTest };
 

@@ -1,11 +1,11 @@
 // Ascendant · Pocket Zine: views and router for the risograph zine design.
 // Data, progress and rules come from the shared core (assets/js/core.js); this file only draws.
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, escapeHTML } from '../assets/js/html.js?v=1.43.0';
-import { renderMarkdown } from '../assets/js/markdown.js?v=1.43.0';
-import { openPalette, paletteIsOpen, bindPaletteKeys } from '../assets/js/palette.js?v=1.43.0';
-import * as core from '../assets/js/core.js?v=1.43.0';
-import { icon } from './icons.js?v=1.43.0';
+import { html, raw, render, escapeHTML } from '../assets/js/html.js?v=1.44.0';
+import { renderMarkdown } from '../assets/js/markdown.js?v=1.44.0';
+import { openPalette, paletteIsOpen, bindPaletteKeys } from '../assets/js/palette.js?v=1.44.0';
+import * as core from '../assets/js/core.js?v=1.44.0';
+import { icon } from './icons.js?v=1.44.0';
 
 const { state } = core;
 const main = document.getElementById('main');
@@ -781,7 +781,7 @@ async function route({ keepScroll = false } = {}) {
   });
   paintNav(nav);
   const h1 = main.querySelector('h1');
-  document.title = h1 && r.name !== 'home' ? `${h1.textContent.trim()} · Ascendant` : 'Ascendant: Lead before you’re asked';
+  document.title = h1 && r.name !== 'home' ? `${h1.textContent.trim()} · Ascendant` : `Ascendant v${state.version} · Lead before you’re asked`;
 
   if (keepScroll) {
     window.scrollTo(0, y);

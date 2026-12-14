@@ -1,13 +1,13 @@
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, withPlaceholders } from '../../../assets/js/html.js?v=1.43.0';
-import { renderMarkdown } from '../../../assets/js/markdown.js?v=1.43.0';
-import { compareVersions } from '../../../assets/js/semver.js?v=1.43.0';
-import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from '../../../assets/js/infographic.js?v=1.43.0';
-import { enhance, transition, celebrate, initGlobalMotion, motionOK, toast } from './motion.js?v=1.43.0';
-import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.43.0';
-import { XP_PER_LESSON, XP_PER_SCENARIO, BADGES, earnedBadges, levelInfo, maxXP, xpFor } from './game.js?v=1.43.0';
-import { icon } from './icons.js?v=1.43.0';
-import { normalizeStore, serializeBackup, parseBackup } from '../../../assets/js/backup.js?v=1.43.0';
+import { html, raw, render, withPlaceholders } from '../../../assets/js/html.js?v=1.44.0';
+import { renderMarkdown } from '../../../assets/js/markdown.js?v=1.44.0';
+import { compareVersions } from '../../../assets/js/semver.js?v=1.44.0';
+import { renderInfographic, renderLessonInfographic, canvasToBlob, hitTest } from '../../../assets/js/infographic.js?v=1.44.0';
+import { enhance, transition, celebrate, initGlobalMotion, motionOK, toast } from './motion.js?v=1.44.0';
+import { initTheme, openPalette, paletteIsOpen } from './ui.js?v=1.44.0';
+import { XP_PER_LESSON, XP_PER_SCENARIO, BADGES, earnedBadges, levelInfo, maxXP, xpFor } from './game.js?v=1.44.0';
+import { icon } from './icons.js?v=1.44.0';
+import { normalizeStore, serializeBackup, parseBackup } from '../../../assets/js/backup.js?v=1.44.0';
 
 const STORAGE_KEY = 'ascendant';
 // This design lives in new/; the lessons, version and changelog are shared with the classic design at the site root.
@@ -1265,7 +1265,7 @@ async function route({ keepScroll = false } = {}) {
   });
 
   const h1 = main.querySelector('h1');
-  document.title = h1 && path !== '/' ? `${h1.textContent.trim()} · Ascendant` : "Ascendant: Lead before you're asked";
+  document.title = h1 && path !== '/' ? `${h1.textContent.trim()} · Ascendant` : `Ascendant v${state.version} · Lead before you're asked`;
   if (!keepScroll) {
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });

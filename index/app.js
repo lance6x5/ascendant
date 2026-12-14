@@ -1,11 +1,11 @@
 // Ascendant · Index: views and router for the Swiss editorial design (the default).
 // Data, progress and rules come from the shared core (assets/js/core.js); this file only draws.
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, escapeHTML } from '../assets/js/html.js?v=1.43.0';
-import { renderMarkdown } from '../assets/js/markdown.js?v=1.43.0';
-import { openPalette, paletteIsOpen, bindPaletteKeys } from '../assets/js/palette.js?v=1.43.0';
-import * as core from '../assets/js/core.js?v=1.43.0';
-import { icon } from './icons.js?v=1.43.0';
+import { html, raw, render, escapeHTML } from '../assets/js/html.js?v=1.44.0';
+import { renderMarkdown } from '../assets/js/markdown.js?v=1.44.0';
+import { openPalette, paletteIsOpen, bindPaletteKeys } from '../assets/js/palette.js?v=1.44.0';
+import * as core from '../assets/js/core.js?v=1.44.0';
+import { icon } from './icons.js?v=1.44.0';
 
 const { state } = core;
 const main = document.getElementById('main');
@@ -180,6 +180,7 @@ function viewHome() {
   return html`
     ${updateBanner()}
     <section class="hero wrap grid">
+      <p class="kicker tnum" style="grid-column:1 / -1;white-space:nowrap">Ascendant · v${state.version} · Released ${state.released}</p>
       <h1 class="display">Lead before you’re asked.</h1>
       <p class="lede">Short, practical lessons for growing at work: why each habit matters, the exact words to try, and one thing to do this week.</p>
       <dl class="meta tnum">
@@ -789,7 +790,7 @@ async function route({ keepScroll = false } = {}) {
     if (el.dataset.nav === nav) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
   });
   const h1 = main.querySelector('h1');
-  document.title = h1 && r.name !== 'home' ? `${h1.textContent.trim()} · Ascendant` : 'Ascendant: Lead before you’re asked';
+  document.title = h1 && r.name !== 'home' ? `${h1.textContent.trim()} · Ascendant` : `Ascendant v${state.version} · Lead before you’re asked`;
 
   if (keepScroll) {
     window.scrollTo(0, y);
