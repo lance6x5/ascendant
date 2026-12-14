@@ -1,0 +1,171 @@
+{
+  "id": "thought-leadership",
+  "title": "Lead With Thought Leadership",
+  "icon": "💭",
+  "description": "Develop a clear point of view, test it with evidence, and share it in ways that help others think better and make you known for good judgment.",
+  "infographic": {
+    "title": "How to Build Thought Leadership at Work",
+    "highlight": "Thought",
+    "subtitle": "8 steps from a half-formed idea to a view people trust",
+    "scene": "strategic-thinking"
+  },
+  "since": "1.42.0",
+  "lessons": [
+    {
+      "id": "tl-define-point-of-view",
+      "title": "Define your point of view",
+      "highlight": "point of view",
+      "summary": "Thought leadership starts with a clear position on a question your field cares about, not with a platform.",
+      "why": "People follow those who take a clear stance and explain it. A point of view is a specific claim about how something works or should change, supported by your experience. Without one, sharing content is just broadcasting. Writing it as one sentence forces clarity and shows what you actually believe.",
+      "try": [
+        "My view is that [claim], because [reason I've seen in practice].",
+        "Most people think [common belief]. I think [your position], and here's why."
+      ],
+      "action": "Write your current point of view on one work topic in a single sentence, then list the two experiences behind it.",
+      "tags": ["thought-leadership", "strategy", "visibility"],
+      "since": "1.42.0"
+    },
+    {
+      "id": "tl-find-the-question",
+      "title": "Find the question only you can answer",
+      "highlight": "question",
+      "summary": "Ideas stand out when they answer a question your audience has and your experience uniquely informs.",
+      "why": "Commentary on popular topics gets lost in the noise. Your strongest contribution comes from a question shaped by your role, your customers or the problems you've solved. Anchoring your ideas to a real question makes them useful and gives people a reason to come back.",
+      "try": [
+        "The question I keep coming back to is [question], because I've seen [situation].",
+        "What would you need to know to decide on [topic]? That's what I want to explore."
+      ],
+      "action": "List five questions your team asks repeatedly. Pick the one your experience helps answer best.",
+      "tags": ["thought-leadership", "curiosity", "strategy"],
+      "since": "1.42.0"
+    },
+    {
+      "id": "tl-research-before-opinion",
+      "title": "Do the research before you have an opinion",
+      "highlight": "research",
+      "summary": "A strong view is built on reading what others have found, including what disagrees with you.",
+      "why": "Opinions that ignore evidence are easy to dismiss. Reading the best work on your question, including counterarguments, sharpens your view and prevents embarrassment later. Being able to say what the strongest opposing argument is makes you more credible, not less.",
+      "try": [
+        "The strongest case against my view is [argument]. Here's how I'd respond.",
+        "Several studies point to [finding]. Where does your experience fit with that?"
+      ],
+      "action": "Before you take a public position, read three credible sources on the topic, including one that disagrees with you.",
+      "tags": ["thought-leadership", "research", "critical-thinking"],
+      "since": "1.42.0"
+    },
+    {
+      "id": "tl-write-one-idea",
+      "title": "Write one idea clearly",
+      "highlight": "one idea",
+      "summary": "A piece built around a single, memorable idea travels further than one covering everything you know.",
+      "why": "Readers and listeners remember one sharp idea. Trying to cover five themes dilutes the message. Structuring your piece around one claim, with a clear example and a practical takeaway, makes it easy to read, repeat and act on.",
+      "try": [
+        "The one idea to take from this is [idea].",
+        "Here's the claim in a sentence, then the example that proves it, then what to do about it."
+      ],
+      "action": "Draft a short post or talk outline with a single idea, one example and one takeaway. Cut anything that doesn't serve them.",
+      "tags": ["thought-leadership", "writing", "communication"],
+      "since": "1.42.0"
+    },
+    {
+      "id": "tl-share-with-evidence",
+      "title": "Share with evidence and humility",
+      "highlight": "evidence",
+      "summary": "Credible thought leaders show their reasoning, cite what they used and say what would change their mind.",
+      "why": "Bold claims without evidence invite skepticism. Showing the data, the experience and the limits of your view builds trust. Admitting uncertainty and inviting correction signals confidence in your judgment, not doubt in your position.",
+      "try": [
+        "Here's what we measured, what it showed, and where I'm not sure yet.",
+        "I may be wrong about this. What would I need to see to change my mind?"
+      ],
+      "action": "For your next shared view, add one line listing the evidence behind it and one line on what would change your mind.",
+      "tags": ["thought-leadership", "trust", "evidence"],
+      "since": "1.42.0"
+    },
+    {
+      "id": "tl-choose-the-channel",
+      "title": "Choose the right channels",
+      "highlight": "channels",
+      "summary": "The best idea in the wrong place reaches no one. Match where you share to who needs the idea.",
+      "why": "A team lunch-and-learn, an internal memo, a conference talk and a public post reach different people in different ways. Picking channels based on your audience, not on what's easiest, makes your ideas land with the people who can act on them.",
+      "try": [
+        "Who needs this most? Let's share it in [channel] where they already look.",
+        "I'll bring this to the leadership review first, then share it more widely."
+      ],
+      "action": "Write down three places your audience already spends time, and choose one to share your next idea.",
+      "tags": ["thought-leadership", "visibility", "communication"],
+      "since": "1.42.0"
+    },
+    {
+      "id": "tl-invite-challenge",
+      "title": "Invite challenge and build on it",
+      "highlight": "challenge",
+      "summary": "Ideas grow when others test them. Ask for pushback, credit the challengers and refine your view openly.",
+      "why": "A point of view that survives challenge becomes stronger and gains supporters. Inviting disagreement, thanking people who raise good objections and openly updating your position shows you lead through ideas, not authority.",
+      "try": [
+        "What's the weakest part of this argument, in your view?",
+        "That's a good objection. It changes my thinking on [point], and here's how."
+      ],
+      "action": "Share a draft view with two colleagues who disagree with you, and ask for the strongest objection they can find.",
+      "tags": ["thought-leadership", "collaboration", "learning"],
+      "since": "1.42.0"
+    },
+    {
+      "id": "tl-measure-influence",
+      "title": "Measure influence, not just reach",
+      "highlight": "influence",
+      "summary": "Views and likes are weak signals. Track whether people changed a decision, a practice or a conversation.",
+      "why": "Reach is easy to count and easy to misread. What matters is whether your idea changed what people do: a team adopted a practice, a leader asked a new question, a debate moved forward. Looking for those signals tells you which ideas are worth investing in.",
+      "try": [
+        "Since we discussed this, has the team changed how it [practice]?",
+        "What, if anything, did you do differently after reading my note?"
+      ],
+      "action": "For your last shared idea, note one concrete change it led to, or ask two people what they did differently.",
+      "tags": ["thought-leadership", "impact", "measurement"],
+      "since": "1.42.0"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tl-sc-hot-take",
+      "prompt": "A colleague urges you to post a provocative claim about a competitor's failure, without data, to get attention. You're not sure it's accurate.",
+      "options": [
+        {
+          "text": "Post it. Attention is the point, and you can deal with pushback later.",
+          "correct": false,
+          "feedback": "Unsupported attacks damage credibility, and you can't easily take them back."
+        },
+        {
+          "text": "Share a reasoned view on the underlying trend, backed by evidence, and say what you don't know.",
+          "correct": true,
+          "feedback": "You still take a stance, but on firm ground, which builds the trust that lasting thought leadership needs."
+        },
+        {
+          "text": "Never share a view on anything controversial.",
+          "correct": false,
+          "feedback": "Avoiding every position makes you forgettable. Take clear, evidence-based stances."
+        }
+      ]
+    },
+    {
+      "id": "tl-sc-stolen-idea",
+      "prompt": "A senior leader presents your idea at a company forum as their own. Several people congratulate them.",
+      "options": [
+        {
+          "text": "Say nothing now, and bring it up with them in private later.",
+          "correct": false,
+          "feedback": "Private follow-up is good, but staying silent in the moment lets the credit stand, and others may not learn it was yours."
+        },
+        {
+          "text": "Afterward, thank them for the attention to the idea and say, \"I developed this with [data]. I'd be glad to co-present the next step.\"",
+          "correct": true,
+          "feedback": "You claim authorship calmly, keep the relationship, and turn it into a chance to lead the next step."
+        },
+        {
+          "text": "Interrupt the forum to correct the record.",
+          "correct": false,
+          "feedback": "Public confrontation makes you look petty and rarely changes how people remember the idea."
+        }
+      ]
+    }
+  ]
+}

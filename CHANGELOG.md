@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.42.0] - 2026-12-14
+
+### Added
+- Module **Lead With Thought Leadership** (8 lessons, 2 practice scenarios): define your point of view, find the question only you can answer, do the research before you have an opinion, write one idea clearly, share with evidence and humility, choose the right channels, invite challenge and build on it, and measure influence rather than reach.
+
 ## [1.41.0] - 2026-12-12
 
 ### Added
