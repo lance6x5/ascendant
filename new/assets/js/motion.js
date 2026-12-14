@@ -3,7 +3,7 @@
 // a contour ripple marks a lesson logged. When the system asks for reduced motion, every
 // effect jumps straight to its final state.
 
-import { icon } from './icons.js?v=1.44.0';
+import { icon } from './icons.js?v=1.44.1';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 export const motionOK = () => !reducedMotion.matches;

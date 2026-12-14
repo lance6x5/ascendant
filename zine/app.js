@@ -1,11 +1,11 @@
 // Ascendant · Pocket Zine: views and router for the risograph zine design.
 // Data, progress and rules come from the shared core (assets/js/core.js); this file only draws.
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, escapeHTML } from '../assets/js/html.js?v=1.44.0';
-import { renderMarkdown } from '../assets/js/markdown.js?v=1.44.0';
-import { openPalette, paletteIsOpen, bindPaletteKeys } from '../assets/js/palette.js?v=1.44.0';
-import * as core from '../assets/js/core.js?v=1.44.0';
-import { icon } from './icons.js?v=1.44.0';
+import { html, raw, render, escapeHTML } from '../assets/js/html.js?v=1.44.1';
+import { renderMarkdown } from '../assets/js/markdown.js?v=1.44.1';
+import { openPalette, paletteIsOpen, bindPaletteKeys } from '../assets/js/palette.js?v=1.44.1';
+import * as core from '../assets/js/core.js?v=1.44.1';
+import { icon } from './icons.js?v=1.44.1';
 
 const { state } = core;
 const main = document.getElementById('main');
@@ -191,6 +191,7 @@ function viewHome() {
     ${updateBanner()}
     <section class="cover wrap">
       <div class="halftone" aria-hidden="true"></div>
+      <p class="kicker tnum">Ascendant · v${state.version} · Released ${state.released}</p>
       <h1 class="mis">Lead before you’re asked.</h1>
       <p class="cover-lede">Short, practical lessons for growing at work: why each habit matters, the exact words to try, and one thing to do this week.</p>
       <p class="sticker"><span class="big"><b>${state.lessons.length}</b> lessons</span><span class="small">${state.modules.length} modules · ${core.totalScenarios()} scenarios</span></p>

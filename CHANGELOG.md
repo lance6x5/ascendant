@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.44.1] - 2026-12-14
+
+### Changed
+- **Every design shows its version on the home page**, not just the Index design: Classic, Index, Pocket Zine, Instrument and Expedition each show "Ascendant · v… · Released …" above the headline.
+
 ## [1.44.0] - 2026-12-14
 
 ### Changed

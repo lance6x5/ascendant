@@ -1,11 +1,11 @@
 // Ascendant · Instrument: views and router for the industrial design.
 // Data, progress and rules come from the shared core (assets/js/core.js); this file only draws.
 // ?v= query strings are rewritten by scripts/release.mjs so module caches bust on each release.
-import { html, raw, render, escapeHTML } from '../assets/js/html.js?v=1.44.0';
-import { renderMarkdown } from '../assets/js/markdown.js?v=1.44.0';
-import { openPalette, paletteIsOpen, bindPaletteKeys } from '../assets/js/palette.js?v=1.44.0';
-import * as core from '../assets/js/core.js?v=1.44.0';
-import { icon } from './icons.js?v=1.44.0';
+import { html, raw, render, escapeHTML } from '../assets/js/html.js?v=1.44.1';
+import { renderMarkdown } from '../assets/js/markdown.js?v=1.44.1';
+import { openPalette, paletteIsOpen, bindPaletteKeys } from '../assets/js/palette.js?v=1.44.1';
+import * as core from '../assets/js/core.js?v=1.44.1';
+import { icon } from './icons.js?v=1.44.1';
 
 const { state } = core;
 const main = document.getElementById('main');
@@ -232,6 +232,7 @@ function viewHome() {
     <section class="wrap" aria-labelledby="hero-title">
       <div class="panel hero">
         <div class="hero-copy">
+          <p class="kicker tnum">Ascendant · v${state.version} · Released ${state.released}</p>
           <h1 id="hero-title">Lead before you’re asked.</h1>
           <p class="lede">Short, practical lessons for growing at work: why each habit matters, the exact words to try, and one thing to do this week.</p>
           <dl class="spec">
